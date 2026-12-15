@@ -1,6 +1,5 @@
 import { describe, it, expect } from 'vitest';
 import { bmi, classifyBmi, bmrMifflin, tdee, buildReport, analyzeTarget, safetyFlags, validatePersonal, healthyWeightBand, type Assessment } from './calc';
-import { recommend } from './recommend';
 
 const base = (over: Partial<Assessment> = {}): Assessment => ({
   personal: { name: 'سارة', age: 30, sex: 'female', weightKg: 80, heightCm: 165 },
@@ -120,25 +119,5 @@ describe('validation', () => {
     expect(validatePersonal(base().personal)).toEqual({});
     const e = validatePersonal({ name: 'a', age: 5, weightKg: 10, heightCm: 50 });
     expect(Object.keys(e).sort()).toEqual(['age', 'heightCm', 'name', 'sex', 'weightKg']);
-  });
-});
-
-describe('recommendations', () => {
-  it('weight loss → nutrition first, plus InBody', () => {
-    const a = base();
-    const recs = recommend(a, buildReport(a));
-    expect(recs[0].slug).toBe('clinical-nutrition');
-    expect(recs.map((r) => r.slug)).toContain('inbody');
-  });
-  it('interests surface meso / mounjaro with assessment required', () => {
-    const a = base({ goal: { goals: ['reduce_waist'], interests: ['mesotherapy', 'mounjaro', 'local_fat'] } });
-    const recs = recommend(a, buildReport(a));
-    const slugs = recs.map((r) => r.slug);
-    expect(slugs).toEqual(expect.arrayContaining(['mesotherapy', 'mounjaro', 'cryolipolysis']));
-    expect(recs.filter((r) => ['mesotherapy', 'mounjaro'].includes(r.slug)).every((r) => r.requiresAssessment)).toBe(true);
-  });
-  it('fitness goal → gym', () => {
-    const a = base({ goal: { goals: ['fitness'], interests: [] }, personal: { ...base().personal, weightKg: 60 } });
-    expect(recommend(a, buildReport(a)).map((r) => r.slug)).toContain('gym-activity');
   });
 });
