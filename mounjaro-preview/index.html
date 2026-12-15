@@ -347,6 +347,12 @@ a{color:inherit;text-decoration:none}
 .ba .tg.b{left:24%;transform:translateX(-50%)}
 .ba .tg.a{right:24%;transform:translateX(50%)}
 .ba .cv{position:absolute;display:grid;place-items:center;font-family:Alexandria;font-weight:800;font-size:clamp(14px,4.4vw,22px);color:#1B1406;background:linear-gradient(180deg,#F1DCA6,#C8A45D);border-radius:10px;box-shadow:0 6px 14px -6px rgba(0,0,0,.6)}
+.care{margin-top:14px;padding:14px 16px;border-radius:22px;border:1px solid #E8DDF3!important;background:linear-gradient(160deg,#FBF8FF,#F4EEFB)!important}
+.care-h{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.care-h .badge-i{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(160deg,#7B4BB0,#5B2E86);color:#fff}
+.care-h .badge-i .ic{width:20px;height:20px}
+.care-h b{font-family:Alexandria;font-size:16px;color:var(--purple)}
+.care p{font-size:14px;color:#3E3456;line-height:1.75;margin-top:4px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media (max-width:360px){.w-copy h1{font-size:25px}.fld input{font-size:26px}}
 </style>
@@ -454,8 +460,8 @@ const DISC='<p class="disc">المعلومات دي للتوعية ومش بدي
 /* --- real photos: put the file path in `img` (e.g. 'img/labs/cbc.jpg') when he sends them --- */
 const SAFETY=[
   {k:'preg',t:'حامل، أو بترضعي، أو بتخططي لحمل قريب'},
-  {k:'pan',t:'حصل لك قبل كده التهاب في البنكرياس'},
-  {k:'mtc',t:'عندك أو حد في عيلتك عنده سرطان الغدة الدرقية النخاعي أو متلازمة MEN2',s:'Medullary Thyroid Cancer / MEN2'},
+  {k:'diet',t:'جربتي رجيم قبل كده ووزنك رجع تاني؟',info:1},
+  {k:'hunger',t:'الجوع ونفسك المفتوحة هي أكتر حاجة تعباكي في الرجيم؟',info:1},
   {k:'t1',t:'عندك سكر من النوع الأول'},
   {k:'gi',t:'عندك مشاكل شديدة في المعدة أو الهضم',s:'زي بطء تفريغ المعدة'},
 ];
@@ -474,7 +480,7 @@ const BRANCHES=[
   {name:'المعصرة',days:[3,6],hours:'من 6 بالليل',addr:'كوبري 45 بجوار مسجد أبو بكر'},
 ];
 const DAYS=['سبت','حد','اتنين','تلات','أربع','خميس','جمعة'];
-const STEPS=[['basics','بياناتك'],['safety','أمانك']];
+const STEPS=[['basics','بياناتك'],['safety','نطمن عليكي']];
 
 const st={age:'',h:'',w:'',safe:{}};
 let cur=0, dir='f';
@@ -533,8 +539,8 @@ basics:()=>`<div class="q-head"><span class="kicker">${ic('i-user')}خطوة 1 �
   </div>
   <div id="agewarn"></div>`,
 
-safety:()=>`<div class="q-head"><span class="kicker">${ic('i-shield')}خطوة 2 من 2</span><h2>أسئلة لأمانك</h2><p>دي الأسئلة المهمة اللي الدكتور بيسألها لكل الناس قبل أي حقن.</p></div>
-  <div class="sq">${SAFETY.map((x,i)=>`<div class="si glass ${st.safe[x.k]===1?'flag':''}" data-k="${x.k}">
+safety:()=>`<div class="q-head"><span class="kicker">${ic('i-shield')}خطوة 2 من 2</span><h2>عايزين نطمن عليكي</h2><p>جاوبي براحتك، الأسئلة دي بتساعد الدكتور يختار الأنسب والأأمن ليكي.</p></div>
+  <div class="sq">${SAFETY.map((x,i)=>`<div class="si glass ${st.safe[x.k]===1&&!x.info?'flag':''}" data-k="${x.k}">
     <span class="q-n">${i+1}</span><p>${x.t}${x.s?`<small>${x.s}</small>`:''}</p>
     <div class="yn"><button data-v="0" class="${st.safe[x.k]===0?'on':''}">لأ</button><button data-v="1" class="${st.safe[x.k]===1?'on':''}">أيوه</button></div></div>`).join('')}</div>
   <div class="calm" style="margin:14px 0 0"><span class="badge-i">${ic('i-lock')}</span><p>إجاباتك بتفضل على موبايلك ومش بتتبعت لحد، غير لو انتي بعتيها للدكتور.</p></div>`,
@@ -560,7 +566,7 @@ basics(){
   requestAnimationFrame(upd);
 },
 safety(){document.querySelectorAll('.si').forEach(row=>row.querySelectorAll('.yn button').forEach(b=>b.onclick=()=>{
-  st.safe[row.dataset.k]=+b.dataset.v;row.querySelectorAll('.yn button').forEach(x=>x.classList.toggle('on',x===b));row.classList.toggle('flag',b.dataset.v==='1');setNext();}))},
+  st.safe[row.dataset.k]=+b.dataset.v;row.querySelectorAll('.yn button').forEach(x=>x.classList.toggle('on',x===b));row.classList.toggle('flag',b.dataset.v==='1'&&!SAFETY.find(x=>x.k===row.dataset.k).info);setNext();}))},
 };
 
 /* initial screening only, from BMI + age; the final decision is at the exam */
@@ -576,6 +582,8 @@ function waText(r){
   return ['أهلاً د. يوسف، عايزة أحجز كشف قبل المونجارو.','',
     `السن: ${num(st.age)} | الطول: ${num(st.h)} سم | الوزن: ${num(st.w)} كيلو | BMI: ${bmi().toFixed(1)}`,
     'أسئلة الأمان: كلها لأ',
+    ...(st.safe.diet===1?['جربت رجيم قبل كده ووزني رجع تاني']:[]),
+    ...(st.safe.hunger===1?['الجوع ونفسي المفتوحة أكتر حاجة تعباني']:[]),
     `نتيجة المستشار: ${r.ok?'مرشحة مبدئيًا':'محتاجة تقييم الأول'}`,'',
     'هعمل التحاليل الأساسية وآجي بيها الكشف.'].join('\n');
 }
@@ -596,9 +604,13 @@ function proofHTML(dark=false){return `<div class="proof ${dark?'dark':''}">
 const RTOP=`<div class="r-top"><div class="brand"><b>Physio <span>Art</span></b><small>د. يوسف المصري</small></div><button class="icon-btn" onclick="document.getElementById('again').click()" aria-label="ابدأي من الأول">${ic('i-redo')}</button></div>`;
 const labRow=(k,i,cls='')=>{const l=LABS[k];return `<div class="ls-i ${cls}"><div class="ph">${l.img?`<img src="${l.img}" alt="${l.ar}">`:`<span>${i}</span>`}</div><div class="t"><b>${l.ar}</b><small>${l.en}</small></div><span class="box"></span></div>`};
 
+function care(){const L=[];
+  if(st.safe.diet===1)L.push('فاهمين إن الرجيم اللي فات كان متعب ووزنك رجع، وده بيحصل مع ناس كتير. عشان كده خطتك هنا بتتعمل على حالتك انتي، ومعاها متابعة.');
+  if(st.safe.hunger===1)L.push('الجوع اللي مش بيخلص مش ضعف إرادة، ودي أول حاجة الدكتور هيتكلم فيها معاكي في الكشف.');
+  return L.length?`<div class="care glass"><div class="care-h"><span class="badge-i">${ic('i-heart')}</span><b>إحنا سامعينك</b></div>${L.map(t=>`<p>${t}</p>`).join('')}</div>`:''}
 function result(){
   $('#ftop').hidden=true;$('#fbot').hidden=true;
-  const flags=SAFETY.filter(x=>st.safe[x.k]===1);
+  const flags=SAFETY.filter(x=>!x.info&&st.safe[x.k]===1);
   const el=$('#stage');
   if(flags.length){
     const msg=`أهلاً د. يوسف، عايزة أحجز كشف قبل المونجارو.\nالسن: ${num(st.age)} | BMI: ${bmi().toFixed(1)}\nرديت بأيوه على:\n${flags.map(f=>'- '+f.t).join('\n')}`;
@@ -624,6 +636,7 @@ function result(){
         <p>${r.why}</p>
         <div class="bmi-pill"><b>${b.toFixed(1)}</b><span>BMI</span><i style="background:${col}"></i><em>${cat}</em></div>
       </div>
+      ${care()}
 
       <div class="r-sec"><div class="need">
         <div class="need-h"><span class="pill-gold"><i></i>الخطوة الجاية</span><h3>هنحتاج منك التحاليل دي قبل الكشف</h3><p>اعمليها في أي معمل، ولو عملتي أي تحليل منهم في آخر 3 شهور هاتيه معاكي.</p></div>
