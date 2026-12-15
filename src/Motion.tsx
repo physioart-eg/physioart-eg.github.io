@@ -115,8 +115,9 @@ const SCENES: Record<string, React.ReactNode> = {
   ),
   radium: (
     <>
-      <path d="M100 22 L110 56 L144 66 L110 76 L100 110 L90 76 L56 66 L90 56 Z" fill={G} className="mg-pulse" />
-      <Label x={100} y={132} t="قريبًا" c={GL} />
+      <path d="M100 12 L106 32 L126 38 L106 44 L100 64 L94 44 L74 38 L94 32 Z" fill={G} className="mg-pulse" />
+      <path d="M20 92 Q45 62 70 92 T120 92 T170 92 T190 92" stroke="#F3C9A8" strokeWidth="9" fill="none" strokeLinecap="round" className="mg-tighten" />
+      <Label x={100} y={132} t="شد الترهلات" c={GL} />
     </>
   ),
   meso: (
