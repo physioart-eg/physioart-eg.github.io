@@ -1,0 +1,632 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#091326">
+<title>مستشار العلاج الطبيعي | Physio Art – د. يوسف المصري</title>
+<meta name="description" content="دوسي على مكان الوجع وجاوبي على 3 أسئلة بسيطة، واعرفي السبب الأقرب وإزاي نساعدك في عيادة Physio Art مع د. يوسف المصري.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#101B35; --deep:#091326; --ink:#0E1630; --gold:#C8A45D; --gold-l:#E6CF97; --gold-d:#A8853F;
+  --purple:#5B2E86; --purple-l:#7B4BB0; --paper:#F6F4EF; --line:#E7E2D6; --muted:#6B7287; --white:#fff;
+  --wa:#1FAF5A; --r:22px; --red:#B42318;
+  --sh:0 1px 2px rgba(16,27,53,.05),0 10px 30px -12px rgba(16,27,53,.18);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased;padding-bottom:92px}
+h1,h2,h3,.disp{font-family:Alexandria,"IBM Plex Sans Arabic",sans-serif;line-height:1.3;letter-spacing:-.01em}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:560px;margin:0 auto;padding:0 20px}
+.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* top bar */
+.top{position:absolute;inset:0 0 auto 0;z-index:5}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;flex-direction:column;line-height:1.1}
+.brand b{font-family:Alexandria;font-weight:800;font-size:20px;color:#fff;letter-spacing:.01em}
+.brand b span{color:var(--gold)}
+.brand small{font-size:11.5px;color:var(--gold-l);opacity:.9;margin-top:3px}
+.icon-btn{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);color:#fff}
+
+/* hero */
+.hero{position:relative;background:radial-gradient(70% 45% at 50% 22%,rgba(200,164,93,.22) 0%,rgba(200,164,93,0) 70%),radial-gradient(90% 60% at 90% 10%,#3A2266 0%,rgba(58,34,102,0) 60%),radial-gradient(70% 50% at 0% 70%,rgba(200,164,93,.16),rgba(200,164,93,0) 70%),linear-gradient(180deg,#070F22 0%,var(--navy) 100%);color:#fff;padding:84px 0 34px;overflow:hidden;border-radius:0 0 36px 36px}
+.hero-lines{position:absolute;inset:0;opacity:.18;pointer-events:none;background:repeating-linear-gradient(115deg,transparent 0 38px,rgba(200,164,93,.35) 38px 39px)}
+.hero .wrap{position:relative;z-index:1}
+.stage{position:relative;height:410px;margin:0 -6px 20px}
+.portrait{position:absolute;left:50%;top:0;transform:translateX(-50%);width:270px;height:360px;border-radius:140px 140px 30px 30px;overflow:hidden;border:2px solid var(--gold);box-shadow:0 0 0 8px rgba(200,164,93,.1),0 0 0 9px rgba(200,164,93,.35),0 40px 70px -30px rgba(0,0,0,.9)}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.nameplate{position:absolute;left:50%;bottom:0;transform:translateX(-50%);z-index:3;text-align:center;background:linear-gradient(180deg,#1A2550,#101B35);border:1px solid rgba(200,164,93,.55);border-radius:20px;padding:10px 22px;box-shadow:0 18px 40px -18px rgba(0,0,0,.9);white-space:nowrap}
+.nameplate b{display:block;font-family:Alexandria;font-size:20px;color:#fff}
+.nameplate span{font-size:12.5px;color:var(--gold-l)}
+.hero h1{text-align:center;font-size:29px;font-weight:800;margin:4px 0 10px}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#F1DCA6,#C8A45D);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{text-align:center;color:#C9CFDE;font-size:15.5px}
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:58px;border-radius:18px;font-family:Alexandria;font-weight:700;font-size:17px;transition:transform .15s}
+.cta:active{transform:scale(.98)}
+.cta-gold{background:linear-gradient(180deg,#D8B670,#B9934A);color:#1B1406;box-shadow:0 12px 30px -10px rgba(200,164,93,.7),inset 0 1px 0 rgba(255,255,255,.4)}
+.cta-wa{background:var(--wa);color:#fff;box-shadow:0 12px 26px -12px rgba(31,175,90,.8)}
+.cta-ghost{background:#fff;border:1.5px solid var(--line);color:var(--ink)}
+.cta[disabled]{opacity:.45;pointer-events:none}
+.hero .cta{margin-top:20px}
+.hero-meta{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:12.5px;color:#AEB6CA}
+.hero-meta span{display:flex;align-items:center;gap:6px}
+.hero-meta .ic{width:16px;height:16px;color:var(--gold)}
+
+/* sections */
+section{padding:34px 0 6px}
+.sec-head{margin-bottom:16px}
+.kicker{font-size:12.5px;font-weight:700;color:var(--purple);letter-spacing:.02em}
+.sec-head h2{font-size:23px;font-weight:800;margin-top:4px}
+.sec-head p{color:var(--muted);font-size:14.5px;margin-top:6px}
+
+/* body map */
+.map{background:#fff;border-radius:26px;box-shadow:var(--sh);padding:16px 10px 12px;border:1px solid #EFE7D4;position:relative;overflow:hidden}
+.map:before{content:"";position:absolute;inset:auto -40px -80px auto;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(200,164,93,.14),transparent 70%);pointer-events:none}
+.figs{display:grid;grid-template-columns:1fr 1fr;gap:6px;position:relative}
+.fig{text-align:center}
+.fig svg{width:100%;max-width:190px;height:auto;display:block;margin:0 auto;overflow:visible}
+.fig .lbl{display:inline-block;font-family:Alexandria;font-size:12.5px;font-weight:700;color:var(--gold-d);background:#F7F1E4;border:1px solid #EFE4CB;padding:3px 12px;border-radius:999px;margin-top:6px}
+.body{fill:url(#bodyG)}
+.spine{stroke:rgba(200,164,93,.55);stroke-width:1.4;stroke-dasharray:2.5 3;fill:none}
+.hs{cursor:pointer;outline:none}
+.hs .hit{fill:transparent}
+.hs .ring{fill:rgba(200,164,93,.22);stroke:var(--gold);stroke-width:1.4;transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-in-out infinite}
+.hs .dot{fill:var(--gold-l);stroke:#fff;stroke-width:1}
+.hs:hover .ring,.hs:focus-visible .ring{fill:rgba(200,164,93,.45)}
+.hs.on .ring{fill:rgba(123,75,176,.4);stroke:#fff;stroke-width:1.8;animation:none}
+.hs.on .dot{fill:#fff}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.18);opacity:.75}}
+.map-hint{display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;color:var(--muted);margin-top:10px}
+.map-hint i{width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(200,164,93,.25)}
+
+/* area buttons */
+.areas{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.area{display:flex;align-items:center;gap:10px;min-height:60px;padding:10px 12px;border-radius:18px;background:#fff;box-shadow:var(--sh);border:1.5px solid transparent;text-align:right;font-family:Alexandria;font-weight:700;font-size:15px;transition:border-color .15s,transform .12s}
+.area:active{transform:scale(.98)}
+.area .ai{width:38px;height:38px;border-radius:12px;flex:none;display:grid;place-items:center;background:linear-gradient(150deg,var(--navy),#24184A);color:var(--gold)}
+.area .ai .ic{width:22px;height:22px}
+.area.on{border-color:var(--gold)}
+.area:last-child:nth-child(odd){grid-column:1/-1}
+.conds{display:grid;gap:10px}
+.cond{display:flex;align-items:center;gap:14px;width:100%;text-align:right;background:linear-gradient(160deg,var(--deep),#1C1840);color:#fff;border-radius:20px;padding:14px;box-shadow:0 14px 30px -18px rgba(16,27,53,.7);position:relative;overflow:hidden}
+.cond:after{content:"";position:absolute;inset:-50px -50px auto auto;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(123,75,176,.4),transparent 70%);pointer-events:none}
+.cond .ai{width:48px;height:48px;border-radius:14px;flex:none;display:grid;place-items:center;background:rgba(200,164,93,.14);border:1px solid rgba(200,164,93,.4);color:var(--gold)}
+.cond b{font-family:Alexandria;font-size:16px;display:block}
+.cond small{display:block;color:#C9CFDE;font-size:12.5px}
+.cond .t{flex:1;position:relative;z-index:1}
+.cond .go{color:var(--gold);position:relative;z-index:1}
+
+/* doctor / help */
+.docard{background:linear-gradient(160deg,var(--deep),#1C1840);color:#fff;border-radius:26px;padding:20px;display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:center;position:relative;overflow:hidden}
+.docard:after{content:"";position:absolute;inset:-60px -60px auto auto;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(123,75,176,.45),transparent 70%);pointer-events:none}
+.docard img{width:96px;height:118px;object-fit:cover;object-position:50% 10%;border-radius:18px;border:1.5px solid rgba(200,164,93,.6)}
+.docard h3{font-size:18px}
+.docard .role{color:var(--gold-l);font-size:13px;margin-top:2px}
+.creds{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;position:relative;z-index:1}
+.creds span{font-size:12.5px;font-weight:600;padding:6px 10px;border-radius:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:#E7EAF2}
+
+/* branches */
+.branches{display:grid;gap:12px}
+.br{background:#fff;border-radius:var(--r);box-shadow:var(--sh);padding:16px}
+.br-h{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.br-h h3{font-size:18px;display:flex;align-items:center;gap:8px}
+.br-h h3 .ic{color:var(--gold-d)}
+.hours{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--purple);background:#F3EEF9;padding:5px 10px;border-radius:10px;white-space:nowrap}
+.hours .ic{width:16px;height:16px}
+.days{display:flex;gap:5px;margin:12px 0 10px}
+.day{flex:1;text-align:center;font-size:11.5px;font-weight:600;padding:7px 0;border-radius:10px;background:var(--paper);color:#A0A6B6}
+.day.on{background:var(--navy);color:#fff}
+.addr{font-size:13.5px;color:#4A526B}
+
+.note{font-size:12.5px;color:var(--muted);text-align:center;padding:26px 10px 10px;line-height:1.8}
+.note b{color:#3A4260}
+
+/* dock */
+.dock{position:fixed;inset:auto 0 0 0;z-index:20;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(246,244,239,0),rgba(246,244,239,.96) 30%)}
+.dock .wrap{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0}
+.dock .cta{height:52px;font-size:15px;border-radius:16px}
+
+/* overlay */
+.ov{position:fixed;inset:0;z-index:50;background:var(--paper);display:flex;flex-direction:column;transform:translateY(100%);transition:transform .38s cubic-bezier(.2,.8,.2,1);visibility:hidden}
+.ov.show{transform:none;visibility:visible}
+.ov-top{display:flex;align-items:center;gap:12px;padding:14px 16px 10px;max-width:560px;width:100%;margin:0 auto}
+.ov-top .icon-btn{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.prog{flex:1}
+.prog small{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:6px}
+.bar{height:6px;border-radius:9px;background:#E8E3D7;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--gold),var(--purple-l));transition:width .35s}
+.ov-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.q{max-width:560px;margin:0 auto;padding:10px 20px 120px;animation:in .35s ease both}
+@keyframes in{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+.q .for{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--gold-d);background:#F7F1E4;border:1px solid #EFE4CB;padding:4px 10px;border-radius:999px;margin-bottom:10px}
+.q h2{font-size:24px;font-weight:800;margin-bottom:6px}
+.q > p{color:var(--muted);font-size:14.5px;margin-bottom:18px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:right;background:#fff;border:1.5px solid transparent;border-radius:18px;padding:14px;box-shadow:var(--sh);transition:border-color .15s,transform .12s;min-height:64px}
+.opt:active{transform:scale(.985)}
+.opt b{font-family:Alexandria;font-size:16px;display:block}
+.opt small{display:block;color:var(--muted);font-size:13px;line-height:1.5}
+.opt .t{flex:1}
+.opt .radio{width:22px;height:22px;border-radius:50%;border:2px solid #D6D0C2;flex:none}
+.opt.sel{border-color:var(--gold)}
+.opt.sel .radio{border:7px solid var(--gold)}
+.opt .box{width:24px;height:24px;border-radius:8px;border:2px solid #D6D0C2;flex:none;display:grid;place-items:center;color:#fff}
+.opt .box .ic{width:16px;height:16px;stroke-width:3;opacity:0}
+.flags{gap:8px}.flags .opt{min-height:0;padding:11px 14px;border-radius:16px}.flags .opt b{font-size:14.5px!important}
+.flags .opt.sel{border-color:var(--red);background:#FFF6F5}
+.flags .opt.sel .box{background:var(--red);border-color:var(--red)}
+.flags .opt.sel .box .ic{opacity:1}
+.q-actions{position:fixed;inset:auto 0 0 0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(246,244,239,0),var(--paper) 28%);z-index:2}
+.q-actions .wrap{padding:0;display:grid;gap:8px}
+
+/* result */
+.res{max-width:560px;margin:0 auto;padding:6px 20px 150px;animation:in .4s ease both}
+.res-head{text-align:center;padding:6px 0 16px}
+.res-head .seal{width:64px;height:64px;margin:0 auto 12px;border-radius:20px;display:grid;place-items:center;background:linear-gradient(160deg,var(--gold-l),var(--gold));color:#2A1E08;box-shadow:0 14px 30px -12px rgba(200,164,93,.9)}
+.res-head .seal .ic{width:32px;height:32px;stroke-width:2}
+.res-head .k{font-size:12.5px;font-weight:700;color:var(--purple)}
+.res-head h2{font-size:24px;font-weight:800;margin-top:2px}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:10px}
+.chips span{font-size:12.5px;font-weight:600;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px;color:#3A4260}
+.card{background:#fff;border-radius:24px;box-shadow:0 20px 50px -24px rgba(16,27,53,.45);border:1px solid #EFE7D4;overflow:hidden}
+.card-top{background:radial-gradient(60% 90% at 50% 0%,rgba(200,164,93,.25),transparent 70%),linear-gradient(150deg,var(--navy),#2A1B4D);color:#fff;padding:18px}
+.card-top small{display:block;color:var(--gold-l);font-size:12.5px;font-weight:600}
+.card-top h3{font-size:22px;font-weight:800;margin-top:2px}
+.disc{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:12.5px;font-weight:700;color:#1B1406;background:var(--gold-l);padding:4px 10px;border-radius:999px}
+.disc .ic{width:15px;height:15px;stroke-width:2.2}
+.card-b{padding:16px;display:grid;gap:12px}
+.blk{border-radius:16px;padding:12px 14px}
+.blk b{font-family:Alexandria;font-size:14px;display:flex;align-items:center;gap:7px}
+.blk b .ic{width:19px;height:19px}
+.blk p{font-size:14.5px;margin-top:4px}
+.blk.why{background:var(--paper)} .blk.why b{color:var(--purple)}
+.blk.tip{background:linear-gradient(160deg,#F7F1E4,#FBF8F1);border:1px solid #EFE4CB} .blk.tip b{color:var(--gold-d)}
+.blk.extra{background:#FBF3E4;border:1px solid #F0DDB5} .blk.extra b{color:#B7791F}
+.help{margin-top:18px;background:linear-gradient(160deg,var(--deep),#1C1840);color:#fff;border-radius:24px;padding:18px;position:relative;overflow:hidden}
+.help:after{content:"";position:absolute;inset:-60px auto auto -60px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(123,75,176,.45),transparent 70%);pointer-events:none}
+.help h3{font-size:18px;position:relative;z-index:1}
+.help .main{display:flex;align-items:center;gap:12px;margin-top:12px;background:rgba(200,164,93,.12);border:1px solid rgba(200,164,93,.4);border-radius:16px;padding:12px;position:relative;z-index:1}
+.help .main .ai{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--gold);color:#1B1406;flex:none}
+.help .main b{font-family:Alexandria;font-size:16px;display:block}
+.help .main small{color:#C9CFDE;font-size:12.5px}
+.help .ex{font-size:12.5px;color:#AEB6CA;margin:12px 0 8px;position:relative;z-index:1}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:relative;z-index:1}
+.tools span{font-size:13.5px;font-weight:700;padding:10px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);text-align:center}
+.tools span.en{direction:ltr;font-family:Alexandria;font-weight:600}
+.help .fine{font-size:12.5px;color:#C9CFDE;margin-top:12px;position:relative;z-index:1}
+.dr-line{display:flex;gap:12px;align-items:center;margin-top:16px;background:#fff;border-radius:18px;padding:12px;box-shadow:var(--sh)}
+.dr-line img{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 12%;border:2px solid var(--gold);flex:none}
+.dr-line p{font-size:14px}
+.dr-line b{font-family:Alexandria;font-size:13px;color:var(--gold-d);display:block}
+.res-actions{position:fixed;inset:auto 0 0 0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(246,244,239,0),var(--paper) 28%);z-index:2}
+.res-actions .wrap{display:grid;gap:6px;padding:0}
+.again{font-size:13.5px;font-weight:600;color:var(--muted);text-align:center;padding:4px}
+.again u{text-underline-offset:4px}
+
+/* stop screen */
+.stop-seal{width:70px;height:70px;margin:0 auto 12px;border-radius:22px;display:grid;place-items:center;background:linear-gradient(160deg,#F04438,#B42318);color:#fff;box-shadow:0 14px 30px -12px rgba(180,35,24,.8)}
+.stop-seal .ic{width:36px;height:36px;stroke-width:2}
+.stop h2{color:var(--red)}
+.stop-card{background:#fff;border:1.5px solid #FDA29B;border-radius:22px;padding:16px;box-shadow:var(--sh)}
+.stop-card p{font-size:15px}
+.stop-card ul{list-style:none;display:grid;gap:8px;margin-top:12px}
+.stop-card li{display:flex;gap:8px;align-items:flex-start;font-size:14px;background:#FFF6F5;border-radius:12px;padding:9px 12px;font-weight:600;color:#7A271A}
+.stop-card li .ic{width:18px;height:18px;color:var(--red);margin-top:3px}
+.em{display:flex;align-items:center;gap:12px;margin-top:14px;background:var(--navy);color:#fff;border-radius:18px;padding:14px}
+.em .n{font-family:Alexandria;font-size:26px;font-weight:800;color:var(--gold);direction:ltr}
+.em p{font-size:13.5px;color:#C9CFDE}
+.em b{color:#fff;font-family:Alexandria;font-size:14.5px;display:block}
+
+@media (min-width:600px){.hero h1{font-size:36px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="bodyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#26346A"/><stop offset="1" stop-color="#2A1B4D"/></linearGradient>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path d="M3.5 20.5l1.2-4.1A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 8.2c.2-.4.5-.5.8-.5h.5c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .5-.1.7l-.6.7c.6 1.2 1.6 2.2 2.8 2.8l.7-.6c.2-.2.5-.2.7-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3-.1.6-.5.8-.6.4-1.5.6-2.6.2-2-.7-3.9-2.6-4.6-4.6-.4-1.1-.2-2 .2-2.6z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol>
+    <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3.8L21 19.5H3z"/><path d="M12 10v4.2M12 17h.01"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-6.5 8 6.5"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></symbol>
+    <symbol id="i-q" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2 1-1.2 1.8v.5M12 16.8h.01"/></symbol>
+    <symbol id="i-steth" viewBox="0 0 24 24"><path d="M6 3.5v5a4 4 0 0 0 8 0v-5"/><path d="M10 12.5v2a5 5 0 0 0 10 0V13"/><circle cx="20" cy="11" r="2"/></symbol>
+    <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11M11 10V4a1.5 1.5 0 0 1 3 0v6M14 10V5.5a1.5 1.5 0 0 1 3 0V13c0 4-2.5 7-6 7-2.5 0-4-1.3-5.5-3.5L4 14a1.5 1.5 0 0 1 2.4-1.8L8 14"/></symbol>
+    <!-- areas -->
+    <symbol id="a-neck" viewBox="0 0 24 24"><circle cx="12" cy="6" r="3.5"/><path d="M10 9.5v3.5M14 9.5v3.5M5 20c1-4 3.5-7 7-7s6 3 7 7"/></symbol>
+    <symbol id="a-shoulder" viewBox="0 0 24 24"><path d="M4 20v-6c0-3 2.5-5.5 5.5-5.5H14"/><circle cx="8" cy="12" r="2.5"/><path d="M14 8.5c3 0 6 1.5 6 5v6.5"/></symbol>
+    <symbol id="a-elbow" viewBox="0 0 24 24"><path d="M4 6l7 9 9-3"/><circle cx="11" cy="15" r="2.6"/></symbol>
+    <symbol id="a-wrist" viewBox="0 0 24 24"><path d="M9 21v-5M15 21v-5"/><rect x="7.5" y="13" width="9" height="3" rx="1.2"/><path d="M8 13V7a1.3 1.3 0 0 1 2.6 0v4M10.6 9V4.5a1.3 1.3 0 0 1 2.6 0V11M13.2 9.5V6a1.3 1.3 0 0 1 2.6 0v7"/></symbol>
+    <symbol id="a-upper" viewBox="0 0 24 24"><path d="M5 5c2 1.5 4.5 2 7 2s5-.5 7-2"/><path d="M12 3v18" stroke-dasharray="2 2.4"/><path d="M6 9.5l4 2M18 9.5l-4 2"/></symbol>
+    <symbol id="a-lower" viewBox="0 0 24 24"><path d="M12 3v18" stroke-dasharray="2 2.4"/><path d="M7 14c1.5 1.5 3 2 5 2s3.5-.5 5-2"/><circle cx="12" cy="15.5" r="3.8"/></symbol>
+    <symbol id="a-hip" viewBox="0 0 24 24"><path d="M5 5h14l-1 6c-.4 2.5-1.6 4-2.5 9H13l-1-6-1 6H8.5C7.6 15 6.4 13.5 6 11z"/></symbol>
+    <symbol id="a-knee" viewBox="0 0 24 24"><path d="M9 3l1 7.5-2 10.5M15 3l-.5 7.5L17 21"/><ellipse cx="12" cy="11" rx="3.5" ry="2.8"/></symbol>
+    <symbol id="a-ankle" viewBox="0 0 24 24"><path d="M9 3v10.5c0 1.5-.5 2.5-2.5 3.5S4 19 4 20.5h14.5c1.5 0 1.5-2-.5-2.5l-4-1.5V3"/></symbol>
+    <symbol id="a-head" viewBox="0 0 24 24"><path d="M7 19v-3.5C5 14 4 12 4 9.5A7.5 7.5 0 0 1 19 9c0 1 .6 2 1.2 3l-1.7.8V15a2 2 0 0 1-2 2H15v2"/><path d="M11 6.5l-1.5 2.5h3L11 11.5"/></symbol>
+    <!-- conditions -->
+    <symbol id="c-sport" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5l3.5 2.6-1.3 4.1H9.8l-1.3-4.1z"/><path d="M12 3.5v4M15.5 10.1l4-1.2M14.2 14.2l2.4 3.4M9.8 14.2l-2.4 3.4M8.5 10.1l-4-1.2"/></symbol>
+    <symbol id="c-surgery" viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="6" rx="3" transform="rotate(-35 12 12)"/><path d="M9.5 10.5l1 1.2M12 8.8l1 1.2M14.5 7l1 1.2"/></symbol>
+    <symbol id="c-face" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 10h.01M15.5 10.5h.01"/><path d="M8.5 15c1.5 1 4 1.2 6.5-.2"/><path d="M12 3.5v17" stroke-dasharray="1.6 2"/></symbol>
+    <symbol id="c-brain" viewBox="0 0 24 24"><path d="M12 5.5a3 3 0 0 0-5.5-1.5A3 3 0 0 0 4 8a3 3 0 0 0 0 5 3 3 0 0 0 2.5 4.5A3 3 0 0 0 12 19z"/><path d="M12 5.5a3 3 0 0 1 5.5-1.5A3 3 0 0 1 20 8a3 3 0 0 1 0 5 3 3 0 0 1-2.5 4.5A3 3 0 0 1 12 19z"/><path d="M12 5.5V19"/></symbol>
+    <symbol id="c-posture" viewBox="0 0 24 24"><circle cx="13" cy="4.5" r="2"/><path d="M13 7.5c-2 1.5-3 4-2.5 7l1 6.5"/><path d="M10.5 14.5l-3 6.5M11 10l4 2"/></symbol>
+  </defs>
+</svg>
+
+<header class="top"><div class="wrap">
+  <div class="brand"><b>Physio <span>Art</span></b><small>د. يوسف المصري · العلاج الطبيعي</small></div>
+  <a class="icon-btn" id="topWa" aria-label="كلمينا على واتساب" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg></a>
+</div></header>
+
+<div class="hero">
+  <div class="hero-lines" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="stage">
+      <div class="portrait"><img src="img/dr-youssef.jpg" alt="د. يوسف المصري"></div>
+      <div class="nameplate"><b>د. يوسف المصري</b><span>أخصائي العلاج الطبيعي والتغذية العلاجية</span></div>
+    </div>
+    <h1>وجعك ليه سبب… <em>تعالي نعرفه سوا</em></h1>
+    <p class="lead">دوسي على مكان الوجع وجاوبي على 3 أسئلة بسيطة، وأقولك السبب الأقرب وتعملي إيه.</p>
+    <a class="cta cta-gold" href="#map">ابدأي من مكان الوجع <svg class="ic"><use href="#i-arrow"/></svg></a>
+    <div class="hero-meta">
+      <span><svg class="ic"><use href="#i-clock"/></svg>أقل من دقيقة</span>
+      <span><svg class="ic"><use href="#i-lock"/></svg>إجاباتك ما بتتحفظش</span>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <section id="map">
+    <div class="sec-head"><span class="kicker">الخطوة الأولى</span><h2>فين الوجع؟</h2><p>دوسي على المكان في الرسمة، أو اختاريه من الأزرار اللي تحت.</p></div>
+    <div class="map">
+      <div class="figs">
+        <div class="fig" id="figFront"></div>
+        <div class="fig" id="figBack"></div>
+      </div>
+      <div class="map-hint"><i></i>النقط الدهبي هي أماكن تقدري تدوسي عليها</div>
+    </div>
+    <div class="areas" id="areas"></div>
+  </section>
+
+  <section id="conds">
+    <div class="sec-head"><span class="kicker">أو حالة معينة</span><h2>حالات تانية بنتابعها</h2><p>لو مشكلتك مش وجع في مكان واحد، اختاري الحالة.</p></div>
+    <div class="conds" id="condList"></div>
+  </section>
+
+  <section>
+    <div class="docard">
+      <img src="img/dr-youssef.jpg" alt="د. يوسف المصري">
+      <div><h3>د. يوسف المصري</h3><div class="role">أخصائي العلاج الطبيعي والتغذية العلاجية</div></div>
+      <div class="creds">
+        <span>كشف وتقييم علاج طبيعي</span>
+        <span>العلاج اليدوي</span>
+        <span dir="ltr">Mulligan Concept</span>
+        <span>تمارين التأهيل</span>
+        <span>الأجهزة</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="branches">
+    <div class="sec-head"><span class="kicker">فروعنا</span><h2>اختاري الأقرب ليكي</h2></div>
+    <div class="branches" id="brList"></div>
+  </section>
+
+  <p class="note"><b>إجاباتك بتفضل على موبايلك</b> ومش بتتحفظ ولا بتتبعت لحد.<br>اللي هنا تقدير مبدئي للتوعية مش تشخيص، والتشخيص بيكون بعد الكشف.</p>
+</main>
+
+<div class="dock"><div class="wrap">
+  <a class="cta cta-gold" href="#map">مكان الوجع</a>
+  <a class="cta cta-wa" id="dockWa" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg>احجزي كشف</a>
+</div></div>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="أسئلة مستشار العلاج الطبيعي">
+  <div class="ov-top">
+    <button class="icon-btn" id="ovBack" aria-label="رجوع"><svg class="ic"><use href="#i-back"/></svg></button>
+    <div class="prog"><small id="progTxt"></small><div class="bar"><i id="progBar"></i></div></div>
+    <button class="icon-btn" id="ovClose" aria-label="قفل"><svg class="ic"><use href="#i-close"/></svg></button>
+  </div>
+  <div class="ov-body" id="ovBody"></div>
+</div>
+
+<script>
+const WA = '201113270387';
+const wa = t => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+const ic = (id, cls='ic') => `<svg class="${cls}"><use href="#${id}"/></svg>`;
+const $ = id => document.getElementById(id);
+
+/* ---------- questions ---------- */
+const Q = {
+  dur:{t:'الوجع بقاله قد إيه؟', p:'اختاري أقرب إجابة.', o:[
+    ['short','أقل من أسبوعين'],['mid','من أسبوعين لـ 3 شهور'],['long','أكتر من 3 شهور']]},
+  type:{t:'شكل الوجع عامل إزاي؟', p:'اختاري أكتر حاجة شبه اللي بتحسيه.', o:[
+    ['move','مع الحركة','بيزيد لما تتحركي وبيهدى مع الراحة'],
+    ['rest','ثابت حتى في الراحة','موجود حتى وانتي قاعدة أو نايمة'],
+    ['rad','بينزل في الدراع أو الرجل','الوجع بيمشي لتحت'],
+    ['numb','تنميل أو ضعف','تنميل أو إحساس إن الإيد أو الرجل ضعيفة']]},
+  cause:{t:'الوجع بدأ بعد إيه؟', p:'لو مش فاكرة بالظبط، اختاري الأقرب.', o:[
+    ['injury','إصابة أو وقعة'],['work','شغل أو قعدة طويلة'],['sport','رياضة'],['surgery','بعد عملية'],['none','من غير سبب واضح']]},
+};
+const DUR_COND = 'المشكلة بقالها قد إيه؟';
+
+/* ---------- red flags ---------- */
+const FLAGS = [
+  ['trauma','وجع بعد حادثة أو وقعة قوية'],
+  ['weak','ضعف مفاجئ أو تنميل في الإيدين أو الرجلين'],
+  ['bladder','مشكلة في التحكم في البول أو البراز'],
+  ['fever','حرارة مع الوجع'],
+  ['wt','نزول وزن من غير سبب'],
+  ['night','وجع بالليل مش بيهدى بأي وضع'],
+  ['chest','وجع في الصدر'],
+];
+
+/* ---------- areas ---------- */
+const AREAS = {
+  neck:{label:'الرقبة',icon:'a-neck',
+    name:'شد في عضلات الرقبة', nerve:'ضغط على عصب في الرقبة',
+    why:'غالبًا من قعدة الموبايل واللاب توب والرقبة لقدام لفترات طويلة، فالعضلات بتتشد والمفاصل الصغيرة اللي في الرقبة بتتعب.',
+    tip:'خلي الموبايل والشاشة في مستوى عينك، وحطي كمادة دافية على الرقبة ربع ساعة.'},
+  shoulder:{label:'الكتف',icon:'a-shoulder',
+    name:'إجهاد أو التهاب في أوتار الكتف', nerve:'وجع جاي من الرقبة وبينزل في الدراع', inj:'إجهاد أو إصابة في أنسجة الكتف',
+    why:'أوتار الكتف بتتعب من رفع الدراع كتير أو شيل حاجات تقيلة، أو من القعدة والكتاف مدورة لقدام.',
+    tip:'نامي على الجنب التاني وحطي مخدة صغيرة تحت دراعك، وبلاش تشيلي حاجة تقيلة بالدراع ده الفترة دي.'},
+  elbow:{label:'الكوع',icon:'a-elbow',
+    name:'التهاب في أوتار الكوع (كوع التنس)', nerve:'ضغط على عصب عند الكوع',
+    why:'غالبًا من تكرار نفس حركة الإيد والرسغ كتير، زي الكمبيوتر أو شيل الشنط أو شغل البيت، فالوتر اللي ماسك في الكوع بيتعب.',
+    tip:'قللي الحركة اللي بتوجعك، ولما تشيلي حاجة خلي كف إيدك لفوق مش لتحت.'},
+  wrist:{label:'الرسغ واليد',icon:'a-wrist',
+    name:'إجهاد في أوتار الرسغ', nerve:'ضغط على عصب الرسغ (النفق الرسغي)',
+    why:'من استخدام الإيد كتير في نفس الحركة زي الموبايل والكتابة وشغل البيت، فالأوتار أو العصب اللي في الرسغ بيتضغطوا.',
+    tip:'وانتي نايمة خلي رسغك مفرود ومش متني تحت المخدة، وريحي إيدك شوية بين كل شغل والتاني.'},
+  upper:{label:'أعلى الظهر',icon:'a-upper',view:'back',
+    name:'شد في عضلات أعلى الظهر', nerve:'وجع جاي من الرقبة أو أعلى الظهر وبينزل في الدراع',
+    why:'غالبًا من القعدة بضهر مدور لفترات طويلة، أو شيل الأطفال والشنط على كتف واحد.',
+    tip:'كل نص ساعة قومي اتحركي شوية، وحطي كمادة دافية على مكان الشد ربع ساعة.'},
+  lower:{label:'أسفل الظهر',icon:'a-lower',view:'back',
+    name:'شد عضلي في أسفل الظهر', nerve:'ضغط على عصب (عرق النسا)',
+    why:'غالبًا من القعدة الطويلة، أو الشيل والوطي بطريقة غلط، أو ضعف عضلات البطن والضهر اللي بتسند العمود الفقري.',
+    tip:'لو هتريحي نامي على ضهرك وتحت ركبك مخدة، أو على جنبك ومخدة بين ركبك، وبلاش تفضلي في السرير أيام كتير.'},
+  hip:{label:'الحوض والفخذ',icon:'a-hip',
+    name:'إجهاد في عضلات أو أوتار الحوض', nerve:'وجع جاي من أسفل الظهر وبينزل للرجل',
+    why:'ممكن يكون من ضعف عضلات الحوض والأرداف، أو القعدة الطويلة، أو وجع جاي أصلًا من أسفل الظهر.',
+    tip:'نامي على الجنب اللي مش بيوجعك وحطي مخدة بين ركبك.'},
+  knee:{label:'الركبة',icon:'a-knee',
+    name:'إجهاد حوالين مفصل الركبة', long:'إجهاد في مفصل الركبة أو بداية خشونة', inj:'إصابة في أربطة أو غضروف الركبة (محتاجة تقييم)', nerve:'وجع جاي من الظهر أو الحوض وبينزل للركبة',
+    why:'الركبة بتشيل وزن الجسم كله، فأي ضعف في عضلات الفخذ أو وزن زيادة أو حركة غلط بيزود الضغط عليها.',
+    tip:'قللي السلالم والقعدة على الأرض الفترة دي، ولو فيه ورم حطي كمادة باردة ملفوفة في فوطة.'},
+  ankle:{label:'الكاحل والقدم',icon:'a-ankle',
+    name:'إجهاد في الكاحل أو بطن القدم', inj:'التواء في الكاحل', nerve:'وجع جاي من الظهر وبينزل للقدم',
+    why:'من الوقوف الطويل، أو جزمة مش مريحة، أو التواء قديم ما اتعالجش كويس.',
+    tip:'البسي جزمة مريحة فيها سند، وارفعي رجلك على مخدة وانتي قاعدة.'},
+  head:{label:'الصداع من الرقبة',icon:'a-head',view:'back',
+    name:'صداع جاي من الرقبة (صداع عنقي)', nerve:'صداع جاي من الرقبة مع ضغط على عصب',
+    why:'عضلات الرقبة وأعلى الكتف لما بتتشد بتبعت وجع لورا الراس وأحيانًا للجبهة والعين.',
+    tip:'حطي كمادة دافية ورا رقبتك وريحي عينك من الشاشة شوية.',
+    flags:[['thunder','صداع مفاجئ وجامد جدًا، أسوأ صداع في حياتك'],['vision','صداع مع زغللة أو تقل في الكلام أو دوخة جامدة']]},
+};
+
+/* ---------- conditions ---------- */
+const CONDS = {
+  sport:{label:'إصابة رياضية',sub:'شد، التواء، إصابة في الملعب أو الجيم',icon:'c-sport',qs:['dur','type'],
+    name:'إصابة رياضية', nameBy:{move:'غالبًا شد عضلي أو التواء من الرياضة'},
+    why:'الإصابة الرياضية بتحصل من حركة مفاجئة أو تحميل زيادة على عضلة أو رباط، ومن غير تأهيل صح ممكن تتكرر.',
+    tip:'أول يومين ريحي المكان وحطي كمادة تلج ملفوفة في فوطة 10 لـ 15 دقيقة، وارفعيه لو تقدري.'},
+  postop:{label:'تأهيل بعد عملية أو كسر',sub:'رجوع الحركة والقوة بعد الجبس أو العملية',icon:'c-surgery',qs:['dur'],
+    name:'تأهيل بعد عملية أو كسر',
+    why:'بعد العملية أو الجبس العضلات بتضعف والمفصل بيتيبّس، والتأهيل بيرجّع الحركة والقوة بالتدريج.',
+    tip:'التزمي بتعليمات الجراح في الحركة والتحميل، وما تبدأيش تمارين لوحدك قبل التقييم.',
+    flags:[['wound','ورم أو احمرار أو سخونية جديدة مكان العملية'],['calf','وجع وورم جديد في سمانة الرجل']]},
+  bell:{label:'شلل العصب السابع',sub:'ضعف في نص الوش',icon:'c-face',qs:['dur'],
+    name:'شلل العصب السابع (شلل الوجه)',
+    why:'بيحصل من التهاب في عصب الوش، فعضلات نص الوش بتضعف. وغالبًا بيتحسن بالتدريج مع المتابعة.',
+    tip:'احمي عينك من الهوا والتراب بنضارة، ولو عينك مش بتقفل كويس قولي للدكتور المتابع.',
+    extra:'لازم يكون فيه كشف عند طبيب أعصاب الأول، والعلاج الطبيعي بيكمّل معاه.',
+    flags:[['face','الوش اتأثر فجأة ولسه ما كشفتيش عند دكتور'],['limb','معاه ضعف في الدراع أو الرجل أو تقل في الكلام']]},
+  stroke:{label:'تأهيل بعد جلطة',sub:'رجوع الحركة بعد الجلطة',icon:'c-brain',qs:['dur'],
+    name:'تأهيل بعد جلطة في المخ',
+    why:'الجلطة بتأثر على جزء من المخ مسؤول عن الحركة، والتأهيل بيساعد الجسم يتعلم الحركة من تاني ويحافظ على العضلات والمفاصل.',
+    tip:'غيري وضع المريض في السرير كل ساعتين، ورتبي البيت بحيث تقللي فرصة الوقعة.',
+    extra:'التأهيل بيكون بالتنسيق مع طبيب المخ والأعصاب المتابع.',
+    flags:[['new','ضعف أو تنميل أو تقل كلام جديد ظهر فجأة (غير اللي كان موجود)']]},
+  posture:{label:'مشاكل القوام والانحناء',sub:'ضهر مدور، كتاف لقدام، ميل في الجسم',icon:'c-posture',qs:['dur','type'],
+    name:'مشكلة في القوام',
+    why:'القعدة الطويلة وضعف عضلات الضهر والبطن بيخلوا الجسم ياخد وضع غلط مع الوقت، فالعضلات تتشد والمفاصل تتعب.',
+    tip:'ظبطي قعدتك: ضهرك مسنود، رجلك على الأرض، والشاشة في مستوى عينك.'},
+};
+
+/* ---------- body figure ---------- */
+const HS = { // [area, x, y]
+  front:[['shoulder',33,61],['shoulder',87,61],['elbow',22,110],['elbow',98,110],['wrist',16,160],['wrist',104,160],
+         ['hip',44,150],['hip',76,150],['knee',44,210],['knee',76,210],['ankle',44,252],['ankle',76,252]],
+  back:[['head',60,22],['neck',60,47],['upper',60,80],['lower',60,124],['shoulder',33,61],['shoulder',87,61]],
+};
+function figure(view){
+  const limbs = (x1,y1,x2,y2,w) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#272E62" stroke-width="${w}" stroke-linecap="round"/>`;
+  const side = s => { const m = v => s<0 ? 120-v : v; return limbs(m(33),64,m(23),110,15)
+      + limbs(m(23),110,m(17),155,12) + `<ellipse cx="${m(16)}" cy="166" rx="6.5" ry="9.5" class="body"/>`
+      + limbs(m(45),160,m(44),212,21) + limbs(m(44),212,m(44),250,14) + `<ellipse cx="${m(42)}" cy="260" rx="9" ry="5" class="body"/>`; };
+  const hs = HS[view].map(([a,x,y])=>`<g class="hs" data-a="${a}" tabindex="0" role="button" aria-label="${AREAS[a].label}" transform="translate(${x} ${y})"><circle class="hit" r="14"/><circle class="ring" r="8"/><circle class="dot" r="3"/></g>`).join('');
+  return `<svg viewBox="0 -4 120 274" role="img" aria-label="رسمة جسم من ${view==='front'?'قدام':'ورا'}">
+    <ellipse cx="60" cy="22" rx="15" ry="18" class="body"/>
+    <rect x="52" y="36" width="16" height="18" rx="6" class="body"/>
+    <path class="body" d="M30 64 Q30 54 42 52 Q60 48 78 52 Q90 54 90 64 L87 104 Q85 126 86 142 L34 142 Q35 126 33 104 Z"/>
+    <path class="body" d="M34 138 L86 138 Q90 152 86 166 Q60 172 34 166 Q30 152 34 138 Z"/>
+    ${side(1)}${side(-1)}
+    ${view==='back'?'<path class="spine" d="M60 50 L60 150"/>':''}
+    ${hs}
+  </svg><span class="lbl">${view==='front'?'من قدام':'من ورا'}</span>`;
+}
+$('figFront').innerHTML = figure('front');
+$('figBack').innerHTML = figure('back');
+
+$('areas').innerHTML = Object.entries(AREAS).map(([k,a])=>`<button class="area" data-a="${k}"><span class="ai">${ic(a.icon)}</span>${a.label}</button>`).join('');
+$('condList').innerHTML = Object.entries(CONDS).map(([k,c])=>`<button class="cond" data-c="${k}"><span class="ai">${ic(c.icon)}</span><span class="t"><b>${c.label}</b><small>${c.sub}</small></span><span class="go">${ic('i-arrow')}</span></button>`).join('');
+
+function mark(a){
+  document.querySelectorAll('.hs,.area').forEach(el=>el.classList.toggle('on', el.dataset.a===a));
+}
+document.querySelectorAll('.hs').forEach(g=>{
+  g.addEventListener('click',()=>pick('a',g.dataset.a));
+  g.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){e.preventDefault();pick('a',g.dataset.a);} });
+});
+document.querySelectorAll('.area').forEach(b=>b.addEventListener('click',()=>pick('a',b.dataset.a)));
+document.querySelectorAll('.cond').forEach(b=>b.addEventListener('click',()=>pick('c',b.dataset.c)));
+
+/* ---------- branches ---------- */
+const DAYS = ['سبت','حد','اتنين','تلات','أربع','خميس','جمعة'];
+const BRANCHES = [
+  {name:'حلوان (المنشية)',days:[0,2,4],hours:'من 3 العصر',addr:'كورنيش منشية جمال عبد الناصر – بجوار كشري العملاق – مدخل محل فلاش – برج حنين أعلى محل كريم البطل للدواجن'},
+  {name:'التبين',days:[1,5],hours:'7 لـ 10 بالليل',addr:'مدخل المساكن أمام مونجيني – أعلى موقف البدرشين'},
+  {name:'المعصرة',days:[3,6],hours:'6 لـ 10 بالليل',addr:'كوبري 45 بجوار مسجد أبو بكر'},
+];
+$('brList').innerHTML = BRANCHES.map(b=>`<div class="br">
+  <div class="br-h"><h3>${ic('i-pin')}${b.name}</h3><span class="hours">${ic('i-clock')}${b.hours}</span></div>
+  <div class="days">${DAYS.map((d,i)=>`<span class="day ${b.days.includes(i)?'on':''}">${d}</span>`).join('')}</div>
+  <p class="addr">${b.addr}</p></div>`).join('');
+
+const GENERAL_MSG = 'أهلًا د. يوسف، عايزة أحجز كشف علاج طبيعي.';
+$('topWa').href = wa(GENERAL_MSG);
+$('dockWa').href = wa(GENERAL_MSG);
+
+/* ---------- flow ---------- */
+let S = null; // {kind,key,steps,i,ans,flags}
+const ov = $('ov'), body = $('ovBody');
+
+function item(){ return S.kind==='a' ? AREAS[S.key] : CONDS[S.key]; }
+function pick(kind,key){
+  if(kind==='a') mark(key); else mark(null);
+  const steps = kind==='a' ? ['dur','type','cause'] : CONDS[key].qs.slice();
+  steps.push('flags');
+  S = {kind,key,steps,i:0,ans:{},flags:new Set()};
+  ov.classList.add('show'); document.body.style.overflow='hidden';
+  history.pushState({ov:1},'');
+  render();
+}
+function close(){
+  ov.classList.remove('show'); document.body.style.overflow='';
+}
+$('ovClose').onclick = () => { if(history.state&&history.state.ov) history.back(); else close(); };
+window.addEventListener('popstate',()=>{ if(ov.classList.contains('show')) close(); });
+$('ovBack').onclick = () => {
+  if(!S) return;
+  if(S.done){ S.done=false; S.i=S.steps.length-1; return render(); }
+  if(S.i>0){ S.i--; render(); } else $('ovClose').onclick();
+};
+
+function progress(){
+  const n = S.steps.length, i = S.done ? n : S.i;
+  $('progTxt').textContent = S.done ? 'النتيجة' : (S.steps[S.i]==='flags' ? 'سؤال أمان قبل النتيجة' : `سؤال ${S.i+1} من ${S.steps.filter(s=>s!=='flags').length}`);
+  $('progBar').style.width = (S.done?100:Math.round((i)/(n)*100+8))+'%';
+}
+
+function render(){
+  progress();
+  const it = item();
+  if(S.done) return result();
+  const step = S.steps[S.i];
+  const forTag = `<span class="for">${ic(S.kind==='a'?'i-pin':it.icon)}${it.label}</span>`;
+  if(step==='flags'){
+    const list = FLAGS.concat(it.flags||[]);
+    body.innerHTML = `<div class="q">${forTag}<h2>عندك أي حاجة من دول؟</h2><p>سؤال أمان مهم قبل النتيجة. اختاري كل اللي ينطبق عليكي.</p>
+      <div class="opts flags">${list.map(([k,t])=>`<button class="opt ${S.flags.has(k)?'sel':''}" data-k="${k}"><span class="box">${ic('i-check')}</span><span class="t"><b style="font-size:15px">${t}</b></span></button>`).join('')}</div>
+      <button class="cta cta-gold" id="flagGo" style="margin-top:16px"></button></div>`;
+    const go = $('flagGo');
+    const upd = () => { go.innerHTML = S.flags.size ? `شوفي النتيجة ${ic('i-arrow')}` : `لا، مفيش أي حاجة من دول ${ic('i-arrow')}`; };
+    body.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+      const k=b.dataset.k; S.flags.has(k)?S.flags.delete(k):S.flags.add(k); b.classList.toggle('sel'); upd();
+    });
+    upd();
+    go.onclick = () => { S.done=true; render(); };
+  } else {
+    const q = Q[step];
+    const title = (step==='dur' && S.kind==='c') ? DUR_COND : q.t;
+    body.innerHTML = `<div class="q">${forTag}<h2>${title}</h2><p>${q.p}</p>
+      <div class="opts">${q.o.map(([k,t,s])=>`<button class="opt ${S.ans[step]===k?'sel':''}" data-k="${k}"><span class="t"><b>${t}</b>${s?`<small>${s}</small>`:''}</span><span class="radio"></span></button>`).join('')}</div></div>`;
+    body.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+      S.ans[step]=b.dataset.k;
+      body.querySelectorAll('.opt').forEach(x=>x.classList.toggle('sel',x===b));
+      setTimeout(()=>{ S.i++; render(); },220);
+    });
+  }
+  body.scrollTop = 0;
+}
+
+const label = (step,k) => { const o = Q[step].o.find(x=>x[0]===k); return o?o[1]:''; };
+
+function diagnose(){
+  const it = item(), a = S.ans;
+  if(S.kind==='c') return (it.nameBy && it.nameBy[a.type]) || it.name;
+  if((a.type==='rad'||a.type==='numb') && it.nerve) return it.nerve;
+  if((a.cause==='injury'||a.cause==='sport') && it.inj) return it.inj;
+  if(a.dur==='long' && it.long) return it.long;
+  return it.name;
+}
+function homeTip(){
+  const it = item(), a = S.ans;
+  if(S.kind==='a' && a.dur==='short' && (a.cause==='injury'||a.cause==='sport'))
+    return 'أول يومين ريحي المكان وحطي كمادة تلج ملفوفة في فوطة 10 لـ 15 دقيقة، كذا مرة في اليوم.';
+  return it.tip;
+}
+
+function result(){
+  const it = item();
+  const allFlags = FLAGS.concat(it.flags||[]);
+  if(S.flags.size){
+    const picked = allFlags.filter(([k])=>S.flags.has(k));
+    body.innerHTML = `<div class="res stop"><div class="res-head"><div class="stop-seal">${ic('i-warn')}</div>
+      <span class="k">مهم قبل أي حاجة</span><h2>لازم تكشفي عند طبيب أو طوارئ الأول</h2></div>
+      <div class="stop-card"><p>اللي اخترتيه محتاج كشف طبي الأول عشان نطمن إن مفيش حاجة محتاجة تدخل سريع. ما ينفعش نرشحلك علاج قبل كده.</p>
+      <ul>${picked.map(([,t])=>`<li>${ic('i-warn')}${t}</li>`).join('')}</ul></div>
+      <div class="em"><span class="n">123</span><div><b>لو الأعراض جامدة أو جديدة</b><p>روحي أقرب طوارئ فورًا أو كلمي الإسعاف.</p></div></div>
+      <p class="note">بعد ما الطبيب يطمنك، تقدري ترجعي هنا تاني.</p></div>
+      <div class="res-actions"><div class="wrap"><button class="cta cta-ghost" id="again">ارجعي للبداية</button></div></div>`;
+    $('again').onclick = () => $('ovClose').onclick();
+    return;
+  }
+  const a = S.ans;
+  const chips = [a.dur&&label('dur',a.dur), a.type&&label('type',a.type), a.cause&&label('cause',a.cause)].filter(Boolean);
+  const msg = `أهلًا د. يوسف، عايزة أحجز كشف علاج طبيعي بخصوص: ${it.label}`;
+  body.innerHTML = `<div class="res"><div class="res-head"><div class="seal">${ic(S.kind==='a'?it.icon:it.icon)}</div>
+      <span class="k">${S.kind==='a'?'مكان الوجع':'الحالة'}</span><h2>${it.label}</h2>
+      <div class="chips">${chips.map(c=>`<span>${c}</span>`).join('')}</div></div>
+    <div class="card">
+      <div class="card-top"><small>المشكلة الأقرب</small><h3>${diagnose()}</h3><span class="disc">${ic('i-info')}ده تقدير مبدئي مش تشخيص</span></div>
+      <div class="card-b">
+        <div class="blk why"><b>${ic('i-q')}ليه بتحصل غالبًا؟</b><p>${it.why}</p></div>
+        <div class="blk tip"><b>${ic('i-home')}نصيحة تعمليها في البيت</b><p>${homeTip()}</p></div>
+        ${it.extra?`<div class="blk extra"><b>${ic('i-warn')}مهم</b><p>${it.extra}</p></div>`:''}
+      </div>
+    </div>
+    <div class="help"><h3>إيه اللي ممكن يساعدك عندنا</h3>
+      <div class="main"><span class="ai">${ic('i-steth')}</span><div><b>كشف وتقييم علاج طبيعي</b><small>نعرف السبب الحقيقي ونحدد الخطة المناسبة ليكي</small></div></div>
+      <p class="ex">ومن الأساليب اللي ممكن نستخدمها حسب الكشف:</p>
+      <div class="tools"><span>العلاج اليدوي</span><span class="en">Mulligan Concept</span><span>تمارين التأهيل</span><span>الأجهزة</span></div>
+      <p class="fine">الدكتور هو اللي بيحدد بعد الكشف إيه المناسب لحالتك.</p>
+    </div>
+    <div class="dr-line"><img src="img/dr-youssef.jpg" alt=""><p><b>د. يوسف المصري</b>متستنيش الوجع يزيد، كل ما نبدأ بدري كل ما الأمور تبقى أسهل.</p></div>
+    </div>
+    <div class="res-actions"><div class="wrap">
+      <a class="cta cta-wa" href="${wa(msg)}" target="_blank" rel="noopener">${ic('i-wa')}احجزي كشف</a>
+      <button class="again" id="again"><u>جربي مكان تاني</u></button>
+    </div></div>`;
+  $('again').onclick = () => $('ovClose').onclick();
+}
+</script>
+</body>
+</html>
