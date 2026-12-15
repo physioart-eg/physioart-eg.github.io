@@ -298,6 +298,32 @@ a{color:inherit;text-decoration:none}
 .flaglist div{display:flex;gap:10px;align-items:center;padding:10px 0;font-size:13.5px;font-weight:600}
 .flaglist div+div{border-top:1px solid #EEE8DC}
 .flaglist .ic{width:20px;height:20px;color:var(--purple)}
+
+/* v2 */
+.segs{grid-template-columns:repeat(2,1fr)!important}
+.q-n{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-family:Alexandria;font-weight:800;font-size:15px;color:var(--gold-d);background:linear-gradient(160deg,#F3ECDD,#fff);border:1px solid #EFE6D2;margin-top:2px}
+.si{grid-template-columns:34px 1fr!important}
+.bmi-pill{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:6px 14px 6px 8px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16)}
+.bmi-pill b{font-family:Alexandria;font-size:18px;color:var(--gold);direction:ltr}
+.bmi-pill span{font-size:12px;color:#C9CFDE}
+.bmi-pill i{width:8px;height:8px;border-radius:50%}
+.bmi-pill em{font-style:normal;font-size:13px;font-weight:700}
+.need{border-radius:28px;padding:18px 14px 14px;background:linear-gradient(170deg,#FFFDF8,#F6EFDF);border:1px solid #EADFC6;box-shadow:0 24px 50px -28px rgba(168,133,63,.55)}
+.need-h{padding:0 4px 14px;text-align:center}
+.need-h .pill-gold{color:var(--gold-d);background:#fff;border-color:#E5D6B0}
+.need-h h3{font-size:21px;font-weight:800;margin-top:10px;line-height:1.35}
+.need-h p{font-size:13.5px;color:#5A6178;margin-top:6px}
+.ls-sub{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--purple);padding:12px 16px 4px}
+.ls-sub.main{color:var(--ink)}
+.ls-sub .ic{width:17px;height:17px;color:var(--gold-d)}
+.ls-sub span{margin-inline-start:auto;font-size:11.5px;font-weight:600;color:var(--muted);background:#F3F0E8;padding:2px 9px;border-radius:999px}
+.ls-i .ph{width:54px;height:54px;border-radius:14px;overflow:hidden;flex:none;display:grid;place-items:center;background:linear-gradient(150deg,var(--navy),#2A1B4D);box-shadow:0 8px 16px -10px rgba(16,27,53,.8)}
+.ls-i .ph img{width:100%;height:100%;object-fit:cover}
+.ls-i .ph span{font-family:Alexandria;font-weight:800;font-size:19px;color:var(--gold)}
+.ls-i.dim .ph{background:linear-gradient(150deg,#3A2266,#5B2E86)}
+.ls-i.dim .ph span{color:#E6D7F7}
+.ls-i b{font-size:15px}
+.tl-n{font-family:Alexandria;font-weight:800;font-size:17px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media (max-width:360px){.w-copy h1{font-size:25px}.fld input{font-size:26px}}
 </style>
@@ -369,10 +395,10 @@ a{color:inherit;text-decoration:none}
     </div>
     <div class="w-copy">
       <h1>اعرفي المونجارو <em>مناسب لجسمك</em> ولا لأ<br>قبل ما تبدأي</h1>
-      <p>5 أسئلة بسيطة، وفي الآخر تعرفي التحاليل اللي محتاجاها قبل الكشف.</p>
+      <p>خطوتين بس، وفي الآخر تعرفي التحاليل اللي هنحتاجها منك قبل الكشف.</p>
     </div>
     <div class="w-meta">
-      <span><svg class="ic"><use href="#i-clock"/></svg>أقل من دقيقتين</span>
+      <span><svg class="ic"><use href="#i-clock"/></svg>أقل من دقيقة</span>
       <span><svg class="ic"><use href="#i-lock"/></svg>من غير تسجيل</span>
       <span><svg class="ic"><use href="#i-shield"/></svg>إجاباتك على موبايلك بس</span>
     </div>
@@ -387,7 +413,7 @@ a{color:inherit;text-decoration:none}
 <div class="flow" id="flow" hidden>
   <header class="f-top" id="ftop"><div class="row">
     <button class="icon-btn" id="back" aria-label="رجوع"><svg class="ic"><use href="#i-back"/></svg></button>
-    <div class="prog"><small><span id="stepName"></span><b id="stepNum"></b></small><div class="segs" id="segs"><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="prog"><small><span id="stepName"></span><b id="stepNum"></b></small><div class="segs" id="segs"><i></i><i></i></div></div>
     <button class="icon-btn" id="close" aria-label="قفل"><svg class="ic"><use href="#i-close"/></svg></button>
   </div></header>
   <main class="stage" id="stage"></main>
@@ -401,46 +427,37 @@ const ic=(id,c='ic')=>`<svg class="${c}"><use href="#${id}"/></svg>`;
 const $=s=>document.querySelector(s);
 const DISC='<p class="disc">المعلومات دي للتوعية ومش بديل عن الكشف</p>';
 
-/* --- photos he will send: put file name in `img` to replace the drawn icon --- */
-const GOALS={
-  loss:{t:'تخسيس',d:'عايزة أنزل وزن',i:'g-loss',img:''},
-  dm:{t:'السكر',d:'سكر من النوع التاني',i:'g-dm',img:''},
-  pcos:{t:'تكيس المبايض',d:'وزن ومعاه تكيس',i:'g-pcos',img:''},
-  keep:{t:'ثبات الوزن',d:'بعد رجيم وعايزة أثبّت',i:'g-keep',img:''},
-};
+/* --- real photos: put the file path in `img` (e.g. 'img/labs/cbc.jpg') when he sends them --- */
 const SAFETY=[
-  {k:'preg',t:'حامل، أو بترضعي، أو بتخططي لحمل قريب',i:'s-preg'},
-  {k:'pan',t:'حصل لك قبل كده التهاب في البنكرياس',i:'l-amy'},
-  {k:'mtc',t:'عندك أو حد في عيلتك عنده سرطان الغدة الدرقية النخاعي أو متلازمة MEN2',s:'Medullary Thyroid Cancer / MEN2',i:'l-tsh'},
-  {k:'t1',t:'عندك سكر من النوع الأول',i:'s-insulin'},
-  {k:'gi',t:'عندك مشاكل شديدة في المعدة أو الهضم',s:'زي بطء تفريغ المعدة',i:'s-stomach'},
+  {k:'preg',t:'حامل، أو بترضعي، أو بتخططي لحمل قريب'},
+  {k:'pan',t:'حصل لك قبل كده التهاب في البنكرياس'},
+  {k:'mtc',t:'عندك أو حد في عيلتك عنده سرطان الغدة الدرقية النخاعي أو متلازمة MEN2',s:'Medullary Thyroid Cancer / MEN2'},
+  {k:'t1',t:'عندك سكر من النوع الأول'},
+  {k:'gi',t:'عندك مشاكل شديدة في المعدة أو الهضم',s:'زي بطء تفريغ المعدة'},
 ];
 const LABS={
-  cbc:{ar:'صورة دم كاملة',en:'CBC',i:'l-cbc',core:1,img:''},
-  fbg:{ar:'سكر صايم',en:'Fasting Blood Glucose',i:'l-fbg',core:1,img:''},
-  a1c:{ar:'سكر تراكمي',en:'HbA1c',i:'l-a1c',core:1,img:''},
-  lipid:{ar:'دهون الدم',en:'Lipid Profile',i:'l-lipid',core:1,img:''},
-  liver:{ar:'وظائف كبد',en:'ALT – AST',i:'l-liver',core:1,img:''},
-  kidney:{ar:'وظائف كلى',en:'Creatinine – eGFR',i:'l-kidney',core:1,img:''},
-  tsh:{ar:'غدة درقية',en:'TSH',i:'l-tsh',core:1,img:''},
-  amy:{ar:'إنزيمات البنكرياس',en:'Amylase – Lipase',i:'l-amy',img:''},
-  acr:{ar:'زلال البول',en:'Urine Albumin/Creatinine Ratio',i:'l-acr',img:''},
-  preg:{ar:'اختبار حمل',en:'Pregnancy Test',i:'l-preg',img:''},
+  cbc:{ar:'صورة دم كاملة',en:'CBC',core:1,img:''},
+  fbg:{ar:'سكر صايم',en:'Fasting Blood Glucose',core:1,img:''},
+  a1c:{ar:'سكر تراكمي',en:'HbA1c',core:1,img:''},
+  lipid:{ar:'دهون الدم',en:'Lipid Profile',core:1,img:''},
+  liver:{ar:'وظائف كبد',en:'ALT – AST',core:1,img:''},
+  kidney:{ar:'وظائف كلى',en:'Creatinine – eGFR',core:1,img:''},
+  tsh:{ar:'غدة درقية',en:'TSH',core:1,img:''},
+  amy:{ar:'إنزيمات البنكرياس',en:'Amylase – Lipase',img:''},
+  acr:{ar:'زلال البول',en:'Urine Albumin/Creatinine Ratio',img:''},
+  preg:{ar:'اختبار حمل',en:'Pregnancy Test',img:''},
 };
-const CONDS=[['htn','ضغط عالي'],['dm2','سكر نوع تاني'],['lipid','دهون أو كوليسترول عالي'],['thy','غدة درقية'],['pcos','تكيس مبايض'],['fatty','كبد دهني'],['none','مفيش']];
-const MEDS=[['bp','أدوية ضغط'],['dmp','أقراص سكر'],['ins','إنسولين'],['thy','أدوية غدة'],['bc','حبوب منع حمل'],['none','مفيش']];
 const BRANCHES=[
   {name:'حلوان (المنشية)',days:[0,2,4],hours:'من 3 العصر',addr:'كورنيش منشية جمال عبد الناصر – بجوار كشري العملاق – برج حنين'},
   {name:'التبين',days:[1,5],hours:'من 7 بالليل',addr:'مدخل المساكن أمام مونجيني – أعلى موقف البدرشين'},
   {name:'المعصرة',days:[3,6],hours:'من 6 بالليل',addr:'كوبري 45 بجوار مسجد أبو بكر'},
 ];
 const DAYS=['سبت','حد','اتنين','تلات','أربع','خميس','جمعة'];
-const STEPS=[['basics','بياناتك'],['goal','هدفك'],['safety','أمانك'],['labs','تحاليلك'],['health','صحتك']];
+const STEPS=[['basics','بياناتك'],['safety','أمانك']];
 
-const st={age:'',h:'',w:'',goal:null,safe:{},labs:{},vals:{},conds:[],meds:[],medTxt:''};
+const st={age:'',h:'',w:'',safe:{}};
 let cur=0, dir='f';
 
-const art=(o,cls='art')=>`<div class="${cls}">${o.img?`<img src="${o.img}" alt="">`:ic(o.i)}</div>`;
 const num=v=>parseFloat(String(v).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)))||0;
 function bmi(){const h=num(st.h)/100,w=num(st.w);return h>0.9&&w>25?w/(h*h):0}
 function bmiCat(b){
@@ -452,18 +469,12 @@ function bmiCat(b){
   return['سمنة درجة تالتة','#A8436A'];
 }
 function valid(){
-  const s=STEPS[cur]&&STEPS[cur][0];
+  const s=STEPS[cur][0];
   if(s==='basics'){const a=num(st.age),h=num(st.h),w=num(st.w);return a>=12&&a<=95&&h>=120&&h<=220&&w>=35&&w<=300}
-  if(s==='goal')return!!st.goal;
   if(s==='safety')return SAFETY.every(x=>st.safe[x.k]!==undefined);
   return true;
 }
-function setNext(){
-  const s=STEPS[cur][0];
-  const b=$('#next');
-  b.innerHTML=(s==='health'?'اعرفي النتيجة ':'التالي ')+ic('i-arrow');
-  b.disabled=!valid();
-}
+function setNext(){const b=$('#next');b.innerHTML=(cur===STEPS.length-1?'اعرفي النتيجة ':'التالي ')+ic('i-arrow');b.disabled=!valid()}
 function header(){
   $('#ftop').hidden=false;$('#fbot').hidden=false;
   $('#stepName').textContent=STEPS[cur][1];
@@ -475,15 +486,13 @@ function render(){
   $('#welcome').hidden=true;$('#flow').hidden=false;
   if(cur>=STEPS.length) return result();
   header();
-  const s=STEPS[cur][0], el=$('#stage');
-  el.innerHTML=`<div class="scr ${dir==='b'?'back':''}">${T[s]()}${DISC}</div>`;
-  B[s]&&B[s]();
-  setNext();
+  const s=STEPS[cur][0];
+  $('#stage').innerHTML=`<div class="scr ${dir==='b'?'back':''}">${T[s]()}${DISC}</div>`;
+  B[s]&&B[s]();setNext();
 }
 
-/* ---------- templates ---------- */
 const T={
-basics:()=>`<div class="q-head"><span class="kicker">${ic('i-user')}خطوة 1</span><h2>نبدأ ببياناتك الأساسية</h2><p>عشان نحسب مؤشر كتلة جسمك (BMI).</p></div>
+basics:()=>`<div class="q-head"><span class="kicker">${ic('i-user')}خطوة 1 من 2</span><h2>نبدأ ببياناتك الأساسية</h2><p>عشان نحسب مؤشر كتلة جسمك (BMI).</p></div>
   <div class="fields">
     <div class="fld glass"><label>${ic('i-user')}السن</label><input id="age" inputmode="numeric" maxlength="2" placeholder="30" value="${st.age}"><small>سنة</small></div>
     <div class="fld glass"><label>${ic('i-ruler')}الطول</label><input id="h" inputmode="numeric" maxlength="3" placeholder="160" value="${st.h}"><small>سم</small></div>
@@ -495,7 +504,6 @@ basics:()=>`<div class="q-head"><span class="kicker">${ic('i-user')}خطوة 1</
       <svg viewBox="0 0 300 166" aria-hidden="true">
         <defs><filter id="gs" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#101B35" flood-opacity=".25"/></filter></defs>
         <g id="arcs"></g>
-        <g id="ticks"></g>
         <g id="needle" style="transform:rotate(-90deg)"><path d="M150 150 L145.5 147 L150 80 L154.5 147 Z" fill="#101B35" filter="url(#gs)"/><circle cx="150" cy="150" r="12" fill="#101B35"/><circle cx="150" cy="150" r="5" fill="#C8A45D"/></g>
       </svg>
     </div>
@@ -504,44 +512,18 @@ basics:()=>`<div class="q-head"><span class="kicker">${ic('i-user')}خطوة 1</
   </div>
   <div id="agewarn"></div>`,
 
-goal:()=>`<div class="q-head"><span class="kicker">${ic('i-heart')}خطوة 2</span><h2>إيه هدفك الأساسي؟</h2><p>اختاري الأقرب ليكي.</p></div>
-  <div class="goals">${Object.entries(GOALS).map(([k,g])=>`<button class="goal ${g.img?'has-img':''} ${st.goal===k?'sel':''}" data-k="${k}">
-    ${g.img?`<img src="${g.img}" alt="">`:`<span class="art">${ic(g.i)}</span>`}
-    <span class="tick">${ic('i-check')}</span>
-    <span class="t"><b>${g.t}</b><small>${g.d}</small></span></button>`).join('')}</div>`,
-
-safety:()=>`<div class="q-head"><span class="kicker">${ic('i-shield')}خطوة 3</span><h2>أسئلة لأمانك</h2><p>جاوبي بهدوء، دي أسئلة الدكتور بيسألها لكل الناس قبل أي حقن.</p></div>
-  <div class="calm"><span class="badge-i">${ic('i-shield')}</span><p>إجاباتك هنا بتساعد الدكتور يختار الأنسب ليكي، ومش بتتبعت لحد غير لو انتي بعتيها.</p></div>
-  <div class="sq">${SAFETY.map(x=>`<div class="si glass ${st.safe[x.k]===1?'flag':''}" data-k="${x.k}">
-    <span class="q-ic">${ic(x.i)}</span><p>${x.t}${x.s?`<small>${x.s}</small>`:''}</p>
-    <div class="yn"><button data-v="0" class="${st.safe[x.k]===0?'on':''}">لأ</button><button data-v="1" class="${st.safe[x.k]===1?'on':''}">أيوه</button></div></div>`).join('')}</div>`,
-
-labs:()=>{const card=([k,l])=>`<div class="lab glass ${st.labs[k]?'sel':''}" data-k="${k}" role="button" tabindex="0" aria-pressed="${!!st.labs[k]}">
-    ${art(l)}<span class="chk">${ic('i-check')}</span>
-    <div><b>${l.ar}</b><span class="enn">${l.en}</span></div>
-    <div class="val"><input data-v="${k}" placeholder="النتيجة (اختياري)" value="${st.vals[k]||''}"></div></div>`;
-  const e=Object.entries(LABS);
-  return `<div class="q-head"><span class="kicker">${ic('i-flask')}خطوة 4</span><h2>عملتي أنهي تحاليل في آخر 3 شهور؟</h2><p>علّمي على اللي عملتيه. ولو معاكي النتيجة تقدري تكتبيها.</p></div>
-  <div class="lab-sec"><h3><i></i>تحاليل أساسية</h3><span id="coreCount"></span></div>
-  <div class="labs">${e.filter(x=>x[1].core).map(card).join('')}</div>
-  <div class="lab-sec" style="margin-top:18px"><h3><i style="background:var(--purple-l)"></i>حسب الحالة</h3></div>
-  <div class="extra-note">${ic('i-steth')}<span>الدكتور هو اللي بيحدد محتاجاها ولا لأ، فمش لازم تعمليها قبل الكشف.</span></div>
-  <div class="labs extra">${e.filter(x=>!x[1].core).map(card).join('')}</div>
-  <div class="info glass">${ic('i-info')}<span>إحنا مش بنفسّر النتايج هنا. هاتيها معاكي في الكشف والدكتور يقراها.</span></div>`},
-
-health:()=>`<div class="q-head"><span class="kicker">${ic('i-steth')}خطوة 5</span><h2>عندك أمراض أو بتاخدي أدوية؟</h2><p>اختاري كل اللي ينطبق عليكي.</p></div>
-  <div class="grp glass"><h3>${ic('i-heart')}أمراض عندك</h3><div class="chips" data-g="conds">${CONDS.map(([k,t])=>`<button class="chip ${st.conds.includes(k)?'on':''}" data-k="${k}">${ic('i-check')}${t}</button>`).join('')}</div></div>
-  <div class="grp glass"><h3>${ic('i-pill')}أدوية بتاخديها بانتظام</h3><div class="chips" data-g="meds">${MEDS.map(([k,t])=>`<button class="chip ${st.meds.includes(k)?'on':''}" data-k="${k}">${ic('i-check')}${t}</button>`).join('')}</div>
-  <input class="txt" id="medTxt" placeholder="أدوية تانية؟ اكتبي اسمها (اختياري)" value="${st.medTxt}"></div>`,
+safety:()=>`<div class="q-head"><span class="kicker">${ic('i-shield')}خطوة 2 من 2</span><h2>أسئلة لأمانك</h2><p>دي الأسئلة المهمة اللي الدكتور بيسألها لكل الناس قبل أي حقن.</p></div>
+  <div class="sq">${SAFETY.map((x,i)=>`<div class="si glass ${st.safe[x.k]===1?'flag':''}" data-k="${x.k}">
+    <span class="q-n">${i+1}</span><p>${x.t}${x.s?`<small>${x.s}</small>`:''}</p>
+    <div class="yn"><button data-v="0" class="${st.safe[x.k]===0?'on':''}">لأ</button><button data-v="1" class="${st.safe[x.k]===1?'on':''}">أيوه</button></div></div>`).join('')}</div>
+  <div class="calm" style="margin:14px 0 0"><span class="badge-i">${ic('i-lock')}</span><p>إجاباتك بتفضل على موبايلك ومش بتتبعت لحد، غير لو انتي بعتيها للدكتور.</p></div>`,
 };
 
-/* ---------- binders ---------- */
 const B={
 basics(){
-  // draw gauge
   const cx=150,cy=150,r=100,P=(b,rr=r)=>{const t=Math.PI*(1-(Math.min(Math.max(b,15),45)-15)/30);return[cx+rr*Math.cos(t),cy-rr*Math.sin(t)]};
   const segs=[[15,18.5,'#5E9BD6'],[18.5,25,'#2F9E6E'],[25,30,'#D9A62E'],[30,35,'#E0823A'],[35,40,'#CF5B48'],[40,45,'#A8436A']];
-  $('#arcs').innerHTML=segs.map(([a,b,c],i)=>{const g=i?.35:0,[x1,y1]=P(a+g),[x2,y2]=P(b-(i<5?.35:0));return`<path d="M${x1} ${y1} A${r} ${r} 0 0 1 ${x2} ${y2}" stroke="${c}" stroke-width="18" fill="none" stroke-linecap="${i===0||i===5?'round':'butt'}"/>`}).join('')
+  $('#arcs').innerHTML=segs.map(([a,b,c],i)=>{const[x1,y1]=P(a+(i?.35:0)),[x2,y2]=P(b-(i<5?.35:0));return`<path d="M${x1} ${y1} A${r} ${r} 0 0 1 ${x2} ${y2}" stroke="${c}" stroke-width="18" fill="none" stroke-linecap="${i===0||i===5?'round':'butt'}"/>`}).join('')
     +[18.5,25,30,35,40].map(v=>{const[x,y]=P(v,r+25);return`<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="700" fill="#9AA0B1" font-family="IBM Plex Sans Arabic,sans-serif">${v}</text>`}).join('')
     +`<path d="M${P(15,r-22)[0]} ${P(15,r-22)[1]} A${r-22} ${r-22} 0 0 1 ${P(45,r-22)[0]} ${P(45,r-22)[1]}" stroke="#E9E3D6" stroke-width="1.5" fill="none" stroke-dasharray="2 5"/>`;
   const upd=()=>{
@@ -556,67 +538,34 @@ basics(){
   ['age','h','w'].forEach(id=>{const el=$('#'+id);el.addEventListener('input',()=>{el.value=el.value.replace(/[^\d.٠-٩]/g,'');st[id]=el.value;upd()})});
   requestAnimationFrame(upd);
 },
-goal(){document.querySelectorAll('.goal').forEach(b=>b.onclick=()=>{st.goal=b.dataset.k;document.querySelectorAll('.goal').forEach(x=>x.classList.toggle('sel',x===b));setNext();setTimeout(()=>{if(cur===1)go(2)},380)})},
 safety(){document.querySelectorAll('.si').forEach(row=>row.querySelectorAll('.yn button').forEach(b=>b.onclick=()=>{
   st.safe[row.dataset.k]=+b.dataset.v;row.querySelectorAll('.yn button').forEach(x=>x.classList.toggle('on',x===b));row.classList.toggle('flag',b.dataset.v==='1');setNext();}))},
-labs(){
-  const cnt=()=>{const c=Object.keys(LABS).filter(k=>LABS[k].core&&st.labs[k]).length;$('#coreCount').textContent=`${c} من 7`};
-  document.querySelectorAll('.lab').forEach(c=>{const t=()=>{const k=c.dataset.k;st.labs[k]=!st.labs[k];c.classList.toggle('sel',st.labs[k]);c.setAttribute('aria-pressed',st.labs[k]);cnt();if(st.labs[k])setTimeout(()=>c.querySelector('input').focus({preventScroll:true}),60)};
-    c.onclick=e=>{if(e.target.tagName!=='INPUT')t()};c.onkeydown=e=>{if(e.key==='Enter'&&e.target===c)t()}});
-  document.querySelectorAll('.lab input').forEach(i=>i.oninput=()=>st.vals[i.dataset.v]=i.value.trim());
-  cnt();
-},
-health(){
-  document.querySelectorAll('.chips').forEach(g=>{const arr=st[g.dataset.g];g.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{
-    const k=c.dataset.k,i=arr.indexOf(k);
-    if(k==='none'){arr.length=0;if(i<0)arr.push('none')}else{const n=arr.indexOf('none');if(n>-1)arr.splice(n,1);i>-1?arr.splice(arr.indexOf(k),1):arr.push(k)}
-    g.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',arr.includes(x.dataset.k)));})});
-  $('#medTxt').oninput=e=>st.medTxt=e.target.value;
-},
 };
 
-/* ---------- evaluation (initial screening only; final decision at the exam) ---------- */
+/* initial screening only, from BMI + age; the final decision is at the exam */
 function evaluate(){
   const b=bmi(),a=num(st.age),bs=b.toFixed(1);
-  const dm=st.goal==='dm'||st.conds.includes('dm2');
-  const co=[];
-  if(st.conds.includes('htn'))co.push('الضغط');
-  if(dm)co.push('السكر');
-  if(st.conds.includes('lipid'))co.push('الدهون');
-  if(st.goal==='pcos'||st.conds.includes('pcos'))co.push('تكيس المبايض');
-  if(st.conds.includes('fatty'))co.push('الكبد الدهني');
   if(a<18)return{ok:0,why:'لأن السن أقل من 18 سنة، والقرار هنا لازم يكون بعد كشف مباشر.'};
   if(b<18.5)return{ok:0,why:`مؤشر كتلة جسمك ${bs}، وده أقل من الطبيعي، فالدكتور لازم يشوفك الأول.`};
   if(b>=30)return{ok:1,why:`مؤشر كتلة جسمك ${bs}، وده من الحالات اللي ممكن الحقن تبقى مناسبة ليها بعد التحاليل والكشف.`};
-  if(b>=27&&co.length)return{ok:1,why:`مؤشر كتلة جسمك ${bs} ومعاه ${co.join(' و')}، وده ممكن يخلي الحقن مناسبة بعد التحاليل والكشف.`};
-  if(dm)return{ok:1,why:'عندك سكر من النوع التاني، والدكتور هيحدد الأنسب ليكي بعد التحاليل والكشف.'};
+  if(b>=27)return{ok:0,why:`مؤشر كتلة جسمك ${bs}. لو عندك ضغط أو سكر نوع تاني أو دهون عالية أو تكيس مبايض، ممكن تكوني مرشحة، والدكتور يحدد ده في الكشف.`};
   return{ok:0,why:`مؤشر كتلة جسمك ${bs}. ده مش معناه لأ، معناه إن الدكتور لازم يقيّم الأول إذا كانت الحقن هي الأنسب ليكي ولا في حل تاني أحسن.`};
 }
-const lab=k=>`${LABS[k].ar} ${LABS[k].en}`;
 function waText(r){
-  const have=Object.keys(LABS).filter(k=>st.labs[k]).map(k=>`- ${LABS[k].en}${st.vals[k]?`: ${st.vals[k]}`:''}`);
-  const miss=Object.keys(LABS).filter(k=>LABS[k].core&&!st.labs[k]).map(k=>LABS[k].en);
-  const nm=(list,arr)=>arr.filter(x=>x!=='none').map(k=>list.find(l=>l[0]===k)[1]);
-  const conds=nm(CONDS,st.conds),meds=nm(MEDS,st.meds);if(st.medTxt.trim())meds.push(st.medTxt.trim());
-  return [
-    'أهلاً د. يوسف، عايزة أحجز كشف قبل المونجارو.','',
+  return ['أهلاً د. يوسف، عايزة أحجز كشف قبل المونجارو.','',
     `السن: ${num(st.age)} | الطول: ${num(st.h)} سم | الوزن: ${num(st.w)} كيلو | BMI: ${bmi().toFixed(1)}`,
-    `الهدف: ${GOALS[st.goal].t}`,
-    `أسئلة الأمان: كلها لأ`,
-    `أمراض: ${conds.length?conds.join('، '):'مفيش'}`,
-    `أدوية: ${meds.length?meds.join('، '):'مفيش'}`,
-    `التحاليل اللي معايا:${have.length?'\n'+have.join('\n'):' لسه معملتش'}`,
-    miss.length?`ناقصني: ${miss.join('، ')}`:null,
-    `نتيجة المستشار: ${r.ok?'مرشحة مبدئيًا':'محتاجة تقييم الأول'}`,
-  ].filter(x=>x!==null).join('\n').replace(/\n{3,}/g,'\n\n');
+    'أسئلة الأمان: كلها لأ',
+    `نتيجة المستشار: ${r.ok?'مرشحة مبدئيًا':'محتاجة تقييم الأول'}`,'',
+    'هعمل التحاليل الأساسية وآجي بيها الكشف.'].join('\n');
 }
 function branchesHTML(base){return `<div class="branches">${BRANCHES.map(b=>`<div class="br glass">
   <div class="br-h"><h4>${ic('i-pin')}${b.name}</h4><span class="hours">${ic('i-clock')}${b.hours}</span></div>
   <div class="days">${DAYS.map((d,i)=>`<span class="day ${b.days.includes(i)?'on':''}">${d}</span>`).join('')}</div>
   <p class="addr">${b.addr}</p>
   <a class="mini-wa" href="${wa(base+`\n\nالفرع: ${b.name}`)}" target="_blank" rel="noopener">${ic('i-wa')}احجزي في ${b.name}</a></div>`).join('')}</div>`}
-
 const RTOP=`<div class="r-top"><div class="brand"><b>Physio <span>Art</span></b><small>د. يوسف المصري</small></div><button class="icon-btn" onclick="document.getElementById('again').click()" aria-label="ابدأي من الأول">${ic('i-redo')}</button></div>`;
+const labRow=(k,i,cls='')=>{const l=LABS[k];return `<div class="ls-i ${cls}"><div class="ph">${l.img?`<img src="${l.img}" alt="${l.ar}">`:`<span>${i}</span>`}</div><div class="t"><b>${l.ar}</b><small>${l.en}</small></div><span class="box"></span></div>`};
+
 function result(){
   $('#ftop').hidden=true;$('#fbot').hidden=true;
   const flags=SAFETY.filter(x=>st.safe[x.k]===1);
@@ -627,44 +576,41 @@ function result(){
       <div class="stop-art">${ic('i-steth')}</div>
       <h2>سلامتك أهم حاجة</h2>
       <p>حالتك محتاجة تقييم مباشر من الدكتور قبل أي حقن. ده مش حكم نهائي، ده بس عشان نختار الأنسب والأأمن ليكي.</p>
-      <div class="flaglist glass">${flags.map(f=>`<div>${ic(f.i)}<span>${f.t}</span></div>`).join('')}</div>
+      <div class="flaglist glass">${flags.map(f=>`<div>${ic('i-info')}<span>${f.t}</span></div>`).join('')}</div>
       <div style="margin-top:18px"><a class="cta cta-wa" href="${wa(msg)}" target="_blank" rel="noopener">${ic('i-wa')}احجزي كشف على واتساب</a></div>
       <div class="r-sec"><h3>${ic('i-pin')}الفروع والمواعيد</h3>${branchesHTML(msg)}</div>
-      <button class="again" id="again">${ic('i-redo','ic')} <u>ابدأي من الأول</u></button>
+      <button class="again" id="again"><u>ابدأي من الأول</u></button>
       ${DISC}</div>`;
   } else {
-    const r=evaluate(),b=bmi(),[cat]=bmiCat(b);
-    const core=Object.keys(LABS).filter(k=>LABS[k].core),miss=core.filter(k=>!st.labs[k]),have=Object.keys(LABS).filter(k=>st.labs[k]);
-    const extra=Object.keys(LABS).filter(k=>!LABS[k].core&&!st.labs[k]);
-    const today=new Date().toLocaleDateString('en-GB');
+    const r=evaluate(),b=bmi(),[cat,col]=bmiCat(b);
+    const core=Object.keys(LABS).filter(k=>LABS[k].core),extra=Object.keys(LABS).filter(k=>!LABS[k].core);
     const msg=waText(r);
-    const row=(k,cls='')=>{const l=LABS[k],h=st.labs[k];return `<div class="ls-i ${h?'have':''} ${cls}">${art(l)}<div class="t"><b>${l.ar}</b><small>${l.en}</small></div>${h&&st.vals[k]?`<span class="v" dir="ltr">${st.vals[k].replace(/</g,'')}</span>`:''}<span class="box">${h?ic('i-check'):''}</span></div>`};
     el.innerHTML=`<div class="scr">${RTOP}
       <div class="r-head ${r.ok?'':'eval'}">
         <div class="seal">${ic(r.ok?'i-check':'i-steth')}</div>
         <small class="k">نتيجة المستشار</small>
         <h2>${r.ok?'شكلك مرشحة مبدئيًا':'محتاجة تقييم الأول'}</h2>
         <p>${r.why}</p>
-        <span class="cat" style="background:${bmiCat(b)[1]}33;color:#fff;border:1px solid ${bmiCat(b)[1]}">${cat}</span>
-        <div class="stats"><div><b>${b.toFixed(1)}</b><span>BMI</span></div><div><b>${GOALS[st.goal].t}</b><span>الهدف</span></div><div><b>${have.filter(k=>LABS[k].core).length}/7</b><span>تحاليل أساسية</span></div></div>
+        <div class="bmi-pill"><b>${b.toFixed(1)}</b><span>BMI</span><i style="background:${col}"></i><em>${cat}</em></div>
       </div>
 
-      <div class="r-sec"><h3>${ic('i-flask')}تحاليلك قبل الكشف</h3>
+      <div class="r-sec"><div class="need">
+        <div class="need-h"><span class="pill-gold"><i></i>الخطوة الجاية</span><h3>هنحتاج منك التحاليل دي قبل الكشف</h3><p>اعمليها في أي معمل، ولو عملتي أي تحليل منهم في آخر 3 شهور هاتيه معاكي.</p></div>
         <div class="lsheet">
           <div class="ls-h"><div class="brand"><b>Physio <span>Art</span></b><small>د. يوسف المصري</small></div><span class="tag">تحاليل قبل المونجارو</span></div>
-          <div class="ls-t"><h4>${miss.length?`ناقصك ${miss.length} تحاليل أساسية`:'معاكي كل التحاليل الأساسية'}</h4><span>${today}</span></div>
-          <div class="ls-list">${miss.length?miss.map(k=>row(k)).join(''):`<div class="alldone">${ic('i-check')}<span>ممتاز، هاتي النتايج معاكي في الكشف.</span></div>`}</div>
-          ${have.length?`<div class="ls-sub">معاكي، هاتيها في الكشف</div><div class="ls-list">${have.map(k=>row(k)).join('')}</div>`:''}
-          ${extra.length?`<div class="ls-sub">ممكن الدكتور يطلبها حسب حالتك</div><div class="ls-list">${extra.map(k=>row(k,'dim')).join('')}</div>`:''}
+          <div class="ls-sub main">${ic('i-flask')}تحاليل أساسية <span>7 تحاليل</span></div>
+          <div class="ls-list">${core.map((k,i)=>labRow(k,i+1)).join('')}</div>
+          <div class="ls-sub">${ic('i-steth')}حسب الحالة <span>الدكتور بيحدد</span></div>
+          <div class="ls-list">${extra.map((k,i)=>labRow(k,i+8,'dim')).join('')}</div>
           <div class="ls-f">${ic('i-info')}<span>الدكتور ممكن يطلب تحاليل زيادة حسب حالتك. خدي سكرين شوت للقايمة دي.</span></div>
         </div>
-      </div>
+      </div></div>
 
-      <div class="r-sec"><h3>${ic('i-cal')}الخطوة الجاية</h3>
+      <div class="r-sec"><h3>${ic('i-cal')}بعد كده</h3>
         <div class="tl">
-          <div class="tl-i"><span class="tl-n">${ic('i-flask')}</span><div class="tl-c glass"><b>اعملي التحاليل</b><small>${miss.length?'الناقصة من القايمة اللي فوق':'خلصتيها، برافو عليكي'}</small></div></div>
-          <div class="tl-i"><span class="tl-n">${ic('i-steth')}</span><div class="tl-c glass"><b>تعالي الكشف بالنتايج</b><small>في أقرب فرع ليكي</small></div></div>
-          <div class="tl-i"><span class="tl-n">${ic('i-shield')}</span><div class="tl-c glass"><b>الدكتور يحدد الملاءمة</b><small>ويختار معاكي الأنسب لجسمك</small></div></div>
+          <div class="tl-i"><span class="tl-n">1</span><div class="tl-c glass"><b>اعملي التحاليل</b><small>القايمة اللي فوق</small></div></div>
+          <div class="tl-i"><span class="tl-n">2</span><div class="tl-c glass"><b>تعالي الكشف بالنتايج</b><small>في أقرب فرع ليكي</small></div></div>
+          <div class="tl-i"><span class="tl-n">3</span><div class="tl-c glass"><b>الدكتور يحدد الملاءمة</b><small>ويختار معاكي الأنسب لجسمك</small></div></div>
         </div>
       </div>
 
@@ -675,14 +621,12 @@ function result(){
       <button class="again" id="again"><u>ابدأي من الأول</u></button>
       ${DISC}</div>`;
   }
-  $('#again').onclick=()=>{Object.assign(st,{age:'',h:'',w:'',goal:null,safe:{},labs:{},vals:{},conds:[],meds:[],medTxt:''});$('#flow').hidden=true;$('#welcome').hidden=false;window.scrollTo({top:0})};
+  $('#again').onclick=()=>{Object.assign(st,{age:'',h:'',w:'',safe:{}});$('#flow').hidden=true;$('#welcome').hidden=false;window.scrollTo({top:0})};
   window.scrollTo({top:0});
 }
 
 $('#start').onclick=()=>go(0);
-$('#next').onclick=()=>{if(!valid())return;
-  if(STEPS[cur][0]==='safety'&&SAFETY.some(x=>st.safe[x.k]===1))return go(STEPS.length);
-  go(cur+1)};
+$('#next').onclick=()=>{if(!valid())return;go(cur+1)};
 $('#back').onclick=()=>{if(cur===0){$('#flow').hidden=true;$('#welcome').hidden=false}else go(cur-1,'b')};
 $('#close').onclick=()=>{$('#flow').hidden=true;$('#welcome').hidden=false;window.scrollTo({top:0})};
 </script>
