@@ -236,6 +236,17 @@ section{padding:34px 0 6px}
 .stats b{display:block;font-family:Alexandria;font-size:22px;color:var(--gold);line-height:1.2}
 .stats span{font-size:12px;color:#C9CFDE}
 .hero .cta{margin-top:18px}
+.goals{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.goal{position:relative;aspect-ratio:1/1.08;border-radius:24px;overflow:hidden;text-align:right;color:#fff;box-shadow:0 16px 34px -18px rgba(16,27,53,.6);isolation:isolate;background:#0E1630}
+.goal img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .5s}
+.goal:active img{transform:scale(1.05)}
+.goal:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(9,19,38,.05) 25%,rgba(9,19,38,.92) 100%)}
+.goal span{position:absolute;inset:auto 0 0 0;padding:14px}
+.goal b{display:block;font-family:Alexandria;font-size:17px;line-height:1.3}
+.goal small{display:block;font-size:12px;color:#DADFEA;margin-top:2px}
+.goal:before{content:"";position:absolute;top:12px;left:12px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.18) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M15 6l-6 6 6 6'/%3E%3C/svg%3E") center/16px no-repeat;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.25)}
+.unsure{display:block;margin:14px auto 0;font-size:14px;color:var(--muted);font-weight:600}
+.unsure u{color:var(--purple);text-underline-offset:4px}
 /* marquee */
 .marquee{overflow:hidden;margin-top:-18px;padding:30px 0 4px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
 .mq-track{display:flex;gap:12px;width:max-content;animation:mq 38s linear infinite}
@@ -354,7 +365,7 @@ img.contain{object-fit:contain!important;padding:10px}
     <span class="eyebrow"><i></i>مستشار التخسيس من Physio Art</span>
     <h1>اعرفي في دقيقة<br><em>الخدمة المناسبة لجسمك</em></h1>
     <p class="lead">3 أسئلة بسيطة، وبعدها ترشيح واضح بالخدمة الأنسب ليكي وليه، وخطة تبدئي بيها.</p>
-    <div class="stats"><div><b>13</b><span>خدمة</span></div><div><b>3</b><span>فروع</span></div><div><b>3</b><span>أسئلة بس</span></div></div>
+    <div class="stats"><div><b>12</b><span>خدمة</span></div><div><b>3</b><span>فروع</span></div><div><b>3</b><span>أسئلة بس</span></div></div>
     <button class="cta cta-gold js-start">ابدأي الأسئلة <svg class="ic"><use href="#i-arrow"/></svg></button>
     <div class="hero-meta">
       <span><svg class="ic"><use href="#i-clock"/></svg>أقل من دقيقة</span>
@@ -366,13 +377,15 @@ img.contain{object-fit:contain!important;padding:10px}
 <div class="marquee" aria-hidden="true"><div class="mq-track" id="mq"></div></div>
 
 <main class="wrap">
-  <section>
-    <div class="sec-head"><span class="kicker">بتشتغل إزاي؟</span><h2>3 خطوات وبس</h2></div>
-    <div class="steps">
-      <div class="step"><span class="n">1</span><div class="bubble"><svg class="ic"><use href="#i-chat"/></svg></div><b>جاوبي</b><small>هدفك والمنطقة اللي مضايقاكي</small></div>
-      <div class="step"><span class="n">2</span><div class="bubble"><svg class="ic"><use href="#i-spark"/></svg></div><b>خدي ترشيحك</b><small>الخدمة الأنسب ليكي وليه</small></div>
-      <div class="step"><span class="n">3</span><div class="bubble"><svg class="ic"><use href="#i-wa"/></svg></div><b>احجزي</b><small>رسالة واتساب جاهزة</small></div>
+  <section id="goals">
+    <div class="sec-head"><span class="kicker">ابدأي من هنا</span><h2>إيه هدفك؟</h2><p>اختاري هدفك، ونكمّل معاكي بسؤالين بس.</p></div>
+    <div class="goals">
+      <button class="goal" data-g="loss"><img src="img/nutrition.jpg" alt="" loading="lazy"><span><b>أنزل وزن</b><small>وزن زيادة عايزة أخسه</small></span></button>
+      <button class="goal" data-g="fat"><img src="img/cryo.jpg" alt="" loading="lazy" style="object-position:50% 35%"><span><b>دهون في مكان معين</b><small>بطن، جنب، فخاد، دراعات</small></span></button>
+      <button class="goal" data-g="tight"><img src="img/hifu.jpg" alt="" loading="lazy"><span><b>شد الترهلات</b><small>الجلد مش مشدود زي الأول</small></span></button>
+      <button class="goal" data-g="fit"><img src="img/gym.jpg" alt="" loading="lazy"><span><b>قوام أحلى</b><small>عضل أقوى وشكل متناسق</small></span></button>
     </div>
+    <button class="unsure js-start">مش متأكدة؟ <u>جاوبي على الأسئلة من الأول</u></button>
   </section>
 
   <section id="services">
@@ -441,7 +454,7 @@ const ic = (id, cls='ic') => `<svg class="${cls}"><use href="#${id}"/></svg>`;
 const AFTER = 'بيتحدد بعد الكشف، ومش مناسب لكل الناس';
 
 const S = {
-  nutrition:{name:'التغذية العلاجية',en:'Clinical Nutrition',short:'نظام أكل على مقاس جسمك',does:'نظام أكل معمول على جسمك وحياتك، تقدري تكمّلي عليه',who:'أي حد عايز ينزل وزن صح ويثبّت',warn:'بيتعمل بعد كشف وقياسات',cat:'base'},
+  nutrition:{name:'التغذية العلاجية',en:'Clinical Nutrition',photo:'img/nutrition.jpg',short:'نظام أكل على مقاس جسمك',does:'نظام أكل معمول على جسمك وحياتك، تقدري تكمّلي عليه',who:'أي حد عايز ينزل وزن صح ويثبّت',warn:'بيتعمل بعد كشف وقياسات',cat:'base'},
   inbody:{name:'قياس InBody',en:'Body Analysis',short:'اعرفي جسمك فيه إيه',photo:'img/inbody.jpg',does:'بيوريكي جسمك فيه كام دهون وكام عضل وكام مية',who:'قبل أي برنامج وفي كل متابعة',warn:'قراءة تقديرية بيشرحها لك الدكتور',cat:'base'},
   cryo:{name:'تبريد الدهون',en:'Cryolipolysis',short:'لدهون منطقة محددة',photo:'img/cryo.jpg',does:'تبريد منطقة دهون محددة عشان تصغر بالتدريج',who:'دهون عنيدة في مكان معين',warn:AFTER,cat:'fat'},
   cavitation:{name:'الكافيتيشن',en:'Cavitation',short:'موجات صوتية للدهون الموضعية',photo:'img/cavitation.jpg',does:'موجات صوتية بتشتغل على دهون منطقة محددة',who:'دهون موضعية مع نظام أكل',warn:AFTER,cat:'fat'},
@@ -449,9 +462,8 @@ const S = {
   radium:{name:'Radium',en:'Skin Tightening',short:'لشد الترهلات',does:'جهاز بيساعد في شد الترهلات وتحسين شكل الجلد',who:'ترهلات بعد نزول الوزن أو في مناطق معينة',warn:AFTER,cat:'tight'},
   hifu:{name:'الهايفو',en:'HIFU',short:'موجات مركّزة لشد الجلد',photo:'img/hifu.jpg',does:'موجات مركّزة في نقطة واحدة تحت الجلد',who:'شد الجلد ومناطق محددة حسب التقييم',warn:AFTER,cat:'tight'},
   rf:{name:'الترددات الحرارية',en:'Radio Frequency',short:'حرارة لطيفة لشد الجلد',photo:'img/rf.jpg',does:'حرارة لطيفة بتساعد في شد الجلد',who:'ترهل خفيف بعد نزول الوزن',warn:AFTER,cat:'tight'},
-  gym:{name:'الجيم',en:'Women Health Gym',short:'تمارين تثبّت النتيجة',does:'تمارين بتحافظ على عضلك وتثبّت النتيجة',who:'كل الناس، كل واحدة بمستواها',warn:'بنحدد التمرين المناسب بعد التقييم',cat:'fit'},
+  gym:{name:'الجيم',en:'Women Health Gym',photo:'img/gym.jpg',short:'تمارين تثبّت النتيجة',does:'تمارين بتحافظ على عضلك وتثبّت النتيجة',who:'كل الناس، كل واحدة بمستواها',warn:'بنحدد التمرين المناسب بعد التقييم',cat:'fit'},
   crazyfit:{name:'كريزي فيت',en:'Crazy Fit',short:'منصة اهتزاز للعضلات',photo:'img/crazyfit.jpg',fit:'contain',does:'منصة بتهز الجسم كله وتنشّط العضلات',who:'تنشيط عضلي مساعد مع البرنامج',warn:AFTER,cat:'fit'},
-  cylinder:{name:'السلندر',en:'Roller Massage',short:'تدليك بالأسطوانات',does:'أسطوانات دوّارة بتعمل تدليك ميكانيكي للجسم',who:'عامل مساعد مع برنامج التخسيس',warn:AFTER,cat:'fit'},
   meso:{name:'الميزوثيرابي',en:'Mesotherapy',short:'إجراء طبي بعد التقييم',photo:'img/meso.jpg',does:'حقن موضعية بيعملها مختص مؤهل',who:'بيتقرر بعد تقييم طبي بس',warn:'إجراء طبي، مش بيتعمل غير بعد الكشف',cat:'med',med:1},
   mounjaro:{name:'بديل التكميم (مونجارو)',short:'دواء بروشتة وتحت متابعة',does:'دواء بيتصرف بروشتة وتحت متابعة دكتور',who:'الدكتور بس اللي يقرر إذا كان مناسب ليكي',warn:'ممنوع تاخديه من غير دكتور',cat:'med',med:1},
 };
@@ -526,7 +538,7 @@ function buildFlow(){
   else if (A.goal && A.goal!=='unsure') flow.push('area');
   flow.push('safe');
 }
-function open(){A={};idx=0;buildFlow();ov.classList.add('show');document.body.style.overflow='hidden';renderQ();}
+function open(g){A={};idx=0;if(typeof g==='string'){A.goal=g;buildFlow();idx=1;}else buildFlow();ov.classList.add('show');document.body.style.overflow='hidden';renderQ();}
 function close(){ov.classList.remove('show');document.body.style.overflow='';}
 function setProg(){
   const total = A.goal ? flow.length : 3;
@@ -582,8 +594,8 @@ function recommend(){
   } else if (g==='fit'){
     main='gym';
     why = 'عشان القوام المتناسق بيتبني بالعضل، والتمارين في الجيم بتحافظ على عضلك وتثبّت النتيجة، كل واحدة بمستواها.';
-    also=['crazyfit','cylinder','inbody'];
-    plan=[['قياس InBody','نعرف نسبة العضل والدهون عندك'],['برنامج تمارين في الجيم','على مستواكي وهدفك'],['جلسات مساعدة','زي كريزي فيت والسلندر حسب التقييم']];
+    also=['crazyfit','inbody','nutrition'];
+    plan=[['قياس InBody','نعرف نسبة العضل والدهون عندك'],['برنامج تمارين في الجيم','على مستواكي وهدفك'],['جلسات مساعدة','زي كريزي فيت حسب التقييم']];
   } else {
     main='inbody';
     why = 'عشان أحسن بداية إنك تعرفي جسمك فيه إيه بالظبط. قياس InBody مع الكشف بيوضح للدكتور يبدأ معاكي منين.';
@@ -606,7 +618,7 @@ function renderResult(){
     card = `<div class="hero-card"><div class="hc-media ${s.photo?'ph':''} ${s.fit==='contain'?'light':''}">${media(r.main)}<span class="tag">الأنسب ليكي</span></div>
       <div class="hc-body"><h3>${s.name}</h3>${s.en?`<p class="sub en-sub">${s.en}</p>`:''}
       <div class="why"><b>${ic('i-spark')}ليه مناسب ليكي؟</b><p>${r.why}</p></div>
-      <div class="facts">${factsHTML(s)}</div></div></div>`;
+      <div class="fact warn" style="margin-top:12px">${ic('i-warn')}<span>${s.warn}</span></div></div></div>`;
   }
   const mainName = r.safe ? 'كشف وتقييم' : S[r.main].name;
   const msg = `أهلاً د. يوسف، جاوبت على أسئلة مستشار التخسيس والترشيح كان: ${mainName}. عايزة أحجز كشف.`;
@@ -625,7 +637,8 @@ function renderResult(){
   document.getElementById('again').onclick=()=>{A={};idx=0;buildFlow();renderQ();};
 }
 
-document.querySelectorAll('.js-start').forEach(b=>b.onclick=open);
+document.querySelectorAll('.js-start').forEach(b=>b.onclick=()=>open());
+document.querySelectorAll('.goal').forEach(b=>b.onclick=()=>open(b.dataset.g));
 document.getElementById('ovClose').onclick=close;
 document.getElementById('ovBack').onclick=()=>{ if(idx===0) return close(); idx--; renderQ(); };
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
