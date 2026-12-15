@@ -337,6 +337,15 @@ a{color:inherit;text-decoration:none}
 .proof-row img{width:100%;height:100%;object-fit:cover}
 .proof-n{font-size:11.5px;color:var(--muted);text-align:center;padding:4px 18px 0}
 .proof.dark .proof-n{color:#8E97AE}
+
+.proof-list{display:grid;gap:14px;padding:0 16px 8px}
+.proof.dark .proof-list{padding:0 20px 8px}
+.ba{position:relative;border-radius:22px;overflow:hidden;border:1.5px solid rgba(200,164,93,.6);box-shadow:0 18px 36px -18px rgba(0,0,0,.7);background:#0E1630}
+.ba img{width:100%;height:auto}
+.ba .tg{position:absolute;bottom:12px;font-family:Alexandria;font-weight:800;font-size:14px;padding:5px 16px;border-radius:12px;color:#1B1406;background:linear-gradient(180deg,#EED9A0,#C8A45D);box-shadow:0 6px 14px -6px rgba(0,0,0,.6)}
+.ba .tg.b{left:24%;transform:translateX(-50%)}
+.ba .tg.a{right:24%;transform:translateX(50%)}
+.ba .cv{position:absolute;display:grid;place-items:center;font-family:Alexandria;font-weight:800;font-size:clamp(14px,4.4vw,22px);color:#1B1406;background:linear-gradient(180deg,#F1DCA6,#C8A45D);border-radius:10px;box-shadow:0 6px 14px -6px rgba(0,0,0,.6)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media (max-width:360px){.w-copy h1{font-size:25px}.fld input{font-size:26px}}
 </style>
@@ -574,10 +583,14 @@ function branchesHTML(base){return `<div class="branches">${BRANCHES.map(b=>`<di
   <div class="days">${DAYS.map((d,i)=>`<span class="day ${b.days.includes(i)?'on':''}">${d}</span>`).join('')}</div>
   <p class="addr">${b.addr}</p>
   <a class="mini-wa" href="${wa(base+`\n\nالفرع: ${b.name}`)}" target="_blank" rel="noopener">${ic('i-wa')}احجزي في ${b.name}</a></div>`).join('')}</div>`}
-const RESULTS=Array.from({length:16},(_,i)=>`img/results/r${String(i+1).padStart(2,'0')}.jpg`);
+const RESULTS=[
+  {src:'img/results/ba1.jpg',w:1200,h:1185},
+  {src:'img/results/ba3.jpg',w:1200,h:991,cover:[['قبل',3.6,6.6,16.8,15.5],['بعد',80.3,7.6,16.8,15.1]]},
+  {src:'img/results/ba4.jpg',w:1200,h:959,cover:[['قبل',2.6,5,16.7,17.8],['بعد',80.8,5,16.7,17.8]]},
+  {src:'img/results/ba2.jpg',w:1200,h:1101,labels:1}];
 function proofHTML(dark=false){return `<div class="proof ${dark?'dark':''}">
   <div class="proof-h"><span class="pill-gold"><i></i>نتايج حقيقية</span><h3>ناس خست معانا</h3><p>صور قبل وبعد من مرضى عيادتنا.</p></div>
-  <div class="proof-row">${RESULTS.map((src,i)=>`<figure><img src="${src}" alt="قبل وبعد ${i+1}" loading="lazy"></figure>`).join('')}</div>
+  <div class="proof-list">${RESULTS.map((r,i)=>`<figure class="ba"><img src="${r.src}" width="${r.w}" height="${r.h}" alt="قبل وبعد ${i+1}" loading="lazy">${r.labels?'<span class="tg b">قبل</span><span class="tg a">بعد</span>':''}${(r.cover||[]).map(([t,l,tp,w,h])=>`<span class="cv" style="left:${l}%;top:${tp}%;width:${w}%;height:${h}%">${t}</span>`).join('')}</figure>`).join('')}</div>
   <p class="proof-n">النتيجة بتختلف من شخص للتاني، وخطتك بيحددها الدكتور بعد الكشف.</p></div>`}
 const RTOP=`<div class="r-top"><div class="brand"><b>Physio <span>Art</span></b><small>د. يوسف المصري</small></div><button class="icon-btn" onclick="document.getElementById('again').click()" aria-label="ابدأي من الأول">${ic('i-redo')}</button></div>`;
 const labRow=(k,i,cls='')=>{const l=LABS[k];return `<div class="ls-i ${cls}"><div class="ph">${l.img?`<img src="${l.img}" alt="${l.ar}">`:`<span>${i}</span>`}</div><div class="t"><b>${l.ar}</b><small>${l.en}</small></div><span class="box"></span></div>`};

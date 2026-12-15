@@ -585,10 +585,10 @@ function branchesHTML(base){return `<div class="branches">${BRANCHES.map(b=>`<di
   <p class="addr">${b.addr}</p>
   <a class="mini-wa" href="${wa(base+`\n\nالفرع: ${b.name}`)}" target="_blank" rel="noopener">${ic('i-wa')}احجزي في ${b.name}</a></div>`).join('')}</div>`}
 const RESULTS=[
-  {src:'img/results/ba1.jpg',w:900,h:889},
-  {src:'img/results/ba3.jpg',w:900,h:744,cover:[['قبل',3.6,6.6,16.8,15.5],['بعد',80.3,7.6,16.8,15.1]]},
-  {src:'img/results/ba4.jpg',w:900,h:719,cover:[['قبل',2.6,5,16.7,17.8],['بعد',80.8,5,16.7,17.8]]},
-  {src:'img/results/ba2.jpg',w:900,h:826,labels:1}];
+  {src:'img/results/ba1.jpg',w:1200,h:1185},
+  {src:'img/results/ba3.jpg',w:1200,h:991,cover:[['قبل',3.6,6.6,16.8,15.5],['بعد',80.3,7.6,16.8,15.1]]},
+  {src:'img/results/ba4.jpg',w:1200,h:959,cover:[['قبل',2.6,5,16.7,17.8],['بعد',80.8,5,16.7,17.8]]},
+  {src:'img/results/ba2.jpg',w:1200,h:1101,labels:1}];
 function proofHTML(dark=false){return `<div class="proof ${dark?'dark':''}">
   <div class="proof-h"><span class="pill-gold"><i></i>نتايج حقيقية</span><h3>ناس خست معانا</h3><p>صور قبل وبعد من مرضى عيادتنا.</p></div>
   <div class="proof-list">${RESULTS.map((r,i)=>`<figure class="ba"><img src="${r.src}" width="${r.w}" height="${r.h}" alt="قبل وبعد ${i+1}" loading="lazy">${r.labels?'<span class="tg b">قبل</span><span class="tg a">بعد</span>':''}${(r.cover||[]).map(([t,l,tp,w,h])=>`<span class="cv" style="left:${l}%;top:${tp}%;width:${w}%;height:${h}%">${t}</span>`).join('')}</figure>`).join('')}</div>
