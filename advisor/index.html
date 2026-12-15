@@ -342,7 +342,7 @@ img.contain{object-fit:contain!important;padding:10px}
     <symbol id="s-hifu" viewBox="0 0 24 24"><path d="M6 3.5h12v4H6z"/><path d="M7 7.5l5 10 5-10"/><circle cx="12" cy="18" r="2"/></symbol>
     <symbol id="s-cylinder" viewBox="0 0 24 24"><circle cx="7.5" cy="10" r="4"/><circle cx="16.5" cy="10" r="4"/><circle cx="7.5" cy="10" r="1"/><circle cx="16.5" cy="10" r="1"/><path d="M3 18.5c3-1.5 6-1.5 9 0s6 1.5 9 0"/></symbol>
     <symbol id="s-crazyfit" viewBox="0 0 24 24"><rect x="5" y="15" width="14" height="4" rx="1.5"/><path d="M9 15l1.5-6h3L15 15M12 9V6M10 6h4"/><path d="M2.5 13.5l1.5 1.5-1.5 1.5M21.5 13.5L20 15l1.5 1.5"/></symbol>
-    <symbol id="s-radium" viewBox="0 0 24 24"><path d="M4 9c2.7 2 5.3 3 8 3s5.3-1 8-3"/><path d="M4 15c2.7-2 5.3-3 8-3s5.3 1 8 3"/><path d="M12 3v3M12 18v3"/></symbol>
+    <symbol id="s-ems" viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="2"/><path d="M7 21l1.5-7.5L6 9.5l6-1.5 6 1.5-2.5 4L17 21"/><path d="M12.8 10.5l-2 3h2.4l-2 3"/></symbol>
     <symbol id="s-meso" viewBox="0 0 24 24"><path d="M12 3.5c2.8 3.7 4.5 6.5 4.5 9a4.5 4.5 0 0 1-9 0c0-2.5 1.7-5.3 4.5-9z"/></symbol>
     <symbol id="s-mounjaro" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="11" rx="2.5"/><path d="M9 8V5.5h6V8M12 11v5M9.5 13.5h5"/></symbol>
     <symbol id="s-gym" viewBox="0 0 24 24"><path d="M4 9.5v5M20 9.5v5M6.8 7.5v9M17.2 7.5v9M6.8 12h10.4"/></symbol>
@@ -458,7 +458,7 @@ const S = {
   cryo:{name:'تبريد الدهون',en:'Cryolipolysis',short:'لدهون منطقة محددة',photo:'img/cryo.jpg',does:'تبريد منطقة دهون محددة عشان تصغر بالتدريج',who:'دهون عنيدة في مكان معين',warn:AFTER,cat:'fat'},
   cavitation:{name:'الكافيتيشن',en:'Cavitation',short:'موجات صوتية للدهون الموضعية',photo:'img/cavitation.jpg',does:'موجات صوتية بتشتغل على دهون منطقة محددة',who:'دهون موضعية مع نظام أكل',warn:AFTER,cat:'fat'},
   laser:{name:'الليزر البارد',en:'Cold Laser',short:'عامل مساعد في المقاسات',photo:'img/laser.jpg',does:'ضوء ليزر هادي من غير حرارة، بيساعد في المقاسات',who:'عامل مساعد مع البرنامج، مش لوحده',warn:AFTER,cat:'fat'},
-  radium:{name:'Radium',en:'Skin Tightening',short:'لشد الترهلات',does:'جهاز بيساعد في شد الترهلات وتحسين شكل الجلد',who:'ترهلات بعد نزول الوزن أو في مناطق معينة',warn:AFTER,cat:'tight'},
+  ems:{name:'جلسة EMS',en:'Electrical Muscle Stimulation',short:'تقوية عضلات وتخسيس وشد',does:'تحفيز كهربائي للعضلات، بيساعد في تقوية العضلات والتخسيس وشد الترهلات',who:'اللي عايزة تقوّي عضلها أو تخس أو تشد الترهلات',warn:AFTER,cat:'fit'},
   hifu:{name:'الهايفو',en:'HIFU',short:'موجات مركّزة لشد الجلد',photo:'img/hifu.jpg',does:'موجات مركّزة في نقطة واحدة تحت الجلد',who:'شد الجلد ومناطق محددة حسب التقييم',warn:AFTER,cat:'tight'},
   rf:{name:'الترددات الحرارية',en:'Radio Frequency',short:'حرارة لطيفة لشد الجلد',photo:'img/rf.jpg',does:'حرارة لطيفة بتساعد في شد الجلد',who:'ترهل خفيف بعد نزول الوزن',warn:AFTER,cat:'tight'},
   gym:{name:'الجيم',en:'Women Health Gym',photo:'img/gym.jpg',short:'تمارين تثبّت النتيجة',does:'تمارين بتحافظ على عضلك وتثبّت النتيجة',who:'كل الناس، كل واحدة بمستواها',warn:'بنحدد التمرين المناسب بعد التقييم',cat:'fit'},
@@ -586,14 +586,14 @@ function recommend(){
     also = main==='cryo' ? ['cavitation','laser','nutrition'] : main==='laser' ? ['cavitation','cryo','nutrition'] : ['laser','cavitation','inbody'];
     plan=[['كشف وقياس InBody','نحدد المنطقة ونقيسها قبل ما نبدأ'],[`جلسات ${S[main].name}`, main==='nutrition'?'أكل على مقاسك مع متابعة':`على منطقة ${where}`],['نظام أكل يثبّت النتيجة','عشان الدهون متتجمعش تاني']];
   } else if (g==='tight'){
-    main='radium';
-    why = `عشان هدفك شد الترهلات${where?` في ${where}`:''}، وده بالظبط الشغل اللي جهاز Radium معمول له.`;
+    main='ems';
+    why = `عشان هدفك شد الترهلات${where?` في ${where}`:''}، وجلسة EMS بتساعد في شد الترهلات وتقوية العضل تحت الجلد.`;
     also=['hifu','rf','gym'];
-    plan=[['كشف وتقييم الترهل','الدكتور يحدد درجته والجهاز الأنسب'],['جلسات Radium',where?`على منطقة ${where}`:'على المنطقة اللي محتاجاها'],['تمارين تقوّي العضل تحت الجلد','عشان الشكل يفضل مشدود']];
+    plan=[['كشف وتقييم الترهل','الدكتور يحدد درجته والجهاز الأنسب'],['جلسات EMS',where?`على منطقة ${where}`:'على المنطقة اللي محتاجاها'],['تمارين تقوّي العضل تحت الجلد','عشان الشكل يفضل مشدود']];
   } else if (g==='fit'){
     main='gym';
     why = 'عشان القوام المتناسق بيتبني بالعضل، والتمارين في الجيم بتحافظ على عضلك وتثبّت النتيجة، كل واحدة بمستواها.';
-    also=['crazyfit','inbody','nutrition'];
+    also=['ems','crazyfit','inbody'];
     plan=[['قياس InBody','نعرف نسبة العضل والدهون عندك'],['برنامج تمارين في الجيم','على مستواكي وهدفك'],['جلسات مساعدة','زي كريزي فيت حسب التقييم']];
   } else {
     main='inbody';
