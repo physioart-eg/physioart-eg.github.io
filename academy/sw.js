@@ -1,12 +1,12 @@
 /* Women Health Fitness Academy service worker. Generated at build time:
    version and file list are filled in by the vite plugin in vite.config.ts. */
-const VERSION = 'b8d801132c';
+const VERSION = '5660c7f44d';
 const SHELL = `wh-shell-${VERSION}`;
 const IMAGES = 'wh-images-v1';
 const DATA = 'wh-data-v1';
 // Videos are cached ONLY when the member taps "save for offline" (never automatically).
 const VIDEOS = 'wh-videos-v1';
-const PRECACHE = ["./","index.html","manifest.webmanifest","icons/icon-192.png","icons/icon.svg","brand/women-health-wordmark.svg","brand/women-health-logo.svg","assets/index-DMjPrRQO.js","assets/index-D9CbRCsz.css","assets/poppins-latin-400-normal-cpxAROuN.woff2","assets/poppins-latin-500-normal-C8OXljZJ.woff2","assets/poppins-latin-600-normal-zEkxB9Mr.woff2","assets/zain-arabic-400-normal-EP6sGw1D.woff2","assets/zain-arabic-700-normal-DMq90BUR.woff2","assets/zain-arabic-900-normal-D-WKEE-a.woff2","assets/zain-latin-400-normal-BnyQR4H5.woff2","assets/zain-latin-700-normal-_CqcNhgr.woff2","assets/zain-latin-900-normal-Dom649mF.woff2"];
+const PRECACHE = ["./","index.html","manifest.webmanifest","icons/icon-192.png","icons/icon.svg","brand/women-health-wordmark.svg","brand/women-health-logo.svg","assets/index-BqlQzJ2i.js","assets/BrowsePage-DMyVAe60.js","assets/CategoryPage-Z7MZN8bH.js","assets/ChipRow-BbkSnbP3.js","assets/ExercisePage-Cmniv8Am.js","assets/FavoritesPage-IEfmAxSc.js","assets/HistoryPage-B6F2e2TU.js","assets/PageHeader-CgyRqQus.js","assets/SearchPage-OSppn63I.js","assets/SectionPage-88qZZ4op.js","assets/arabic-C5RpWTm0.js","assets/loader-circle-CfQJJ33F.js","assets/index-DwG6igSB.css","assets/poppins-latin-400-normal-cpxAROuN.woff2","assets/poppins-latin-500-normal-C8OXljZJ.woff2","assets/poppins-latin-600-normal-zEkxB9Mr.woff2","assets/zain-arabic-400-normal-EP6sGw1D.woff2","assets/zain-arabic-700-normal-DMq90BUR.woff2","assets/zain-arabic-900-normal-D-WKEE-a.woff2","assets/zain-latin-400-normal-BnyQR4H5.woff2","assets/zain-latin-700-normal-_CqcNhgr.woff2","assets/zain-latin-900-normal-Dom649mF.woff2"];
 const MAX_IMAGES = 300;
 
 self.addEventListener('install', (event) => {
