@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#091326">
+<title>مستشار المونجارو | Physio Art – د. يوسف المصري</title>
+<meta name="description" content="اعرفي المونجارو مناسب لجسمك ولا لأ، وإيه التحاليل اللي محتاجاها قبل الكشف مع د. يوسف المصري.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#101B35; --deep:#091326; --ink:#0E1630; --gold:#C8A45D; --gold-l:#E6CF97; --gold-d:#A8853F;
+  --purple:#5B2E86; --purple-l:#7B4BB0; --paper:#F6F4EF; --line:#E7E2D6; --muted:#6B7287;
+  --wa:#1FAF5A; --r:22px;
+  --sh:0 1px 2px rgba(16,27,53,.05),0 12px 32px -14px rgba(16,27,53,.22);
+  --glass:rgba(255,255,255,.72);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{overflow-x:hidden;font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,.disp{font-family:Alexandria,"IBM Plex Sans Arabic",sans-serif;line-height:1.3;letter-spacing:-.01em}
+img{display:block;max-width:100%}
+button,input{font:inherit;color:inherit;background:none;border:0}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.en{direction:ltr;unicode-bidi:isolate}
+[hidden]{display:none!important}
+
+/* ===== backdrop (soft medical glass) ===== */
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:var(--paper)}
+.bg i{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55}
+.bg i:nth-child(1){width:340px;height:340px;top:-120px;left:-110px;background:#EADBB8}
+.bg i:nth-child(2){width:300px;height:300px;top:38%;right:-150px;background:#DCCDF0}
+.bg i:nth-child(3){width:260px;height:260px;bottom:-120px;left:10%;background:#F0E6D2}
+
+/* ===== welcome ===== */
+.welcome{min-height:100dvh;display:flex;flex-direction:column;position:relative;overflow:hidden;color:#fff;
+  background:radial-gradient(70% 40% at 50% 24%,rgba(200,164,93,.24) 0%,rgba(200,164,93,0) 70%),radial-gradient(80% 55% at 100% 0%,#3A2266 0%,rgba(58,34,102,0) 62%),radial-gradient(70% 45% at 0% 80%,rgba(123,75,176,.28),rgba(123,75,176,0) 70%),linear-gradient(180deg,#060D1E 0%,#0C1630 55%,#101B35 100%)}
+.welcome:before{content:"";position:absolute;inset:0;opacity:.14;pointer-events:none;background:repeating-linear-gradient(115deg,transparent 0 38px,rgba(200,164,93,.4) 38px 39px)}
+.w-in{position:relative;z-index:1;max-width:560px;width:100%;margin:0 auto;padding:0 20px calc(18px + env(safe-area-inset-bottom));flex:1;display:flex;flex-direction:column}
+.w-top{display:flex;align-items:center;justify-content:space-between;height:66px}
+.brand{display:flex;flex-direction:column;line-height:1.1}
+.brand b{font-family:Alexandria;font-weight:800;font-size:19px;letter-spacing:.01em}
+.brand b span{color:var(--gold)}
+.brand small{font-size:11px;color:var(--gold-l);opacity:.9;margin-top:3px;letter-spacing:.14em;direction:ltr;text-align:right}
+.pill-gold{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:var(--gold-l);background:rgba(200,164,93,.12);border:1px solid rgba(200,164,93,.35);padding:6px 12px;border-radius:999px}
+.pill-gold i{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(200,164,93,.22)}
+.w-stage{position:relative;height:392px;margin:6px -4px 0}
+.halo{position:absolute;left:50%;top:6px;transform:translateX(-50%);width:300px;height:300px;border-radius:50%;border:1px solid rgba(200,164,93,.22)}
+.halo:after{content:"";position:absolute;inset:-34px;border-radius:50%;border:1px dashed rgba(200,164,93,.16);animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.portrait{position:absolute;left:50%;top:22px;transform:translateX(-50%);width:236px;height:312px;border-radius:130px 130px 28px 28px;overflow:hidden;border:2px solid var(--gold);box-shadow:0 0 0 8px rgba(200,164,93,.1),0 44px 70px -30px rgba(0,0,0,.95)}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 9%}
+.portrait:after{content:"";position:absolute;inset:auto 0 0 0;height:30%;background:linear-gradient(180deg,transparent,rgba(9,19,38,.55))}
+.gchip{position:absolute;z-index:2;display:flex;align-items:center;gap:8px;padding:8px 12px 8px 10px;border-radius:16px;font-size:12.5px;font-weight:700;color:#fff;white-space:nowrap;
+  background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.2);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 16px 30px -16px rgba(0,0,0,.8);animation:float 6s ease-in-out infinite}
+.gchip .ic{width:18px;height:18px;color:var(--gold)}
+.gchip b{display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:rgba(9,19,38,.55);border:1px solid rgba(200,164,93,.4)}
+.c1{right:-2px;top:64px}.c2{left:-2px;top:150px;animation-delay:-2s}.c3{right:6px;top:236px;animation-delay:-4s}
+@keyframes float{50%{transform:translateY(-6px)}}
+.nameplate{position:absolute;left:50%;bottom:0;transform:translateX(-50%);z-index:3;text-align:center;background:linear-gradient(180deg,#1A2550,#101B35);border:1px solid rgba(200,164,93,.55);border-radius:20px;padding:10px 22px;box-shadow:0 18px 40px -18px rgba(0,0,0,.9);white-space:nowrap}
+.nameplate b{display:block;font-family:Alexandria;font-size:20px}
+.nameplate span{font-size:12.5px;color:var(--gold-l)}
+.w-copy{text-align:center;margin-top:22px}
+.w-copy h1{font-size:27px;font-weight:800;line-height:1.35}
+.w-copy h1 em{font-style:normal;background:linear-gradient(90deg,#F1DCA6,#C8A45D);-webkit-background-clip:text;background-clip:text;color:transparent}
+.w-copy p{color:#C3CADB;font-size:14.5px;margin-top:8px}
+.w-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
+.w-meta span{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11.5px;font-weight:600;color:#D4D9E6;text-align:center;padding:10px 4px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+.w-meta .ic{width:20px;height:20px;color:var(--gold)}
+.w-foot{margin-top:auto;padding-top:18px}
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:58px;border-radius:18px;font-family:Alexandria;font-weight:700;font-size:17px;transition:transform .15s,opacity .2s,filter .2s}
+.cta:active{transform:scale(.98)}
+.cta-gold{background:linear-gradient(180deg,#DDBC77,#B9934A);color:#1B1406;box-shadow:0 14px 30px -12px rgba(200,164,93,.75),inset 0 1px 0 rgba(255,255,255,.45)}
+.cta-navy{background:linear-gradient(180deg,#1A2550,#0C1630);color:#fff;box-shadow:0 14px 30px -14px rgba(16,27,53,.8),inset 0 1px 0 rgba(255,255,255,.1)}
+.cta-navy .ic{color:var(--gold)}
+.cta-wa{background:linear-gradient(180deg,#25C066,#1A9E52);color:#fff;box-shadow:0 14px 28px -12px rgba(31,175,90,.8),inset 0 1px 0 rgba(255,255,255,.25)}
+.cta[disabled]{opacity:.38;filter:grayscale(.4);pointer-events:none}
+.disc{font-size:11.5px;color:var(--muted);text-align:center;padding:14px 8px 2px}
+.welcome .disc{color:#8E97AE}
+
+/* ===== flow shell ===== */
+.flow{overflow-x:clip;min-height:100dvh;display:flex;flex-direction:column}
+.f-top{position:sticky;top:0;z-index:10;padding:12px 16px 12px;background:linear-gradient(180deg,rgba(246,244,239,.94),rgba(246,244,239,.78));-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid rgba(231,226,214,.7)}
+.f-top .row{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.icon-btn{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:#fff;border:1px solid var(--line);color:var(--ink);flex:none;box-shadow:0 1px 2px rgba(16,27,53,.04)}
+.prog{flex:1}
+.prog small{display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:7px}
+.prog small b{color:var(--ink);font-weight:700}
+.segs{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.segs i{height:5px;border-radius:9px;background:#E5DFD1;overflow:hidden;position:relative}
+.segs i:after{content:"";position:absolute;inset:0;transform:scaleX(0);transform-origin:right;border-radius:9px;background:linear-gradient(90deg,var(--purple-l),var(--gold));transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.segs i.on:after{transform:none}
+.stage{flex:1;width:100%;max-width:560px;margin:0 auto;padding:18px 20px 130px}
+.scr{animation:inR .42s cubic-bezier(.2,.8,.2,1) both}
+.scr.back{animation-name:inL}
+@keyframes inR{from{opacity:0;transform:translateX(-22px)}to{opacity:1;transform:none}}
+@keyframes inL{from{opacity:0;transform:translateX(22px)}to{opacity:1;transform:none}}
+.q-head{margin-bottom:18px}
+.kicker{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--purple);background:#F1EAF8;padding:4px 10px;border-radius:999px}
+.kicker .ic{width:14px;height:14px}
+.q-head h2{font-size:24px;font-weight:800;margin-top:10px}
+.q-head p{color:var(--muted);font-size:14.5px;margin-top:4px}
+.f-bot{position:fixed;inset:auto 0 0 0;z-index:10;padding:14px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(246,244,239,0),rgba(246,244,239,.95) 34%)}
+.f-bot .row{max-width:560px;margin:0 auto}
+.glass{background:var(--glass);border:1px solid rgba(255,255,255,.9);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:var(--sh);border-radius:var(--r)}
+
+/* ===== basics ===== */
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.fld{padding:12px 10px 10px;text-align:center;border-radius:20px;transition:box-shadow .2s,border-color .2s}
+.fld:focus-within{border-color:var(--gold);box-shadow:0 0 0 4px rgba(200,164,93,.16),var(--sh)}
+.fld label{display:flex;align-items:center;justify-content:center;gap:5px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.fld label .ic{width:16px;height:16px;color:var(--gold-d)}
+.fld input{width:100%;text-align:center;font-family:Alexandria;font-weight:800;font-size:30px;line-height:1.2;padding:6px 0 0;direction:ltr;color:var(--ink)}
+.fld input::placeholder{color:#CFC9BB}
+.fld input:focus{outline:none}
+.fld small{display:block;font-size:11.5px;color:#9AA0B1;font-weight:600}
+.gauge{margin-top:16px;padding:16px 16px 14px;position:relative;overflow:hidden}
+.gauge h3{font-size:15px;display:flex;align-items:center;gap:6px}
+.gauge h3 .ic{width:18px;height:18px;color:var(--gold-d)}
+.g-wrap{position:relative;width:100%;max-width:300px;margin:6px auto 0}
+.g-wrap svg{width:100%;height:auto;display:block;overflow:visible}
+.g-val{text-align:center;margin-top:6px}
+.g-val b{display:block;font-family:Alexandria;font-weight:800;font-size:38px;line-height:1;direction:ltr}
+.g-val span{display:inline-block;margin-top:6px;font-size:13px;font-weight:700;padding:3px 12px;border-radius:999px;background:#F1EEE6;color:var(--muted)}
+.g-legend{display:flex;justify-content:space-between;direction:ltr;font-size:10.5px;color:#9AA0B1;font-weight:600;max-width:300px;margin:4px auto 0;padding:0 2px}
+.g-note{font-size:12.5px;color:var(--muted);text-align:center;margin-top:8px}
+#needle{transition:transform .9s cubic-bezier(.3,1.4,.4,1);transform-origin:150px 150px}
+.warnline{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:#8A5A12;background:#FBF3E4;border:1px solid #F0DDB5;border-radius:14px;padding:10px 12px;margin-top:12px}
+.warnline .ic{width:18px;height:18px;margin-top:2px;color:#B7791F}
+
+/* ===== goal cards ===== */
+.goals{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.goal{position:relative;aspect-ratio:1/1.12;border-radius:24px;overflow:hidden;text-align:right;color:#fff;isolation:isolate;box-shadow:0 18px 36px -20px rgba(16,27,53,.7);border:1.5px solid transparent;transition:transform .15s,border-color .2s,box-shadow .2s;
+  background:radial-gradient(70% 55% at 50% 36%,rgba(200,164,93,.26),transparent 70%),linear-gradient(160deg,#16224A,#2A1B4D)}
+.goal:active{transform:scale(.98)}
+.goal .art{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);width:108px;height:108px;border-radius:50%;display:grid;place-items:center;color:var(--gold);border:1px solid rgba(200,164,93,.3);background:radial-gradient(circle,rgba(200,164,93,.12),transparent 70%)}
+.goal .art:after{content:"";position:absolute;inset:-16px;border-radius:50%;border:1px solid rgba(200,164,93,.13)}
+.goal .art .ic{width:54px;height:54px;stroke-width:1.2}
+.goal img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+.goal.has-img:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(9,19,38,.05) 30%,rgba(9,19,38,.9))}
+.goal .t{position:absolute;inset:auto 0 0 0;padding:12px 14px}
+.goal b{display:block;font-family:Alexandria;font-size:16.5px}
+.goal small{display:block;font-size:12px;color:#D3D8E6}
+.goal .tick{position:absolute;top:12px;left:12px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);color:transparent;transition:all .2s}
+.goal .tick .ic{width:16px;height:16px;stroke-width:2.6}
+.goal.sel{border-color:var(--gold);box-shadow:0 0 0 4px rgba(200,164,93,.22),0 18px 36px -20px rgba(16,27,53,.7)}
+.goal.sel .tick{background:var(--gold);border-color:var(--gold);color:#1B1406}
+
+/* ===== safety ===== */
+.calm{display:flex;gap:12px;align-items:center;padding:14px;margin-bottom:14px;border-radius:20px;background:linear-gradient(160deg,#EEF3F0,#F8FAF8);border:1px solid #DCE8E0}
+.calm .badge-i{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;flex:none;background:linear-gradient(160deg,#2F7D5B,#1E5E43);color:#fff;box-shadow:0 10px 20px -10px rgba(30,94,67,.8)}
+.calm p{font-size:13.5px;color:#2C4A3C;line-height:1.6}
+.sq{display:grid;gap:10px}
+.si{padding:14px;border-radius:20px;display:grid;grid-template-columns:44px 1fr;gap:10px 12px;align-items:start;transition:border-color .2s}
+.si .q-ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(160deg,#F3ECDD,#fff);border:1px solid #EFE6D2;color:var(--gold-d)}
+.si p{font-size:14.5px;font-weight:600;line-height:1.55}
+.si p small{display:block;font-size:12px;color:var(--muted);font-weight:500}
+.yn{grid-column:2;display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#F1EEE6;border-radius:14px;padding:4px}
+.yn button{height:36px;border-radius:11px;font-weight:700;font-size:14px;color:#6B7287;transition:all .2s}
+.yn button.on[data-v="0"]{background:#fff;color:#1E5E43;box-shadow:0 2px 8px -2px rgba(16,27,53,.18)}
+.yn button.on[data-v="1"]{background:#fff;color:#9A5B0E;box-shadow:0 2px 8px -2px rgba(16,27,53,.18)}
+.si.flag{border-color:#F0DDB5}
+
+/* ===== labs ===== */
+.lab-sec{display:flex;align-items:center;justify-content:space-between;margin:4px 0 10px}
+.lab-sec h3{font-size:16px;display:flex;align-items:center;gap:8px}
+.lab-sec h3 i{width:8px;height:8px;border-radius:50%;background:var(--gold)}
+.lab-sec span{font-size:12px;font-weight:700;color:var(--muted)}
+.labs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lab{position:relative;border-radius:20px;padding:12px;text-align:right;transition:border-color .2s,box-shadow .2s;display:flex;flex-direction:column;gap:8px;min-height:132px}
+.lab .art{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(150deg,var(--navy),#2A1B4D);color:var(--gold);box-shadow:0 10px 18px -10px rgba(16,27,53,.8)}
+.lab .art .ic{width:26px;height:26px;stroke-width:1.5}
+.lab .art img{width:100%;height:100%;object-fit:cover;border-radius:14px}
+.lab b{font-family:Alexandria;font-size:14.5px;line-height:1.35;display:block}
+.lab .enn{display:block;direction:ltr;text-align:right;font-size:11.5px;font-weight:600;color:var(--gold-d);letter-spacing:.02em}
+.lab .chk{position:absolute;top:12px;left:12px;width:26px;height:26px;border-radius:9px;border:2px solid #D8D2C4;display:grid;place-items:center;color:transparent;transition:all .2s;background:#fff}
+.lab .chk .ic{width:16px;height:16px;stroke-width:2.8}
+.lab.sel{border-color:var(--gold);box-shadow:0 0 0 3px rgba(200,164,93,.18),var(--sh)}
+.lab.sel .chk{background:var(--gold);border-color:var(--gold);color:#1B1406}
+.lab .val{display:none;margin-top:auto}
+.lab.sel .val{display:block}
+.lab .val input{width:100%;height:36px;border-radius:11px;background:#F6F3EC;border:1px solid var(--line);padding:0 10px;font-size:13px;direction:rtl}
+.lab .val input:focus{outline:none;border-color:var(--gold)}
+.extra-note{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;color:#4E3B6B;background:#F3EEF9;border-radius:14px;padding:10px 12px;margin:0 0 10px}
+.extra-note .ic{width:18px;height:18px;color:var(--purple);margin-top:1px}
+.labs.extra .lab .art{background:linear-gradient(150deg,#3A2266,#5B2E86)}
+.info{display:flex;gap:10px;align-items:center;font-size:13px;color:#3A4260;padding:12px 14px;border-radius:16px;margin-top:14px}
+.info .ic{color:var(--gold-d)}
+
+/* ===== health ===== */
+.grp{padding:16px;border-radius:22px;margin-bottom:12px}
+.grp h3{font-size:16px;display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.grp h3 .ic{width:20px;height:20px;color:var(--gold-d)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 14px;border-radius:999px;background:#fff;border:1.5px solid var(--line);font-size:13.5px;font-weight:600;color:#3A4260;transition:all .18s}
+.chip .ic{width:15px;height:15px;stroke-width:2.6;display:none}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.chip.on .ic{display:block;color:var(--gold)}
+.txt{width:100%;height:46px;border-radius:14px;background:#fff;border:1.5px solid var(--line);padding:0 14px;font-size:14px;margin-top:12px}
+.txt:focus{outline:none;border-color:var(--gold)}
+
+/* ===== result ===== */
+.r-head{position:relative;border-radius:28px;overflow:hidden;color:#fff;padding:22px 18px 20px;text-align:center;isolation:isolate;
+  background:radial-gradient(70% 60% at 50% 0%,rgba(200,164,93,.3),transparent 70%),radial-gradient(60% 60% at 100% 100%,rgba(123,75,176,.45),transparent 70%),linear-gradient(160deg,#0B1530,#1E1846);box-shadow:0 24px 50px -24px rgba(16,27,53,.8)}
+.r-head:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.12;background:repeating-linear-gradient(115deg,transparent 0 30px,rgba(200,164,93,.5) 30px 31px)}
+.r-head.eval{background:radial-gradient(70% 60% at 50% 0%,rgba(155,120,210,.32),transparent 70%),radial-gradient(60% 60% at 100% 100%,rgba(200,164,93,.25),transparent 70%),linear-gradient(160deg,#141A38,#2A1B4D)}
+.seal{width:76px;height:76px;margin:2px auto 12px;border-radius:50%;display:grid;place-items:center;position:relative;background:linear-gradient(160deg,#F1DCA6,#C8A45D);color:#2A1E08;box-shadow:0 0 0 8px rgba(200,164,93,.14),0 16px 30px -12px rgba(200,164,93,.9)}
+.seal .ic{width:36px;height:36px;stroke-width:2}
+.r-head.eval .seal{background:linear-gradient(160deg,#D8C6F1,#9B78D2);color:#22113A;box-shadow:0 0 0 8px rgba(155,120,210,.16),0 16px 30px -12px rgba(155,120,210,.9)}
+.r-head small.k{font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--gold-l)}
+.r-head h2{font-size:25px;font-weight:800;margin-top:2px}
+.r-head p{font-size:14px;color:#CDD3E2;margin-top:6px;line-height:1.7}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:16px;border:1px solid rgba(255,255,255,.14);border-radius:18px;background:rgba(255,255,255,.06);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.stats div{padding:10px 4px;text-align:center}
+.stats div+div{border-right:1px solid rgba(255,255,255,.1)}
+.stats b{display:block;font-family:Alexandria;font-size:18px;color:var(--gold);line-height:1.3;direction:ltr}
+.stats span{font-size:11.5px;color:#C9CFDE}
+.r-sec{margin-top:22px}
+.r-top{display:flex;align-items:center;justify-content:space-between;margin:-4px 0 14px}
+.r-top .brand b{color:var(--ink)}
+.r-top .brand small{color:var(--gold-d);letter-spacing:0;direction:rtl;font-weight:600}
+.cat{display:inline-block;margin-top:12px;font-size:12.5px;font-weight:700;padding:4px 12px;border-radius:999px}
+.r-sec>h3{font-size:18px;font-weight:800;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.r-sec>h3 .ic{width:22px;height:22px;color:var(--gold-d)}
+/* lab sheet card (screenshot-ready) */
+.lsheet{border-radius:26px;background:#fff;border:1px solid #EEE6D3;box-shadow:0 20px 46px -26px rgba(16,27,53,.5);overflow:hidden}
+.ls-h{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;background:linear-gradient(160deg,#0B1530,#1E1846);color:#fff}
+.ls-h .brand b{font-size:16px}
+.ls-h .brand small{font-size:10px}
+.ls-h .tag{font-size:11.5px;font-weight:700;color:#1B1406;background:linear-gradient(180deg,#E6CF97,#C8A45D);padding:5px 10px;border-radius:999px;white-space:nowrap}
+.ls-t{padding:14px 16px 4px;display:flex;align-items:center;justify-content:space-between}
+.ls-t h4{font-family:Alexandria;font-size:16px}
+.ls-t span{font-size:12px;color:var(--muted);direction:ltr}
+.ls-list{padding:6px 12px 4px;display:grid;gap:8px}
+.ls-i{display:flex;align-items:center;gap:12px;padding:10px;border-radius:16px;background:#FAF8F3;border:1px solid #F0EBDF}
+.ls-i .art{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;background:linear-gradient(150deg,var(--navy),#2A1B4D);color:var(--gold)}
+.ls-i .art .ic{width:22px;height:22px;stroke-width:1.5}
+.ls-i .art img{width:100%;height:100%;object-fit:cover;border-radius:12px}
+.ls-i .t{flex:1;min-width:0}
+.ls-i b{font-family:Alexandria;font-size:14px;display:block}
+.ls-i small{display:block;direction:ltr;text-align:right;font-size:11.5px;color:var(--gold-d);font-weight:600}
+.ls-i .box{width:22px;height:22px;border-radius:7px;border:2px solid #D8D2C4;flex:none}
+.ls-i.have{background:#F2F7F3;border-color:#DCEBE0}
+.ls-i.have .box{border:0;background:#2F7D5B;display:grid;place-items:center;color:#fff}
+.ls-i.have .box .ic{width:14px;height:14px;stroke-width:3}
+.ls-i .v{font-size:12px;font-weight:700;color:#2F5D48;background:#fff;border:1px solid #DCEBE0;padding:2px 8px;border-radius:8px;max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ls-i.dim{opacity:.75;background:#F7F4FB;border-color:#ECE4F5}
+.ls-i.dim .art{background:linear-gradient(150deg,#3A2266,#5B2E86)}
+.ls-sub{font-size:12px;font-weight:700;color:var(--purple);padding:10px 16px 2px}
+.ls-f{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;color:#4A526B;padding:12px 16px 14px;margin-top:8px;border-top:1px dashed #E7E0D0}
+.ls-f .ic{width:17px;height:17px;color:var(--gold-d);margin-top:2px}
+.alldone{display:flex;gap:10px;align-items:center;padding:12px;border-radius:16px;background:#F2F7F3;border:1px solid #DCEBE0;color:#1E5E43;font-size:13.5px;font-weight:600}
+.alldone .ic{color:#2F7D5B}
+/* steps */
+.tl{position:relative;display:grid;gap:12px}
+.tl:before{content:"";position:absolute;top:24px;bottom:24px;right:21px;width:2px;background:linear-gradient(var(--gold),var(--purple-l));opacity:.4}
+.tl-i{display:flex;gap:14px;align-items:center;position:relative}
+.tl-n{width:44px;height:44px;border-radius:50%;flex:none;display:grid;place-items:center;background:#fff;border:2px solid var(--gold);color:var(--gold-d);z-index:1;box-shadow:0 8px 18px -10px rgba(200,164,93,.9)}
+.tl-n .ic{width:20px;height:20px}
+.tl-c{flex:1;padding:12px 14px;border-radius:18px}
+.tl-c b{font-family:Alexandria;font-size:15px;display:block}
+.tl-c small{color:var(--muted);font-size:12.5px;display:block}
+/* summary */
+.sum{padding:6px 14px;border-radius:20px}
+.sum div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;font-size:13.5px}
+.sum div+div{border-top:1px solid #EEE8DC}
+.sum span{color:var(--muted);flex:none}
+.sum b{font-weight:700;text-align:left}
+/* branches */
+.branches{display:grid;gap:10px}
+.br{padding:14px;border-radius:20px}
+.br-h{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.br-h h4{font-family:Alexandria;font-size:16px;display:flex;align-items:center;gap:6px}
+.br-h h4 .ic{width:20px;height:20px;color:var(--gold-d)}
+.hours{display:flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;color:var(--purple);background:#F3EEF9;padding:4px 10px;border-radius:10px;white-space:nowrap}
+.hours .ic{width:15px;height:15px}
+.days{display:flex;gap:5px;margin:10px 0 8px}
+.day{flex:1;text-align:center;font-size:11px;font-weight:600;padding:6px 0;border-radius:9px;background:#F1EEE6;color:#A0A6B6}
+.day.on{background:var(--navy);color:#fff}
+.addr{font-size:12.5px;color:#4A526B}
+.mini-wa{display:flex;align-items:center;justify-content:center;gap:8px;height:42px;border-radius:13px;background:#EAF7EF;color:#137A3E;font-weight:700;font-size:13.5px;margin-top:10px}
+.mini-wa .ic{width:20px;height:20px}
+.again{display:block;margin:16px auto 0;font-size:13.5px;font-weight:600;color:var(--muted)}
+.again u{text-underline-offset:4px}
+/* stop */
+.stop-art{width:120px;height:120px;margin:10px auto 16px;border-radius:50%;display:grid;place-items:center;position:relative;background:radial-gradient(circle,#fff 0%,#F3EEF9 70%);color:var(--purple);box-shadow:0 0 0 10px rgba(123,75,176,.07),0 0 0 22px rgba(123,75,176,.04)}
+.stop-art .ic{width:56px;height:56px;stroke-width:1.3}
+.stop h2{font-size:24px;font-weight:800;text-align:center}
+.stop>p{text-align:center;color:#4A526B;font-size:15px;margin-top:8px}
+.flaglist{margin-top:16px;padding:6px 14px;border-radius:20px}
+.flaglist div{display:flex;gap:10px;align-items:center;padding:10px 0;font-size:13.5px;font-weight:600}
+.flaglist div+div{border-top:1px solid #EEE8DC}
+.flaglist .ic{width:20px;height:20px;color:var(--purple)}
+
+/* v2 */
+.segs{grid-template-columns:repeat(2,1fr)!important}
+.q-n{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-family:Alexandria;font-weight:800;font-size:15px;color:var(--gold-d);background:linear-gradient(160deg,#F3ECDD,#fff);border:1px solid #EFE6D2;margin-top:2px}
+.si{grid-template-columns:34px 1fr!important}
+.bmi-pill{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:6px 14px 6px 8px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16)}
+.bmi-pill b{font-family:Alexandria;font-size:18px;color:var(--gold);direction:ltr}
+.bmi-pill span{font-size:12px;color:#C9CFDE}
+.bmi-pill i{width:8px;height:8px;border-radius:50%}
+.bmi-pill em{font-style:normal;font-size:13px;font-weight:700}
+.need{border-radius:28px;padding:18px 14px 14px;background:linear-gradient(170deg,#FFFDF8,#F6EFDF);border:1px solid #EADFC6;box-shadow:0 24px 50px -28px rgba(168,133,63,.55)}
+.need-h{padding:0 4px 14px;text-align:center}
+.need-h .pill-gold{color:var(--gold-d);background:#fff;border-color:#E5D6B0}
+.need-h h3{font-size:21px;font-weight:800;margin-top:10px;line-height:1.35}
+.need-h p{font-size:13.5px;color:#5A6178;margin-top:6px}
+.ls-sub{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--purple);padding:12px 16px 4px}
+.ls-sub.main{color:var(--ink)}
+.ls-sub .ic{width:17px;height:17px;color:var(--gold-d)}
+.ls-sub span{margin-inline-start:auto;font-size:11.5px;font-weight:600;color:var(--muted);background:#F3F0E8;padding:2px 9px;border-radius:999px}
+.ls-i .ph{width:66px;height:66px;border-radius:14px;overflow:hidden;flex:none;display:grid;place-items:center;background:linear-gradient(150deg,var(--navy),#2A1B4D);box-shadow:0 8px 16px -10px rgba(16,27,53,.8)}
+.ls-i .ph img{width:100%;height:100%;object-fit:cover}
+.ls-i .ph span{font-family:Alexandria;font-weight:800;font-size:19px;color:var(--gold)}
+.ls-i.dim .ph{background:linear-gradient(150deg,#3A2266,#5B2E86)}
+.ls-i.dim .ph span{color:#E6D7F7}
+.ls-i b{font-size:15px}
+.tl-n{font-family:Alexandria;font-weight:800;font-size:17px}
+
+.proof{margin-top:22px;border-radius:28px;padding:18px 0 14px;background:#fff;border:1px solid #EEE6D3;box-shadow:0 20px 46px -28px rgba(16,27,53,.45);overflow:hidden}
+.proof.dark{margin:26px -20px 0;border-radius:0;background:transparent;border:0;box-shadow:none;padding-bottom:4px}
+.proof-h{text-align:center;padding:0 18px 14px}
+.proof-h h3{font-size:22px;font-weight:800;margin-top:10px}
+.proof-h p{font-size:13.5px;color:var(--muted);margin-top:4px}
+.proof.dark .proof-h p{color:#C3CADB}
+.proof:not(.dark) .pill-gold{color:var(--gold-d);background:#FBF6EA;border-color:#E5D6B0}
+.proof-row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 20px 10px;scrollbar-width:none}
+.proof-row::-webkit-scrollbar{display:none}
+.proof-row figure{flex:none;width:236px;aspect-ratio:1;border-radius:20px;overflow:hidden;scroll-snap-align:center;box-shadow:0 14px 30px -16px rgba(0,0,0,.7);border:1px solid rgba(200,164,93,.45);background:#0E1630}
+.proof-row img{width:100%;height:100%;object-fit:cover}
+.proof-n{font-size:11.5px;color:var(--muted);text-align:center;padding:4px 18px 0}
+.proof.dark .proof-n{color:#8E97AE}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:360px){.w-copy h1{font-size:25px}.fld input{font-size:26px}}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M3.5 20.5l1.2-4.1A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 8.2c.2-.4.5-.5.8-.5h.5c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .5-.1.7l-.6.7c.6 1.2 1.6 2.2 2.8 2.8l.7-.6c.2-.2.5-.2.7-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3-.1.6-.5.8-.6.4-1.5.6-2.6.2-2-.7-3.9-2.6-4.6-4.6-.4-1.1-.2-2 .2-2.6z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3.8L21 19.5H3z"/><path d="M12 10v4.2M12 17h.01"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.6 3.6-5.6 7-5.6s6.2 2 7 5.6"/></symbol>
+  <symbol id="i-ruler" viewBox="0 0 24 24"><rect x="8" y="2.5" width="8" height="19" rx="1.5"/><path d="M8 6.5h3M8 10h2M8 13.5h3M8 17h2"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="16" rx="4"/><path d="M8 9.5a4.5 4.5 0 0 1 8 0"/><path d="M12 9.5l1.6-2"/></symbol>
+  <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 16a8 8 0 1 1 16 0"/><path d="M12 16l3.5-4.5"/><circle cx="12" cy="16" r="1.2"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9.5 3.5h5M10 3.5v6L5.2 18a2 2 0 0 0 1.8 3h10a2 2 0 0 0 1.8-3L14 9.5v-6"/><path d="M7.5 14.5h9"/></symbol>
+  <symbol id="i-steth" viewBox="0 0 24 24"><path d="M6 3.5v5a4.5 4.5 0 0 0 9 0v-5"/><path d="M10.5 13v2.5a4.5 4.5 0 0 0 9 0V14"/><circle cx="19.5" cy="12" r="2"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15.5" rx="3"/><path d="M4 9.5h16M8.5 3v4M15.5 3v4"/><path d="M8.5 13.5l2 2 4-4"/></symbol>
+  <symbol id="i-pill" viewBox="0 0 24 24"><rect x="2.8" y="8.5" width="18.4" height="7" rx="3.5" transform="rotate(-45 12 12)"/><path d="M9.5 9.5l5 5"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10z"/><path d="M7.5 12.5h3l1.2-2.5 1.6 4 1.2-1.5h2"/></symbol>
+  <symbol id="i-redo" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v3h3"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M12 21c-3.9 0-7-2.9-7-6.8V9.5a1.5 1.5 0 0 1 3 0V12M8 12V5.5a1.5 1.5 0 0 1 3 0V11M11 11V4a1.5 1.5 0 0 1 3 0v7M14 11V5.5a1.5 1.5 0 0 1 3 0V14c0 3.9-2 7-5 7"/></symbol>
+  <!-- safety -->
+  <symbol id="s-preg" viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="2"/><path d="M10 8.5c-1.5.6-2.2 2.2-2 4.2l.4 3.3H10l.6 5h2.8l.3-3"/><path d="M12.5 9c2.8.2 4.5 2.4 4.5 4.8 0 2.1-1.4 3.4-3.2 3.7"/></symbol>
+  <symbol id="s-insulin" viewBox="0 0 24 24"><path d="M14.5 4.5l5 5"/><path d="M17 7l-8.8 8.8-3-3L14 4"/><path d="M5.2 12.8l-2 2M8.2 15.8l-2 2"/><path d="M4.2 16.8l3 3"/><path d="M11 9l1.5 1.5M9 11l1.5 1.5"/></symbol>
+  <symbol id="s-stomach" viewBox="0 0 24 24"><path d="M9 3.5v3.3c0 1.6-1 2.3-2.4 2.9C4.8 10.4 4 12 4 14a6.5 6.5 0 0 0 6.5 6.5c3 0 4.2-1.5 6-1.5 2.2 0 3.5-1.6 3.5-4 0-3-2-5-4.5-5-1.8 0-2.5 1-3.5 1S10.5 10.3 10.5 8.8V3.5"/></symbol>
+  <!-- labs -->
+  <symbol id="l-cbc" viewBox="0 0 24 24"><path d="M12 3c3.5 4.3 6 7.6 6 10.6A6 6 0 0 1 6 13.6C6 10.6 8.5 7.3 12 3z"/><circle cx="10.2" cy="14" r="1.5"/><circle cx="13.9" cy="15.8" r="1.1"/><circle cx="13.6" cy="11.7" r=".9"/></symbol>
+  <symbol id="l-fbg" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="3"/><rect x="8.5" y="5.5" width="7" height="5" rx="1.2"/><path d="M12 13.2c1.3 1.6 2 2.6 2 3.4a2 2 0 0 1-4 0c0-.8.7-1.8 2-3.4z"/></symbol>
+  <symbol id="l-a1c" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.8 4.3v3.2h-3.2"/><path d="M12 8.2c1.8 2.2 3 3.8 3 5.2a3 3 0 0 1-6 0c0-1.4 1.2-3 3-5.2z"/></symbol>
+  <symbol id="l-lipid" viewBox="0 0 24 24"><path d="M3 8.5h18M3 15.5h18"/><path d="M3 8.5c1 1.2 1 5.8 0 7M21 8.5c-1 1.2-1 5.8 0 7"/><circle cx="8" cy="12" r="1.4"/><circle cx="12.6" cy="12" r="2"/><circle cx="17" cy="12" r="1"/></symbol>
+  <symbol id="l-liver" viewBox="0 0 24 24"><path d="M3.5 10c0-2.7 2.6-4.3 6.3-4.3 4 0 6.5.7 9 0 1.5-.4 2.2.8 1.7 2.3-1.4 4.1-4.7 7.3-8.7 9.3-2.2 1.1-3.5.4-4-1.3-.4-1.4-1.5-2-2.6-2.6C4.1 12.8 3.5 11.9 3.5 10z"/><path d="M12.2 5.9v6.6"/></symbol>
+  <symbol id="l-kidney" viewBox="0 0 24 24"><path d="M15.5 3.5c-3 0-5.5 2.7-5.5 6.2 0 1.2.8 1.6.8 2.6s-.8 1.5-.8 2.9c0 2.6 2 4.8 4.8 4.8 3.3 0 5.2-3.6 5.2-8.3s-1.5-8.2-4.5-8.2z"/><path d="M10.5 12.3H8c-1.7 0-3 1.3-3 3V21"/></symbol>
+  <symbol id="l-tsh" viewBox="0 0 24 24"><path d="M12 7.5v9.5"/><path d="M12 9.5c-1-2.9-3.4-4.4-5.4-3.5-2 .9-2.4 4-1.6 7 .8 3 3.2 5 5.2 4.4 1.3-.4 1.8-1.6 1.8-3"/><path d="M12 9.5c1-2.9 3.4-4.4 5.4-3.5 2 .9 2.4 4 1.6 7-.8 3-3.2 5-5.2 4.4-1.3-.4-1.8-1.6-1.8-3"/></symbol>
+  <symbol id="l-amy" viewBox="0 0 24 24"><path d="M3.4 14.2c1.4-2.6 3.9-3.2 6.5-2.8 2.7.4 4.7-.4 6.5-2.1 1.4-1.3 3.7-.7 4.1 1 .5 2-1.3 3.5-3.7 4.5-3 1.3-6.1 2-9.3 2.2-2.8.2-5-.6-4.1-2.8z"/><path d="M7 15c3.1-.3 6.6-1 9.6-2.8"/></symbol>
+  <symbol id="l-acr" viewBox="0 0 24 24"><path d="M6.5 3.5h11V6.5h-11z"/><path d="M7.3 6.5h9.4L15.6 19a2 2 0 0 1-2 1.8h-3.2a2 2 0 0 1-2-1.8z"/><path d="M8.6 12.5h6.8"/><path d="M10 15.5h4"/></symbol>
+  <symbol id="l-preg" viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="19" rx="3"/><rect x="10.4" y="8" width="3.2" height="5.5" rx="1"/><path d="M11.4 9.6v2.3M12.6 9.6v2.3"/><path d="M10.5 17.5h3"/></symbol>
+  <!-- goals -->
+  <symbol id="g-loss" viewBox="0 0 24 24"><path d="M8 3c-.4 3.6.8 6-1.1 9.4-1.3 2.4-.8 5.6 1.1 8.1"/><path d="M16 3c.4 3.6-.8 6 1.1 9.4 1.3 2.4.8 5.6-1.1 8.1"/><path d="M4.5 10.6c5 2.4 10 2.4 15 0"/><path d="M4.5 10.6v2.2c5 2.4 10 2.4 15 0v-2.2"/><path d="M8 12.6v1.2M10.6 13.1v1.4M13.4 13.1v1.4M16 12.6v1.2"/></symbol>
+  <symbol id="g-dm" viewBox="0 0 24 24"><path d="M12 3c3.6 4.4 6 7.7 6 10.7A6 6 0 0 1 6 13.7C6 10.7 8.4 7.4 12 3z"/><path d="M7.6 14.5h2.2l1.1-2.3 1.7 4.4 1.2-2.1h2.6"/></symbol>
+  <symbol id="g-pcos" viewBox="0 0 24 24"><path d="M8.5 6.5h7c0 3.6-.9 6.4-2.5 7.8V19h-2v-4.7c-1.6-1.4-2.5-4.2-2.5-7.8z"/><path d="M8.6 7.1c-1.3-1.6-3-2-4.1-1.1"/><path d="M15.4 7.1c1.3-1.6 3-2 4.1-1.1"/><circle cx="4.2" cy="8.6" r="1.8"/><circle cx="19.8" cy="8.6" r="1.8"/><circle cx="3.9" cy="8.3" r=".4"/><circle cx="19.5" cy="8.9" r=".4"/></symbol>
+  <symbol id="g-keep" viewBox="0 0 24 24"><path d="M12 4v15.5"/><path d="M7 19.5h10"/><path d="M4.5 8h15"/><path d="M12 4.5L10.5 8M12 4.5L13.5 8"/><path d="M4.5 8l-2 5.2a2.5 2.5 0 0 0 4 0z"/><path d="M19.5 8l-2 5.2a2.5 2.5 0 0 0 4 0z"/></symbol>
+</defs>
+</svg>
+
+<!-- ============ WELCOME ============ -->
+<section class="welcome" id="welcome">
+  <div class="w-in">
+    <div class="w-top">
+      <div class="brand"><b>Physio <span>Art</span></b><small>CLINICS</small></div>
+      <span class="pill-gold"><i></i>مستشار المونجارو</span>
+    </div>
+    <div class="w-stage">
+      <div class="halo" aria-hidden="true"></div>
+      <div class="portrait"><img src="img/dr-youssef.jpg" alt="د. يوسف المصري" fetchpriority="high"></div>
+      <div class="gchip c1"><b><svg class="ic"><use href="#i-shield"/></svg></b>أمانك أولًا</div>
+      <div class="gchip c2"><b><svg class="ic"><use href="#i-flask"/></svg></b>تحاليلك قبل الكشف</div>
+      <div class="gchip c3"><b><svg class="ic"><use href="#i-gauge"/></svg></b>مؤشر جسمك</div>
+      <div class="nameplate"><b>د. يوسف المصري</b><span>أخصائي العلاج الطبيعي والتغذية العلاجية</span></div>
+    </div>
+    <div class="w-copy">
+      <h1>اعرفي المونجارو <em>مناسب لجسمك</em> ولا لأ<br>قبل ما تبدأي</h1>
+      <p>خطوتين بس، وفي الآخر تعرفي التحاليل اللي هنحتاجها منك قبل الكشف.</p>
+    </div>
+    <div class="w-meta">
+      <span><svg class="ic"><use href="#i-clock"/></svg>أقل من دقيقة</span>
+      <span><svg class="ic"><use href="#i-lock"/></svg>من غير تسجيل</span>
+      <span><svg class="ic"><use href="#i-shield"/></svg>إجاباتك على موبايلك بس</span>
+    </div>
+    <div class="w-foot">
+      <button class="cta cta-gold" id="start">ابدأي <svg class="ic"><use href="#i-arrow"/></svg></button>
+      <p class="disc">المعلومات دي للتوعية ومش بديل عن الكشف</p>
+    </div>
+    <div id="proofW"></div>
+  </div>
+</section>
+
+<!-- ============ FLOW ============ -->
+<div class="flow" id="flow" hidden>
+  <header class="f-top" id="ftop"><div class="row">
+    <button class="icon-btn" id="back" aria-label="رجوع"><svg class="ic"><use href="#i-back"/></svg></button>
+    <div class="prog"><small><span id="stepName"></span><b id="stepNum"></b></small><div class="segs" id="segs"><i></i><i></i></div></div>
+    <button class="icon-btn" id="close" aria-label="قفل"><svg class="ic"><use href="#i-close"/></svg></button>
+  </div></header>
+  <main class="stage" id="stage"></main>
+  <div class="f-bot" id="fbot"><div class="row"><button class="cta cta-navy" id="next"></button></div></div>
+</div>
+
+<script>
+const WA='201113270387';
+const wa=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+const ic=(id,c='ic')=>`<svg class="${c}"><use href="#${id}"/></svg>`;
+const $=s=>document.querySelector(s);
+const DISC='<p class="disc">المعلومات دي للتوعية ومش بديل عن الكشف</p>';
+
+/* --- real photos: put the file path in `img` (e.g. 'img/labs/cbc.jpg') when he sends them --- */
+const SAFETY=[
+  {k:'preg',t:'حامل، أو بترضعي، أو بتخططي لحمل قريب'},
+  {k:'pan',t:'حصل لك قبل كده التهاب في البنكرياس'},
+  {k:'mtc',t:'عندك أو حد في عيلتك عنده سرطان الغدة الدرقية النخاعي أو متلازمة MEN2',s:'Medullary Thyroid Cancer / MEN2'},
+  {k:'t1',t:'عندك سكر من النوع الأول'},
+  {k:'gi',t:'عندك مشاكل شديدة في المعدة أو الهضم',s:'زي بطء تفريغ المعدة'},
+];
+const LABS={
+  cbc:{ar:'صورة دم كاملة',en:'CBC',core:1,img:'img/labs/cbc.jpg'},
+  fbg:{ar:'سكر صايم',en:'Fasting Blood Glucose',core:1,img:'img/labs/fbg.jpg'},
+  a1c:{ar:'سكر تراكمي',en:'HbA1c',core:1,img:'img/labs/a1c.jpg'},
+  lipid:{ar:'دهون الدم',en:'Lipid Profile',core:1,img:'img/labs/lipid.jpg'},
+  liver:{ar:'وظائف كبد',en:'ALT – AST',core:1,img:'img/labs/liver.jpg'},
+  kidney:{ar:'وظائف كلى',en:'Creatinine – eGFR',core:1,img:'img/labs/kidney.jpg'},
+  tsh:{ar:'غدة درقية',en:'TSH',core:1,img:'img/labs/tsh.jpg'},
+};
+const BRANCHES=[
+  {name:'حلوان (المنشية)',days:[0,2,4],hours:'من 3 العصر',addr:'كورنيش منشية جمال عبد الناصر – بجوار كشري العملاق – برج حنين'},
+  {name:'التبين',days:[1,5],hours:'من 7 بالليل',addr:'مدخل المساكن أمام مونجيني – أعلى موقف البدرشين'},
+  {name:'المعصرة',days:[3,6],hours:'من 6 بالليل',addr:'كوبري 45 بجوار مسجد أبو بكر'},
+];
+const DAYS=['سبت','حد','اتنين','تلات','أربع','خميس','جمعة'];
+const STEPS=[['basics','بياناتك'],['safety','أمانك']];
+
+const st={age:'',h:'',w:'',safe:{}};
+let cur=0, dir='f';
+
+const num=v=>parseFloat(String(v).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)))||0;
+function bmi(){const h=num(st.h)/100,w=num(st.w);return h>0.9&&w>25?w/(h*h):0}
+function bmiCat(b){
+  if(b<18.5)return['أقل من الطبيعي','#5E9BD6'];
+  if(b<25)return['وزن طبيعي','#2F9E6E'];
+  if(b<30)return['وزن زيادة','#D9A62E'];
+  if(b<35)return['سمنة درجة أولى','#E0823A'];
+  if(b<40)return['سمنة درجة تانية','#CF5B48'];
+  return['سمنة درجة تالتة','#A8436A'];
+}
+function valid(){
+  const s=STEPS[cur][0];
+  if(s==='basics'){const a=num(st.age),h=num(st.h),w=num(st.w);return a>=12&&a<=95&&h>=120&&h<=220&&w>=35&&w<=300}
+  if(s==='safety')return SAFETY.every(x=>st.safe[x.k]!==undefined);
+  return true;
+}
+function setNext(){const b=$('#next');b.innerHTML=(cur===STEPS.length-1?'اعرفي النتيجة ':'التالي ')+ic('i-arrow');b.disabled=!valid()}
+function header(){
+  $('#ftop').hidden=false;$('#fbot').hidden=false;
+  $('#stepName').textContent=STEPS[cur][1];
+  $('#stepNum').textContent=`${cur+1} من ${STEPS.length}`;
+  document.querySelectorAll('#segs i').forEach((x,i)=>x.classList.toggle('on',i<=cur));
+}
+function go(i,d='f'){cur=i;dir=d;render();window.scrollTo({top:0})}
+function render(){
+  $('#welcome').hidden=true;$('#flow').hidden=false;
+  if(cur>=STEPS.length) return result();
+  header();
+  const s=STEPS[cur][0];
+  $('#stage').innerHTML=`<div class="scr ${dir==='b'?'back':''}">${T[s]()}${DISC}</div>`;
+  B[s]&&B[s]();setNext();
+}
+
+const T={
+basics:()=>`<div class="q-head"><span class="kicker">${ic('i-user')}خطوة 1 من 2</span><h2>نبدأ ببياناتك الأساسية</h2><p>عشان نحسب مؤشر كتلة جسمك (BMI).</p></div>
+  <div class="fields">
+    <div class="fld glass"><label>${ic('i-user')}السن</label><input id="age" inputmode="numeric" maxlength="2" placeholder="30" value="${st.age}"><small>سنة</small></div>
+    <div class="fld glass"><label>${ic('i-ruler')}الطول</label><input id="h" inputmode="numeric" maxlength="3" placeholder="160" value="${st.h}"><small>سم</small></div>
+    <div class="fld glass"><label>${ic('i-scale')}الوزن</label><input id="w" inputmode="decimal" maxlength="5" placeholder="85" value="${st.w}"><small>كيلو</small></div>
+  </div>
+  <div class="gauge glass">
+    <h3>${ic('i-gauge')}مؤشر كتلة الجسم</h3>
+    <div class="g-wrap">
+      <svg viewBox="0 0 300 166" aria-hidden="true">
+        <defs><filter id="gs" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#101B35" flood-opacity=".25"/></filter></defs>
+        <g id="arcs"></g>
+        <g id="needle" style="transform:rotate(-90deg)"><path d="M150 150 L145.5 147 L150 80 L154.5 147 Z" fill="#101B35" filter="url(#gs)"/><circle cx="150" cy="150" r="12" fill="#101B35"/><circle cx="150" cy="150" r="5" fill="#C8A45D"/></g>
+      </svg>
+    </div>
+    <div class="g-val" id="gval"><b>--</b><span>اكتبي الطول والوزن</span></div>
+    <p class="g-note">المؤشر رقم تقريبي، والدكتور بيقيّم جسمك كله في الكشف.</p>
+  </div>
+  <div id="agewarn"></div>`,
+
+safety:()=>`<div class="q-head"><span class="kicker">${ic('i-shield')}خطوة 2 من 2</span><h2>أسئلة لأمانك</h2><p>دي الأسئلة المهمة اللي الدكتور بيسألها لكل الناس قبل أي حقن.</p></div>
+  <div class="sq">${SAFETY.map((x,i)=>`<div class="si glass ${st.safe[x.k]===1?'flag':''}" data-k="${x.k}">
+    <span class="q-n">${i+1}</span><p>${x.t}${x.s?`<small>${x.s}</small>`:''}</p>
+    <div class="yn"><button data-v="0" class="${st.safe[x.k]===0?'on':''}">لأ</button><button data-v="1" class="${st.safe[x.k]===1?'on':''}">أيوه</button></div></div>`).join('')}</div>
+  <div class="calm" style="margin:14px 0 0"><span class="badge-i">${ic('i-lock')}</span><p>إجاباتك بتفضل على موبايلك ومش بتتبعت لحد، غير لو انتي بعتيها للدكتور.</p></div>`,
+};
+
+const B={
+basics(){
+  const cx=150,cy=150,r=100,P=(b,rr=r)=>{const t=Math.PI*(1-(Math.min(Math.max(b,15),45)-15)/30);return[cx+rr*Math.cos(t),cy-rr*Math.sin(t)]};
+  const segs=[[15,18.5,'#5E9BD6'],[18.5,25,'#2F9E6E'],[25,30,'#D9A62E'],[30,35,'#E0823A'],[35,40,'#CF5B48'],[40,45,'#A8436A']];
+  $('#arcs').innerHTML=segs.map(([a,b,c],i)=>{const[x1,y1]=P(a+(i?.35:0)),[x2,y2]=P(b-(i<5?.35:0));return`<path d="M${x1} ${y1} A${r} ${r} 0 0 1 ${x2} ${y2}" stroke="${c}" stroke-width="18" fill="none" stroke-linecap="${i===0||i===5?'round':'butt'}"/>`}).join('')
+    +[18.5,25,30,35,40].map(v=>{const[x,y]=P(v,r+25);return`<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="700" fill="#9AA0B1" font-family="IBM Plex Sans Arabic,sans-serif">${v}</text>`}).join('')
+    +`<path d="M${P(15,r-22)[0]} ${P(15,r-22)[1]} A${r-22} ${r-22} 0 0 1 ${P(45,r-22)[0]} ${P(45,r-22)[1]}" stroke="#E9E3D6" stroke-width="1.5" fill="none" stroke-dasharray="2 5"/>`;
+  const upd=()=>{
+    const b=bmi(),g=$('#gval');
+    if(b){const[c,col]=bmiCat(b);g.innerHTML=`<b style="color:${col}">${b.toFixed(1)}</b><span style="background:${col}1F;color:${col}">${c}</span>`;
+      $('#needle').style.transform=`rotate(${(Math.min(Math.max(b,15),45)-15)/30*180-90}deg)`}
+    else{g.innerHTML='<b>--</b><span>اكتبي الطول والوزن</span>';$('#needle').style.transform='rotate(-90deg)'}
+    const a=num(st.age);
+    $('#agewarn').innerHTML=a&&a<18?`<div class="warnline">${ic('i-info')}<span>تحت 18 سنة القرار بيكون بعد كشف مباشر مع الدكتور.</span></div>`:'';
+    setNext();
+  };
+  ['age','h','w'].forEach(id=>{const el=$('#'+id);el.addEventListener('input',()=>{el.value=el.value.replace(/[^\d.٠-٩]/g,'');st[id]=el.value;upd()})});
+  requestAnimationFrame(upd);
+},
+safety(){document.querySelectorAll('.si').forEach(row=>row.querySelectorAll('.yn button').forEach(b=>b.onclick=()=>{
+  st.safe[row.dataset.k]=+b.dataset.v;row.querySelectorAll('.yn button').forEach(x=>x.classList.toggle('on',x===b));row.classList.toggle('flag',b.dataset.v==='1');setNext();}))},
+};
+
+/* initial screening only, from BMI + age; the final decision is at the exam */
+function evaluate(){
+  const b=bmi(),a=num(st.age),bs=b.toFixed(1);
+  if(a<18)return{ok:0,why:'لأن السن أقل من 18 سنة، والقرار هنا لازم يكون بعد كشف مباشر.'};
+  if(b<18.5)return{ok:0,why:`مؤشر كتلة جسمك ${bs}، وده أقل من الطبيعي، فالدكتور لازم يشوفك الأول.`};
+  if(b>=30)return{ok:1,why:`مؤشر كتلة جسمك ${bs}، وده من الحالات اللي ممكن الحقن تبقى مناسبة ليها بعد التحاليل والكشف.`};
+  if(b>=27)return{ok:0,why:`مؤشر كتلة جسمك ${bs}. لو عندك ضغط أو سكر نوع تاني أو دهون عالية أو تكيس مبايض، ممكن تكوني مرشحة، والدكتور يحدد ده في الكشف.`};
+  return{ok:0,why:`مؤشر كتلة جسمك ${bs}. ده مش معناه لأ، معناه إن الدكتور لازم يقيّم الأول إذا كانت الحقن هي الأنسب ليكي ولا في حل تاني أحسن.`};
+}
+function waText(r){
+  return ['أهلاً د. يوسف، عايزة أحجز كشف قبل المونجارو.','',
+    `السن: ${num(st.age)} | الطول: ${num(st.h)} سم | الوزن: ${num(st.w)} كيلو | BMI: ${bmi().toFixed(1)}`,
+    'أسئلة الأمان: كلها لأ',
+    `نتيجة المستشار: ${r.ok?'مرشحة مبدئيًا':'محتاجة تقييم الأول'}`,'',
+    'هعمل التحاليل الأساسية وآجي بيها الكشف.'].join('\n');
+}
+function branchesHTML(base){return `<div class="branches">${BRANCHES.map(b=>`<div class="br glass">
+  <div class="br-h"><h4>${ic('i-pin')}${b.name}</h4><span class="hours">${ic('i-clock')}${b.hours}</span></div>
+  <div class="days">${DAYS.map((d,i)=>`<span class="day ${b.days.includes(i)?'on':''}">${d}</span>`).join('')}</div>
+  <p class="addr">${b.addr}</p>
+  <a class="mini-wa" href="${wa(base+`\n\nالفرع: ${b.name}`)}" target="_blank" rel="noopener">${ic('i-wa')}احجزي في ${b.name}</a></div>`).join('')}</div>`}
+const RESULTS=Array.from({length:16},(_,i)=>`img/results/r${String(i+1).padStart(2,'0')}.jpg`);
+function proofHTML(dark=false){return `<div class="proof ${dark?'dark':''}">
+  <div class="proof-h"><span class="pill-gold"><i></i>نتايج حقيقية</span><h3>ناس خست معانا</h3><p>صور قبل وبعد من مرضى عيادتنا.</p></div>
+  <div class="proof-row">${RESULTS.map((src,i)=>`<figure><img src="${src}" alt="قبل وبعد ${i+1}" loading="lazy"></figure>`).join('')}</div>
+  <p class="proof-n">النتيجة بتختلف من شخص للتاني، وخطتك بيحددها الدكتور بعد الكشف.</p></div>`}
+const RTOP=`<div class="r-top"><div class="brand"><b>Physio <span>Art</span></b><small>د. يوسف المصري</small></div><button class="icon-btn" onclick="document.getElementById('again').click()" aria-label="ابدأي من الأول">${ic('i-redo')}</button></div>`;
+const labRow=(k,i,cls='')=>{const l=LABS[k];return `<div class="ls-i ${cls}"><div class="ph">${l.img?`<img src="${l.img}" alt="${l.ar}">`:`<span>${i}</span>`}</div><div class="t"><b>${l.ar}</b><small>${l.en}</small></div><span class="box"></span></div>`};
+
+function result(){
+  $('#ftop').hidden=true;$('#fbot').hidden=true;
+  const flags=SAFETY.filter(x=>st.safe[x.k]===1);
+  const el=$('#stage');
+  if(flags.length){
+    const msg=`أهلاً د. يوسف، عايزة أحجز كشف قبل المونجارو.\nالسن: ${num(st.age)} | BMI: ${bmi().toFixed(1)}\nرديت بأيوه على:\n${flags.map(f=>'- '+f.t).join('\n')}`;
+    el.innerHTML=`<div class="scr stop">${RTOP}
+      <div class="stop-art">${ic('i-steth')}</div>
+      <h2>سلامتك أهم حاجة</h2>
+      <p>حالتك محتاجة تقييم مباشر من الدكتور قبل أي حقن. ده مش حكم نهائي، ده بس عشان نختار الأنسب والأأمن ليكي.</p>
+      <div class="flaglist glass">${flags.map(f=>`<div>${ic('i-info')}<span>${f.t}</span></div>`).join('')}</div>
+      <div style="margin-top:18px"><a class="cta cta-wa" href="${wa(msg)}" target="_blank" rel="noopener">${ic('i-wa')}احجزي كشف على واتساب</a></div>
+      ${proofHTML()}
+      <div class="r-sec"><h3>${ic('i-pin')}الفروع والمواعيد</h3>${branchesHTML(msg)}</div>
+      <button class="again" id="again"><u>ابدأي من الأول</u></button>
+      ${DISC}</div>`;
+  } else {
+    const r=evaluate(),b=bmi(),[cat,col]=bmiCat(b);
+    const core=Object.keys(LABS);
+    const msg=waText(r);
+    el.innerHTML=`<div class="scr">${RTOP}
+      <div class="r-head ${r.ok?'':'eval'}">
+        <div class="seal">${ic(r.ok?'i-check':'i-steth')}</div>
+        <small class="k">نتيجة المستشار</small>
+        <h2>${r.ok?'شكلك مرشحة مبدئيًا':'محتاجة تقييم الأول'}</h2>
+        <p>${r.why}</p>
+        <div class="bmi-pill"><b>${b.toFixed(1)}</b><span>BMI</span><i style="background:${col}"></i><em>${cat}</em></div>
+      </div>
+
+      <div class="r-sec"><div class="need">
+        <div class="need-h"><span class="pill-gold"><i></i>الخطوة الجاية</span><h3>هنحتاج منك التحاليل دي قبل الكشف</h3><p>اعمليها في أي معمل، ولو عملتي أي تحليل منهم في آخر 3 شهور هاتيه معاكي.</p></div>
+        <div class="lsheet">
+          <div class="ls-h"><div class="brand"><b>Physio <span>Art</span></b><small>د. يوسف المصري</small></div><span class="tag">تحاليل قبل المونجارو</span></div>
+          <div class="ls-sub main">${ic('i-flask')}تحاليل أساسية <span>7 تحاليل</span></div>
+          <div class="ls-list">${core.map((k,i)=>labRow(k,i+1)).join('')}</div>
+          <div class="ls-f">${ic('i-info')}<span>الدكتور ممكن يطلب تحاليل زيادة حسب حالتك. خدي سكرين شوت للقايمة دي.</span></div>
+        </div>
+      </div></div>
+
+      <div class="r-sec"><h3>${ic('i-cal')}بعد كده</h3>
+        <div class="tl">
+          <div class="tl-i"><span class="tl-n">1</span><div class="tl-c glass"><b>اعملي التحاليل</b><small>القايمة اللي فوق</small></div></div>
+          <div class="tl-i"><span class="tl-n">2</span><div class="tl-c glass"><b>تعالي الكشف بالنتايج</b><small>في أقرب فرع ليكي</small></div></div>
+          <div class="tl-i"><span class="tl-n">3</span><div class="tl-c glass"><b>الدكتور يحدد الملاءمة</b><small>ويختار معاكي الأنسب لجسمك</small></div></div>
+        </div>
+      </div>
+
+      <div class="r-sec"><a class="cta cta-wa" href="${wa(msg)}" target="_blank" rel="noopener">${ic('i-wa')}احجزي الكشف على واتساب</a>
+        <p class="disc" style="padding-top:8px">الرسالة هتتكتب لوحدها بملخص إجاباتك، وانتي اللي بتبعتيها.</p></div>
+
+      ${proofHTML()}
+      <div class="r-sec"><h3>${ic('i-pin')}الفروع والمواعيد</h3>${branchesHTML(msg)}</div>
+      <button class="again" id="again"><u>ابدأي من الأول</u></button>
+      ${DISC}</div>`;
+  }
+  $('#again').onclick=()=>{Object.assign(st,{age:'',h:'',w:'',safe:{}});$('#flow').hidden=true;$('#welcome').hidden=false;window.scrollTo({top:0})};
+  window.scrollTo({top:0});
+}
+
+$('#proofW').innerHTML=proofHTML(true);
+$('#start').onclick=()=>go(0);
+$('#next').onclick=()=>{if(!valid())return;go(cur+1)};
+$('#back').onclick=()=>{if(cur===0){$('#flow').hidden=true;$('#welcome').hidden=false}else go(cur-1,'b')};
+$('#close').onclick=()=>{$('#flow').hidden=true;$('#welcome').hidden=false;window.scrollTo({top:0})};
+</script>
+</body>
+</html>
