@@ -462,7 +462,7 @@ const S = {
   gym:{name:'الجيم',en:'Women Health Gym',photo:'img/gym.jpg',short:'تمارين تثبّت النتيجة',does:'تمارين بتحافظ على عضلك وتثبّت النتيجة',who:'كل الناس، كل واحدة بمستواها',warn:'بنحدد التمرين المناسب بعد التقييم',cat:'fit'},
   crazyfit:{name:'كريزي فيت',en:'Crazy Fit',short:'منصة اهتزاز للعضلات',photo:'img/crazyfit.jpg',fit:'contain',does:'منصة بتهز الجسم كله وتنشّط العضلات',who:'تنشيط عضلي مساعد مع البرنامج',warn:AFTER,cat:'fit'},
   meso:{name:'الميزوثيرابي',en:'Mesotherapy',short:'إجراء طبي بعد التقييم',photo:'img/meso.jpg',does:'حقن موضعية بيعملها مختص مؤهل',who:'بيتقرر بعد تقييم طبي بس',warn:'إجراء طبي، مش بيتعمل غير بعد الكشف',cat:'med',med:1},
-  mounjaro:{name:'بديل التكميم (مونجارو)',photo:'img/mounjaro.jpg',fit:'contain',short:'دواء بروشتة وتحت متابعة',does:'دواء بيتصرف بروشتة وتحت متابعة دكتور',who:'الدكتور بس اللي يقرر إذا كان مناسب ليكي',warn:'ممنوع تاخديه من غير دكتور',cat:'med',med:1},
+  mounjaro:{name:'بديل التكميم (مونجارو)',photo:'img/mounjaro.jpg',pos:'42% 50%',short:'دواء بروشتة وتحت متابعة',does:'دواء بيتصرف بروشتة وتحت متابعة دكتور',who:'الدكتور بس اللي يقرر إذا كان مناسب ليكي',warn:'ممنوع تاخديه من غير دكتور',cat:'med',med:1},
 };
 const CATS = [['all','الكل'],['base','البداية'],['fat','الدهون الموضعية'],['tight','شد الترهلات'],['fit','القوام والعضل'],['med','بعد الكشف']];
 
@@ -495,7 +495,7 @@ function renderSvcs(cat='all'){
 const sheet=document.getElementById('sheet'), sheetIn=document.getElementById('sheetIn');
 function openSheet(k){const s=S[k];
   const cov=k==='mounjaro';
-  sheetIn.innerHTML=`<div class="sh-m ${s.fit==='contain'&&!cov?'light':''} ${s.photo?'':'noimg'}">${cov?`<img src="${s.photo}" alt="${s.name}">`:media(k)}${s.en?`<span class="en">${s.en}</span>`:''}</div>
+  sheetIn.innerHTML=`<div class="sh-m ${s.fit==='contain'&&!cov?'light':''} ${s.photo?'':'noimg'}" ${cov?'style="height:auto"':''}>${cov?`<img src="${s.photo}" alt="${s.name}" style="height:auto;display:block">`:media(k)}${s.en?`<span class="en">${s.en}</span>`:''}</div>
   <div class="sh-b"><h3>${s.name}${s.med?'<span class="badge">بعد الكشف</span>':''}</h3><div class="facts">${factsHTML(s)}</div>
   <a class="cta cta-wa" href="${wa(`أهلاً د. يوسف، عايزة أسأل عن ${s.name}`)}" target="_blank" rel="noopener">${ic('i-wa')}اسألي عنها على واتساب</a></div>`;
   sheet.classList.add('show');document.body.style.overflow='hidden';}
