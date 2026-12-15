@@ -38,23 +38,23 @@ a{color:inherit;text-decoration:none}
 .icon-btn{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);color:#fff}
 
 /* ---------- hero ---------- */
-.hero{position:relative;background:radial-gradient(90% 60% at 90% 10%,#3A2266 0%,rgba(58,34,102,0) 60%),radial-gradient(70% 50% at 0% 70%,rgba(200,164,93,.16),rgba(200,164,93,0) 70%),linear-gradient(180deg,#070F22 0%,var(--navy) 100%);color:#fff;padding:84px 0 34px;overflow:hidden;border-radius:0 0 36px 36px}
+.hero{position:relative;background:radial-gradient(70% 45% at 50% 22%,rgba(200,164,93,.22) 0%,rgba(200,164,93,0) 70%),radial-gradient(90% 60% at 90% 10%,#3A2266 0%,rgba(58,34,102,0) 60%),radial-gradient(70% 50% at 0% 70%,rgba(200,164,93,.16),rgba(200,164,93,0) 70%),linear-gradient(180deg,#070F22 0%,var(--navy) 100%);color:#fff;padding:84px 0 34px;overflow:hidden;border-radius:0 0 36px 36px}
 .hero-lines{position:absolute;inset:0;opacity:.18;pointer-events:none;background:repeating-linear-gradient(115deg,transparent 0 38px,rgba(200,164,93,.35) 38px 39px)}
 .hero .wrap{position:relative;z-index:1}
-.hero-photo{position:relative;height:300px;margin:0 0 22px;border-radius:30px;overflow:hidden;background:linear-gradient(180deg,#1B2549,#0B1430);border:1px solid rgba(200,164,93,.35);box-shadow:0 30px 60px -28px rgba(0,0,0,.8)}
-.hero-photo:before{content:"";position:absolute;inset:0;background:radial-gradient(60% 55% at 50% 30%,rgba(200,164,93,.28),transparent 70%)}
-.hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%;-webkit-mask-image:linear-gradient(180deg,#000 72%,transparent 100%);mask-image:linear-gradient(180deg,#000 72%,transparent 100%)}
-.hero-photo:after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(180deg,transparent,rgba(9,19,38,.92))}
-.glass{position:absolute;z-index:2;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 10px 30px -10px rgba(0,0,0,.5)}
-.glass b{font-family:Alexandria;font-size:24px;color:var(--gold);line-height:1}
-.glass span{font-size:11.5px;line-height:1.45;color:#E6E9F2}
-.g1{top:18px;right:14px}.g2{top:92px;left:14px}
-.hp-name{position:absolute;z-index:2;bottom:16px;right:18px;left:18px;display:flex;flex-direction:column}
-.hp-name b{font-family:Alexandria;font-size:19px}
-.hp-name span{font-size:13px;color:var(--gold-l)}
+.stage{position:relative;height:430px;margin:0 -6px 22px}
+.portrait{position:absolute;left:50%;top:0;transform:translateX(-50%);width:258px;height:350px;border-radius:140px 140px 30px 30px;overflow:hidden;border:2px solid var(--gold);box-shadow:0 0 0 8px rgba(200,164,93,.1),0 40px 70px -30px rgba(0,0,0,.9)}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.orb{position:absolute;z-index:2;display:flex;flex-direction:column;align-items:center;gap:6px;width:92px}
+.orb img{width:74px;height:74px;border-radius:50%;object-fit:cover;border:2.5px solid var(--gold);box-shadow:0 12px 26px -10px rgba(0,0,0,.8);background:#fff}
+.orb span{font-size:11.5px;font-weight:700;color:#fff;background:rgba(9,19,38,.78);border:1px solid rgba(200,164,93,.45);padding:3px 9px;border-radius:999px;white-space:nowrap;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.o1{right:-4px;top:70px}.o2{right:-4px;top:205px}.o3{left:-4px;top:70px}.o4{left:-4px;top:205px}
+.nameplate{position:absolute;left:50%;bottom:0;transform:translateX(-50%);z-index:3;text-align:center;background:linear-gradient(180deg,#1A2550,#101B35);border:1px solid rgba(200,164,93,.55);border-radius:20px;padding:10px 22px;box-shadow:0 18px 40px -18px rgba(0,0,0,.9);white-space:nowrap}
+.nameplate b{display:block;font-family:Alexandria;font-size:20px;color:#fff}
+.nameplate span{font-size:12.5px;color:var(--gold-l)}
+.hero h1{text-align:center}.hero p.lead{text-align:center}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--gold-l);background:rgba(200,164,93,.12);border:1px solid rgba(200,164,93,.3);padding:6px 12px;border-radius:999px}
 .eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(200,164,93,.2)}
-.hero h1{font-size:31px;font-weight:800;margin:14px 0 10px}
+.hero h1{font-size:30px;font-weight:800;margin:4px 0 10px}
 .hero h1 em{font-style:normal;background:linear-gradient(90deg,#F1DCA6,#C8A45D);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p.lead{color:#C9CFDE;font-size:15.5px}
 .cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:58px;border-radius:18px;font-family:Alexandria;font-weight:700;font-size:17px;transition:transform .15s}
@@ -227,7 +227,7 @@ section{padding:34px 0 6px}
 .res-actions .wrap{display:grid;gap:8px;padding:0}
 .again{font-size:13.5px;font-weight:600;color:var(--muted);text-align:center;padding:4px}
 .again u{text-underline-offset:4px}
-@media (min-width:600px){.hero h1{font-size:38px}.hero-photo{height:400px}}
+@media (min-width:600px){.hero h1{font-size:38px}}
 
 .stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:18px;border:1px solid rgba(255,255,255,.12);border-radius:18px;background:rgba(255,255,255,.05);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .stats div{text-align:center;padding:12px 4px}
@@ -357,19 +357,17 @@ img.contain{object-fit:contain!important;padding:10px}
 <div class="hero">
   <div class="hero-lines" aria-hidden="true"></div>
   <div class="wrap">
-    <div class="hero-photo">
-      <img src="img/dr-youssef.jpg" alt="د. يوسف المصري">
-      <div class="hp-name"><b>د. يوسف المصري</b><span>علاج طبيعي وتغذية علاجية</span></div>
+    <div class="stage">
+      <div class="portrait"><img src="img/dr-youssef.jpg" alt="د. يوسف المصري"></div>
+      <div class="orb o1"><img src="img/cryo.jpg" alt="" style="object-position:50% 35%"><span>تبريد الدهون</span></div>
+      <div class="orb o2"><img src="img/hifu.jpg" alt=""><span>شد الجلد</span></div>
+      <div class="orb o3"><img src="img/inbody.jpg" alt=""><span>InBody</span></div>
+      <div class="orb o4"><img src="img/nutrition.jpg" alt=""><span>تغذية علاجية</span></div>
+      <div class="nameplate"><b>د. يوسف المصري</b><span>دكتور علاج طبيعي وتغذية علاجية</span></div>
     </div>
-    <span class="eyebrow"><i></i>مستشار التخسيس من Physio Art</span>
-    <h1>اعرفي في دقيقة<br><em>الخدمة المناسبة لجسمك</em></h1>
-    <p class="lead">3 أسئلة بسيطة، وبعدها ترشيح واضح بالخدمة الأنسب ليكي وليه، وخطة تبدئي بيها.</p>
-    <div class="stats"><div><b>12</b><span>خدمة</span></div><div><b>3</b><span>فروع</span></div><div><b>3</b><span>أسئلة بس</span></div></div>
-    <button class="cta cta-gold js-start">ابدأي الأسئلة <svg class="ic"><use href="#i-arrow"/></svg></button>
-    <div class="hero-meta">
-      <span><svg class="ic"><use href="#i-clock"/></svg>أقل من دقيقة</span>
-      <span><svg class="ic"><use href="#i-lock"/></svg>من غير تسجيل ولا رقم</span>
-    </div>
+    <h1>جسمك يستاهل <em>خطة على مقاسه</em></h1>
+    <p class="lead">اختاري هدفك، وأنا أقولك الخدمة المناسبة ليكي وليه، في أقل من دقيقة.</p>
+    <button class="cta cta-gold js-start">ابدأي دلوقتي <svg class="ic"><use href="#i-arrow"/></svg></button>
   </div>
 </div>
 
@@ -464,7 +462,7 @@ const S = {
   gym:{name:'الجيم',en:'Women Health Gym',photo:'img/gym.jpg',short:'تمارين تثبّت النتيجة',does:'تمارين بتحافظ على عضلك وتثبّت النتيجة',who:'كل الناس، كل واحدة بمستواها',warn:'بنحدد التمرين المناسب بعد التقييم',cat:'fit'},
   crazyfit:{name:'كريزي فيت',en:'Crazy Fit',short:'منصة اهتزاز للعضلات',photo:'img/crazyfit.jpg',fit:'contain',does:'منصة بتهز الجسم كله وتنشّط العضلات',who:'تنشيط عضلي مساعد مع البرنامج',warn:AFTER,cat:'fit'},
   meso:{name:'الميزوثيرابي',en:'Mesotherapy',short:'إجراء طبي بعد التقييم',photo:'img/meso.jpg',does:'حقن موضعية بيعملها مختص مؤهل',who:'بيتقرر بعد تقييم طبي بس',warn:'إجراء طبي، مش بيتعمل غير بعد الكشف',cat:'med',med:1},
-  mounjaro:{name:'بديل التكميم (مونجارو)',short:'دواء بروشتة وتحت متابعة',does:'دواء بيتصرف بروشتة وتحت متابعة دكتور',who:'الدكتور بس اللي يقرر إذا كان مناسب ليكي',warn:'ممنوع تاخديه من غير دكتور',cat:'med',med:1},
+  mounjaro:{name:'بديل التكميم (مونجارو)',photo:'img/mounjaro.jpg',fit:'contain',short:'دواء بروشتة وتحت متابعة',does:'دواء بيتصرف بروشتة وتحت متابعة دكتور',who:'الدكتور بس اللي يقرر إذا كان مناسب ليكي',warn:'ممنوع تاخديه من غير دكتور',cat:'med',med:1},
 };
 const CATS = [['all','الكل'],['base','البداية'],['fat','الدهون الموضعية'],['tight','شد الترهلات'],['fit','القوام والعضل'],['med','بعد الكشف']];
 
