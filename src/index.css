@@ -1,0 +1,20 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body { @apply bg-mist font-body text-navy antialiased; }
+  h1, h2, h3 { text-wrap: balance; }
+  summary::-webkit-details-marker { display: none; }
+  input[type='number']::-webkit-inner-spin-button { -webkit-appearance: none; }
+  ::selection { background: #C8A45D55; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+@media print {
+  header, footer, .print\:hidden, button[aria-label='تواصل عبر واتساب'] { display: none !important; }
+  body { background: white; }
+  section { break-inside: avoid; }
+}
