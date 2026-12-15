@@ -475,7 +475,7 @@ const DAYS = ['سبت','حد','اتنين','تلات','أربع','خميس','ج�
 
 /* ---------- services list ---------- */
 const media = (k, extra='') => { const s=S[k]; if(!s.photo) return `<span class="art">${ic('s-'+k)}</span>`;
-  return `<img src="${s.photo}" alt="${s.name}" loading="lazy" class="${s.fit==='contain'?'contain':''}" ${k==='cryo'?'style="object-position:50% 35%"':''} ${extra}>`; };
+  return `<img src="${s.photo}" alt="${s.name}" loading="lazy" class="${s.fit==='contain'?'contain':''}" ${k==='cryo'?'style="object-position:50% 35%"':s.pos?`style="object-position:${s.pos}"`:''} ${extra}>`; };
 const thumb = (k, cls='thumb') => `<div class="${cls} ${S[k].fit==='contain'?'light':''}">${media(k)}</div>`;
 const factsHTML = s => `<div class="fact do">${ic('i-check')}<span><b>بيعمل إيه: </b>${s.does}</span></div>
   <div class="fact who">${ic('i-user')}<span><b>مناسب لمين: </b>${s.who}</span></div>
@@ -494,7 +494,8 @@ function renderSvcs(cat='all'){
 }
 const sheet=document.getElementById('sheet'), sheetIn=document.getElementById('sheetIn');
 function openSheet(k){const s=S[k];
-  sheetIn.innerHTML=`<div class="sh-m ${s.fit==='contain'?'light':''} ${s.photo?'':'noimg'}">${media(k)}${s.en?`<span class="en">${s.en}</span>`:''}</div>
+  const cov=k==='mounjaro';
+  sheetIn.innerHTML=`<div class="sh-m ${s.fit==='contain'&&!cov?'light':''} ${s.photo?'':'noimg'}">${cov?`<img src="${s.photo}" alt="${s.name}">`:media(k)}${s.en?`<span class="en">${s.en}</span>`:''}</div>
   <div class="sh-b"><h3>${s.name}${s.med?'<span class="badge">بعد الكشف</span>':''}</h3><div class="facts">${factsHTML(s)}</div>
   <a class="cta cta-wa" href="${wa(`أهلاً د. يوسف، عايزة أسأل عن ${s.name}`)}" target="_blank" rel="noopener">${ic('i-wa')}اسألي عنها على واتساب</a></div>`;
   sheet.classList.add('show');document.body.style.overflow='hidden';}

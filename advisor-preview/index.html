@@ -457,7 +457,7 @@ const S = {
   cryo:{name:'تبريد الدهون',en:'Cryolipolysis',short:'لدهون منطقة محددة',photo:'img/cryo.jpg',does:'تبريد منطقة دهون محددة عشان تصغر بالتدريج',who:'دهون عنيدة في مكان معين',warn:AFTER,cat:'fat'},
   cavitation:{name:'الكافيتيشن',en:'Cavitation',short:'موجات صوتية للدهون الموضعية',photo:'img/cavitation.jpg',does:'موجات صوتية بتشتغل على دهون منطقة محددة',who:'دهون موضعية مع نظام أكل',warn:AFTER,cat:'fat'},
   laser:{name:'الليزر البارد',en:'Cold Laser',short:'عامل مساعد في المقاسات',photo:'img/laser.jpg',does:'ضوء ليزر هادي من غير حرارة، بيساعد في المقاسات',who:'عامل مساعد مع البرنامج، مش لوحده',warn:AFTER,cat:'fat'},
-  ems:{name:'جلسة EMS',en:'Electrical Muscle Stimulation',short:'تقوية عضلات وتخسيس وشد',does:'تحفيز كهربائي للعضلات، بيساعد في تقوية العضلات والتخسيس وشد الترهلات',who:'اللي عايزة تقوّي عضلها أو تخس أو تشد الترهلات',warn:AFTER,cat:'fit'},
+  ems:{name:'جلسة EMS',photo:'img/ems.jpg',en:'Electrical Muscle Stimulation',short:'تقوية عضلات وتخسيس وشد',does:'تحفيز كهربائي للعضلات، بيساعد في تقوية العضلات والتخسيس وشد الترهلات',who:'اللي عايزة تقوّي عضلها أو تخس أو تشد الترهلات',warn:AFTER,cat:'fit'},
   hifu:{name:'الهايفو',en:'HIFU',short:'موجات مركّزة لشد الجلد',photo:'img/hifu.jpg',does:'موجات مركّزة في نقطة واحدة تحت الجلد',who:'شد الجلد ومناطق محددة حسب التقييم',warn:AFTER,cat:'tight'},
   rf:{name:'الترددات الحرارية',en:'Radio Frequency',short:'حرارة لطيفة لشد الجلد',photo:'img/rf.jpg',does:'حرارة لطيفة بتساعد في شد الجلد',who:'ترهل خفيف بعد نزول الوزن',warn:AFTER,cat:'tight'},
   gym:{name:'الجيم',en:'Women Health Gym',photo:'img/gym.jpg',short:'تمارين تثبّت النتيجة',does:'تمارين بتحافظ على عضلك وتثبّت النتيجة',who:'كل الناس، كل واحدة بمستواها',warn:'بنحدد التمرين المناسب بعد التقييم',cat:'fit'},
@@ -476,7 +476,7 @@ const DAYS = ['سبت','حد','اتنين','تلات','أربع','خميس','ج�
 
 /* ---------- services list ---------- */
 const media = (k, extra='') => { const s=S[k]; if(!s.photo) return `<span class="art">${ic('s-'+k)}</span>`;
-  return `<img src="${s.photo}" alt="${s.name}" loading="lazy" class="${s.fit==='contain'?'contain':''}" ${k==='cryo'?'style="object-position:50% 35%"':''} ${extra}>`; };
+  return `<img src="${s.photo}" alt="${s.name}" loading="lazy" class="${s.fit==='contain'?'contain':''}" ${k==='cryo'?'style="object-position:50% 35%"':s.pos?`style="object-position:${s.pos}"`:''} ${extra}>`; };
 const thumb = (k, cls='thumb') => `<div class="${cls} ${S[k].fit==='contain'?'light':''}">${media(k)}</div>`;
 const factsHTML = s => `<div class="fact do">${ic('i-check')}<span><b>بيعمل إيه: </b>${s.does}</span></div>
   <div class="fact who">${ic('i-user')}<span><b>مناسب لمين: </b>${s.who}</span></div>
@@ -495,7 +495,8 @@ function renderSvcs(cat='all'){
 }
 const sheet=document.getElementById('sheet'), sheetIn=document.getElementById('sheetIn');
 function openSheet(k){const s=S[k];
-  sheetIn.innerHTML=`<div class="sh-m ${s.fit==='contain'?'light':''} ${s.photo?'':'noimg'}">${media(k)}${s.en?`<span class="en">${s.en}</span>`:''}</div>
+  const cov=k==='mounjaro';
+  sheetIn.innerHTML=`<div class="sh-m ${s.fit==='contain'&&!cov?'light':''} ${s.photo?'':'noimg'}">${cov?`<img src="${s.photo}" alt="${s.name}">`:media(k)}${s.en?`<span class="en">${s.en}</span>`:''}</div>
   <div class="sh-b"><h3>${s.name}${s.med?'<span class="badge">بعد الكشف</span>':''}</h3><div class="facts">${factsHTML(s)}</div>
   <a class="cta cta-wa" href="${wa(`أهلاً د. يوسف، عايزة أسأل عن ${s.name}`)}" target="_blank" rel="noopener">${ic('i-wa')}اسألي عنها على واتساب</a></div>`;
   sheet.classList.add('show');document.body.style.overflow='hidden';}
