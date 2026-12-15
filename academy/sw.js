@@ -1,12 +1,12 @@
 /* Women Health Fitness Academy service worker. Generated at build time:
    version and file list are filled in by the vite plugin in vite.config.ts. */
-const VERSION = '75789c813d';
+const VERSION = '6928040d4d';
 const SHELL = `wh-shell-${VERSION}`;
 const IMAGES = 'wh-images-v1';
 const DATA = 'wh-data-v1';
 // Videos are cached ONLY when the member taps "save for offline" (never automatically).
 const VIDEOS = 'wh-videos-v1';
-const PRECACHE = ["./","index.html","manifest.webmanifest","icons/icon-192.png","icons/icon.svg","brand/women-health-wordmark.svg","brand/women-health-logo.svg","assets/index-CI3wFluv.js","assets/BrowsePage-DXqc91WU.js","assets/CategoryPage-B3nXgwaV.js","assets/ChipRow-DyKwwUgK.js","assets/ExercisePage-ChzOj1sD.js","assets/FavoritesPage-B5kAuy46.js","assets/HistoryPage-jmrukU4V.js","assets/PageHeader-DJuV7g3c.js","assets/SearchPage-DqI0UUOu.js","assets/SectionPage-MPUqgSca.js","assets/arabic-D4yUfTe0.js","assets/loader-circle-UlCc7N5Y.js","assets/index-DwG6igSB.css","assets/poppins-latin-400-normal-cpxAROuN.woff2","assets/poppins-latin-500-normal-C8OXljZJ.woff2","assets/poppins-latin-600-normal-zEkxB9Mr.woff2","assets/zain-arabic-400-normal-EP6sGw1D.woff2","assets/zain-arabic-700-normal-DMq90BUR.woff2","assets/zain-arabic-900-normal-D-WKEE-a.woff2","assets/zain-latin-400-normal-BnyQR4H5.woff2","assets/zain-latin-700-normal-_CqcNhgr.woff2","assets/zain-latin-900-normal-Dom649mF.woff2"];
+const PRECACHE = ["./","index.html","manifest.webmanifest","icons/icon-192.png","icons/icon.svg","brand/women-health-wordmark.svg","brand/women-health-logo.svg","assets/index-DjYt95TN.js","assets/BrowsePage-DC8FBjhZ.js","assets/CategoryPage-xPB_wHQn.js","assets/ChipRow-DD42MvCb.js","assets/ExercisePage-B3S5rEQq.js","assets/FavoritesPage-BlKyt9Rp.js","assets/HelpPage-uoqqP4NC.js","assets/HistoryPage-Dh9ddJu6.js","assets/PageHeader-DP5tC1wN.js","assets/SearchPage-CbAUuWaC.js","assets/SectionPage-BjnziR1t.js","assets/arabic-BFdMxVO6.js","assets/guides-mwQBZ_-A.js","assets/loader-circle-DClriM3P.js","assets/index-Cj2H-vLW.css","assets/poppins-latin-400-normal-cpxAROuN.woff2","assets/poppins-latin-500-normal-C8OXljZJ.woff2","assets/poppins-latin-600-normal-zEkxB9Mr.woff2","assets/zain-arabic-400-normal-EP6sGw1D.woff2","assets/zain-arabic-700-normal-DMq90BUR.woff2","assets/zain-arabic-900-normal-D-WKEE-a.woff2","assets/zain-latin-400-normal-BnyQR4H5.woff2","assets/zain-latin-700-normal-_CqcNhgr.woff2","assets/zain-latin-900-normal-Dom649mF.woff2"];
 const MAX_IMAGES = 300;
 
 self.addEventListener('install', (event) => {
