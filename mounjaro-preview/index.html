@@ -324,6 +324,20 @@ a{color:inherit;text-decoration:none}
 .ls-i.dim .ph span{color:#E6D7F7}
 .ls-i b{font-size:15px}
 .tl-n{font-family:Alexandria;font-weight:800;font-size:17px}
+
+.proof{margin-top:22px;border-radius:28px;padding:18px 0 14px;background:#fff;border:1px solid #EEE6D3;box-shadow:0 20px 46px -28px rgba(16,27,53,.45);overflow:hidden}
+.proof.dark{margin:26px -20px 0;border-radius:0;background:transparent;border:0;box-shadow:none;padding-bottom:4px}
+.proof-h{text-align:center;padding:0 18px 14px}
+.proof-h h3{font-size:22px;font-weight:800;margin-top:10px}
+.proof-h p{font-size:13.5px;color:var(--muted);margin-top:4px}
+.proof.dark .proof-h p{color:#C3CADB}
+.proof:not(.dark) .pill-gold{color:var(--gold-d);background:#FBF6EA;border-color:#E5D6B0}
+.proof-row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 20px 10px;scrollbar-width:none}
+.proof-row::-webkit-scrollbar{display:none}
+.proof-row figure{flex:none;width:236px;aspect-ratio:1;border-radius:20px;overflow:hidden;scroll-snap-align:center;box-shadow:0 14px 30px -16px rgba(0,0,0,.7);border:1px solid rgba(200,164,93,.45);background:#0E1630}
+.proof-row img{width:100%;height:100%;object-fit:cover}
+.proof-n{font-size:11.5px;color:var(--muted);text-align:center;padding:4px 18px 0}
+.proof.dark .proof-n{color:#8E97AE}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media (max-width:360px){.w-copy h1{font-size:25px}.fld input{font-size:26px}}
 </style>
@@ -406,6 +420,7 @@ a{color:inherit;text-decoration:none}
       <button class="cta cta-gold" id="start">ابدأي <svg class="ic"><use href="#i-arrow"/></svg></button>
       <p class="disc">المعلومات دي للتوعية ومش بديل عن الكشف</p>
     </div>
+    <div id="proofW"></div>
   </div>
 </section>
 
@@ -443,9 +458,6 @@ const LABS={
   liver:{ar:'وظائف كبد',en:'ALT – AST',core:1,img:'img/labs/liver.jpg'},
   kidney:{ar:'وظائف كلى',en:'Creatinine – eGFR',core:1,img:'img/labs/kidney.jpg'},
   tsh:{ar:'غدة درقية',en:'TSH',core:1,img:'img/labs/tsh.jpg'},
-  amy:{ar:'إنزيمات البنكرياس',en:'Amylase – Lipase',img:'img/labs/amy.jpg'},
-  acr:{ar:'زلال البول',en:'Urine Albumin/Creatinine Ratio',img:'img/labs/acr.jpg'},
-  preg:{ar:'اختبار حمل',en:'Pregnancy Test',img:'img/labs/preg.jpg'},
 };
 const BRANCHES=[
   {name:'حلوان (المنشية)',days:[0,2,4],hours:'من 3 العصر',addr:'كورنيش منشية جمال عبد الناصر – بجوار كشري العملاق – برج حنين'},
@@ -563,6 +575,11 @@ function branchesHTML(base){return `<div class="branches">${BRANCHES.map(b=>`<di
   <div class="days">${DAYS.map((d,i)=>`<span class="day ${b.days.includes(i)?'on':''}">${d}</span>`).join('')}</div>
   <p class="addr">${b.addr}</p>
   <a class="mini-wa" href="${wa(base+`\n\nالفرع: ${b.name}`)}" target="_blank" rel="noopener">${ic('i-wa')}احجزي في ${b.name}</a></div>`).join('')}</div>`}
+const RESULTS=Array.from({length:16},(_,i)=>`img/results/r${String(i+1).padStart(2,'0')}.jpg`);
+function proofHTML(dark=false){return `<div class="proof ${dark?'dark':''}">
+  <div class="proof-h"><span class="pill-gold"><i></i>نتايج حقيقية</span><h3>ناس خست معانا</h3><p>صور قبل وبعد من مرضى عيادتنا.</p></div>
+  <div class="proof-row">${RESULTS.map((src,i)=>`<figure><img src="${src}" alt="قبل وبعد ${i+1}" loading="lazy"></figure>`).join('')}</div>
+  <p class="proof-n">النتيجة بتختلف من شخص للتاني، وخطتك بيحددها الدكتور بعد الكشف.</p></div>`}
 const RTOP=`<div class="r-top"><div class="brand"><b>Physio <span>Art</span></b><small>د. يوسف المصري</small></div><button class="icon-btn" onclick="document.getElementById('again').click()" aria-label="ابدأي من الأول">${ic('i-redo')}</button></div>`;
 const labRow=(k,i,cls='')=>{const l=LABS[k];return `<div class="ls-i ${cls}"><div class="ph">${l.img?`<img src="${l.img}" alt="${l.ar}">`:`<span>${i}</span>`}</div><div class="t"><b>${l.ar}</b><small>${l.en}</small></div><span class="box"></span></div>`};
 
@@ -578,12 +595,13 @@ function result(){
       <p>حالتك محتاجة تقييم مباشر من الدكتور قبل أي حقن. ده مش حكم نهائي، ده بس عشان نختار الأنسب والأأمن ليكي.</p>
       <div class="flaglist glass">${flags.map(f=>`<div>${ic('i-info')}<span>${f.t}</span></div>`).join('')}</div>
       <div style="margin-top:18px"><a class="cta cta-wa" href="${wa(msg)}" target="_blank" rel="noopener">${ic('i-wa')}احجزي كشف على واتساب</a></div>
+      ${proofHTML()}
       <div class="r-sec"><h3>${ic('i-pin')}الفروع والمواعيد</h3>${branchesHTML(msg)}</div>
       <button class="again" id="again"><u>ابدأي من الأول</u></button>
       ${DISC}</div>`;
   } else {
     const r=evaluate(),b=bmi(),[cat,col]=bmiCat(b);
-    const core=Object.keys(LABS).filter(k=>LABS[k].core),extra=Object.keys(LABS).filter(k=>!LABS[k].core);
+    const core=Object.keys(LABS);
     const msg=waText(r);
     el.innerHTML=`<div class="scr">${RTOP}
       <div class="r-head ${r.ok?'':'eval'}">
@@ -600,8 +618,6 @@ function result(){
           <div class="ls-h"><div class="brand"><b>Physio <span>Art</span></b><small>د. يوسف المصري</small></div><span class="tag">تحاليل قبل المونجارو</span></div>
           <div class="ls-sub main">${ic('i-flask')}تحاليل أساسية <span>7 تحاليل</span></div>
           <div class="ls-list">${core.map((k,i)=>labRow(k,i+1)).join('')}</div>
-          <div class="ls-sub">${ic('i-steth')}حسب الحالة <span>الدكتور بيحدد</span></div>
-          <div class="ls-list">${extra.map((k,i)=>labRow(k,i+8,'dim')).join('')}</div>
           <div class="ls-f">${ic('i-info')}<span>الدكتور ممكن يطلب تحاليل زيادة حسب حالتك. خدي سكرين شوت للقايمة دي.</span></div>
         </div>
       </div></div>
@@ -617,6 +633,7 @@ function result(){
       <div class="r-sec"><a class="cta cta-wa" href="${wa(msg)}" target="_blank" rel="noopener">${ic('i-wa')}احجزي الكشف على واتساب</a>
         <p class="disc" style="padding-top:8px">الرسالة هتتكتب لوحدها بملخص إجاباتك، وانتي اللي بتبعتيها.</p></div>
 
+      ${proofHTML()}
       <div class="r-sec"><h3>${ic('i-pin')}الفروع والمواعيد</h3>${branchesHTML(msg)}</div>
       <button class="again" id="again"><u>ابدأي من الأول</u></button>
       ${DISC}</div>`;
@@ -625,6 +642,7 @@ function result(){
   window.scrollTo({top:0});
 }
 
+$('#proofW').innerHTML=proofHTML(true);
 $('#start').onclick=()=>go(0);
 $('#next').onclick=()=>{if(!valid())return;go(cur+1)};
 $('#back').onclick=()=>{if(cur===0){$('#flow').hidden=true;$('#welcome').hidden=false}else go(cur-1,'b')};
