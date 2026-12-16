@@ -422,7 +422,7 @@ section{padding:44px 0 8px;position:relative}
   <section>
     <div class="sh rv"><span class="kick">أول خطوة</span><h2>بنسمع جسمك <em class="gold-t">الأول</em></h2><p>مفيش علاج واحد لكل الناس. كل حالة ليها خطة.</p></div>
     <div class="steps">
-      <div class="step panel rv"><div class="ph"><img src="img/eval-room.jpg" alt="غرفة الكشف" loading="lazy"><span class="n">1</span></div><div><h3>تقييم دقيق</h3><p>نفهم الوجع جاي منين بالظبط: الحركة، العضلات، المفاصل والأعصاب.</p></div></div>
+      <div class="step panel rv"><div class="ph"><img src="img/assessment.jpg" alt="قياس مدى حركة الكتف" loading="lazy"><span class="n">1</span></div><div><h3>تقييم دقيق</h3><p>نفهم الوجع جاي منين بالظبط: الحركة، العضلات، المفاصل والأعصاب.</p></div></div>
       <div class="step panel rv"><div class="ph"><img src="img/manual.jpg" alt="د. يوسف أثناء جلسة علاج يدوي" loading="lazy"><span class="n">2</span></div><div><h3>خطة مناسبة</h3><p>خطة على مقاس حالتك، باللي يناسبك من العلاج اليدوي والأجهزة والتمارين.</p></div></div>
       <div class="step panel rv"><div class="ph"><img src="img/rehab-band.jpg" alt="تمرين تأهيل للكتف" loading="lazy"><span class="n">3</span></div><div><h3>تأهيل حركي</h3><p>نرجّع الحركة والقوة خطوة بخطوة، عشان ترجعي لحياتك الطبيعية.</p></div></div>
     </div>
@@ -605,7 +605,7 @@ const CONDS = {
 };
 
 const METHODS = [
-  ['العلاج اليدوي','img/manual.jpg'],['علاج الرقبة والفقرات','img/neck.jpg'],['الإبر الصينية','img/needles.jpg'],['الكينيزيو تيب','img/kinesio.jpg'],
+  ['العلاج اليدوي','img/manual.jpg'],['علاج الرقبة والفقرات','img/neck-care.jpg'],['الإبر الصينية','img/needles.jpg'],['الكينيزيو تيب','img/kinesio.jpg'],
   ['الحجامة','img/cupping.jpg'],['المساج بالجن','img/massage-gun.jpg'],['جلسات الريكفري','img/recovery.jpg'],['تأهيل المشي والتوازن','img/balance.jpg'],
 ];
 $('meths').innerHTML = METHODS.map(([t,img,icn],i)=>`<div class="meth ${img?'ph':''} rv">${img?`<img src="${img}" alt="${t}" loading="lazy">`:`<span class="mi">${ic(icn)}</span>`}<span class="n">${i+1}</span><b>${t}</b></div>`).join('');
