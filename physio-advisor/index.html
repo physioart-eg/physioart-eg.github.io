@@ -138,6 +138,7 @@ section{padding:44px 0 8px;position:relative}
 .step{display:grid;grid-template-columns:118px 1fr;gap:14px;align-items:center;padding:10px;border-radius:22px}
 .step .ph{position:relative;height:130px;border-radius:16px;overflow:hidden}
 .step .ph img{width:100%;height:100%;object-fit:cover}
+.step .ph.np{background:linear-gradient(150deg,#1A2650,#2B1A52);border:1px solid rgba(201,164,92,.35)}.step .ph.np .n{top:50%;right:50%;transform:translate(50%,-50%);width:56px;height:56px;font-size:30px}
 .step .n{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--gold-g);color:#1B1406;font-family:Zain;font-weight:900;font-size:17px}
 .step h3{font-size:22px;font-weight:900}
 .step p{font-size:14px;color:#BFC6D8}
@@ -164,6 +165,7 @@ section{padding:44px 0 8px;position:relative}
 .meth img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
 .meth.ph:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(6,11,26,.05) 30%,rgba(6,11,26,.92))}
 .meth .n{position:absolute;top:10px;right:10px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--gold-g);color:#1B1406;font-family:Zain;font-weight:900;font-size:16px}
+.meth:not(.ph){min-height:78px;justify-content:center;padding-right:52px}.meth:not(.ph) .n{top:50%;transform:translateY(-50%)}
 .meth .mi{position:absolute;top:12px;left:12px;color:var(--gold);opacity:.9}
 .meth .mi .ic{width:34px;height:34px;stroke-width:1.3}
 .meth b{font-family:Zain;font-size:19px;font-weight:800;line-height:1.25}
@@ -422,9 +424,9 @@ section{padding:44px 0 8px;position:relative}
   <section>
     <div class="sh rv"><span class="kick">أول خطوة</span><h2>بنسمع جسمك <em class="gold-t">الأول</em></h2><p>مفيش علاج واحد لكل الناس. كل حالة ليها خطة.</p></div>
     <div class="steps">
-      <div class="step panel rv"><div class="ph"><img src="img/assessment.jpg" alt="قياس مدى حركة الكتف" loading="lazy"><span class="n">1</span></div><div><h3>تقييم دقيق</h3><p>نفهم الوجع جاي منين بالظبط: الحركة، العضلات، المفاصل والأعصاب.</p></div></div>
-      <div class="step panel rv"><div class="ph"><img src="img/manual.jpg" alt="د. يوسف أثناء جلسة علاج يدوي" loading="lazy"><span class="n">2</span></div><div><h3>خطة مناسبة</h3><p>خطة على مقاس حالتك، باللي يناسبك من العلاج اليدوي والأجهزة والتمارين.</p></div></div>
-      <div class="step panel rv"><div class="ph"><img src="img/rehab-band.jpg" alt="تمرين تأهيل للكتف" loading="lazy"><span class="n">3</span></div><div><h3>تأهيل حركي</h3><p>نرجّع الحركة والقوة خطوة بخطوة، عشان ترجعي لحياتك الطبيعية.</p></div></div>
+      <div class="step panel rv"><div class="ph"><img src="img/eval-room.jpg" alt="غرفة الكشف" loading="lazy"><span class="n">1</span></div><div><h3>تقييم دقيق</h3><p>نفهم الوجع جاي منين بالظبط: الحركة، العضلات، المفاصل والأعصاب.</p></div></div>
+      <div class="step panel rv"><div class="ph"><img src="img/manual.jpg" alt="جلسة علاج يدوي" loading="lazy"><span class="n">2</span></div><div><h3>خطة مناسبة</h3><p>خطة على مقاس حالتك، باللي يناسبك من العلاج اليدوي والأجهزة والتمارين.</p></div></div>
+      <div class="step panel rv"><div class="ph np"><span class="n">3</span></div><div><h3>تأهيل حركي</h3><p>نرجّع الحركة والقوة خطوة بخطوة، عشان ترجعي لحياتك الطبيعية.</p></div></div>
     </div>
   </section>
 
@@ -434,7 +436,7 @@ section{padding:44px 0 8px;position:relative}
     <div class="devs">
       <div class="dev panel rv"><span class="di ph"><img src="img/shockwave.jpg" alt="" loading="lazy"></span><div><span class="enn en">Shockwave</span><b>جهاز الموجات التصادمية</b></div></div>
       <div class="dev panel rv no-ph"><div><span class="enn en">Tecar Therapy</span><b>جهاز العلاج بالتيار الترددي</b></div></div>
-      <div class="dev panel rv"><span class="di ph"><img src="img/laser-thumb.jpg" alt="جلسة ليزر علاجي" loading="lazy"></span><div><span class="enn en">Laser Therapy</span><b>جهاز الليزر العلاجي</b></div></div>
+      <div class="dev panel rv no-ph"><div><span class="enn en">Laser Therapy</span><b>جهاز الليزر العلاجي</b></div></div>
     </div>
   </section>
 
@@ -605,10 +607,10 @@ const CONDS = {
 };
 
 const METHODS = [
-  ['العلاج اليدوي','img/manual.jpg'],['علاج الرقبة والفقرات','img/neck-care.jpg'],['الإبر الصينية','img/needles.jpg'],['الكينيزيو تيب','img/kinesio.jpg'],
-  ['الحجامة','img/cupping.jpg'],['المساج بالجن','img/massage-gun.jpg'],['جلسات الريكفري','img/recovery.jpg'],['تأهيل المشي والتوازن','img/balance.jpg'],
+  ['العلاج اليدوي','img/manual.jpg'],['علاج الرقبة والفقرات'],['الإبر الصينية'],['الكينيزيو تيب'],
+  ['الحجامة'],['المساج بالجن'],['جلسات الريكفري'],['تأهيل المشي والتوازن'],
 ];
-$('meths').innerHTML = METHODS.map(([t,img,icn],i)=>`<div class="meth ${img?'ph':''} rv">${img?`<img src="${img}" alt="${t}" loading="lazy">`:`<span class="mi">${ic(icn)}</span>`}<span class="n">${i+1}</span><b>${t}</b></div>`).join('');
+$('meths').innerHTML = METHODS.map(([t,img,icn],i)=>`<div class="meth ${img?'ph':''} rv">${img?`<img src="${img}" alt="${t}" loading="lazy">`:''}<span class="n">${i+1}</span><b>${t}</b></div>`).join('');
 
 /* ---------- body figure ---------- */
 const HS = {
