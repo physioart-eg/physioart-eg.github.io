@@ -166,6 +166,7 @@ section{padding:44px 0 8px;position:relative}
 .meth.ph:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(6,11,26,.05) 30%,rgba(6,11,26,.92))}
 .meth .n{position:absolute;top:10px;right:10px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--gold-g);color:#1B1406;font-family:Zain;font-weight:900;font-size:16px}
 .meth:not(.ph){min-height:78px;justify-content:center;padding-right:52px}.meth:not(.ph) .n{top:50%;transform:translateY(-50%)}
+.meth:last-child:nth-child(odd){grid-column:1/-1}
 .meth .mi{position:absolute;top:12px;left:12px;color:var(--gold);opacity:.9}
 .meth .mi .ic{width:34px;height:34px;stroke-width:1.3}
 .meth b{font-family:Zain;font-size:19px;font-weight:800;line-height:1.25}
@@ -389,7 +390,7 @@ section{padding:44px 0 8px;position:relative}
     <div class="arch"><div><img src="img/dr-youssef.jpg" alt="د. يوسف المصري"></div></div>
     <div class="chip c1"><svg class="ic"><use href="#i-award"/></svg><span class="en">Mulligan Concept</span></div>
     <div class="chip c2"><svg class="ic"><use href="#i-branch"/></svg><b>3</b> فروع قريبة منك</div>
-    <div class="chip c3"><svg class="ic"><use href="#i-hands"/></svg><b>8</b> أساليب علاج</div>
+    <div class="chip c3"><svg class="ic"><use href="#i-hands"/></svg><b>7</b> أساليب علاج</div>
     <div class="nameplate"><b>د. يوسف المصري</b><span>أخصائي العلاج الطبيعي والتغذية العلاجية</span></div>
   </div>
   <h1>وجعك ليه سبب… <em class="gold-t">تعالي نعرفه سوا</em></h1>
@@ -424,9 +425,9 @@ section{padding:44px 0 8px;position:relative}
   <section>
     <div class="sh rv"><span class="kick">أول خطوة</span><h2>بنسمع جسمك <em class="gold-t">الأول</em></h2><p>مفيش علاج واحد لكل الناس. كل حالة ليها خطة.</p></div>
     <div class="steps">
-      <div class="step panel rv"><div class="ph"><img src="img/eval-room.jpg" alt="غرفة الكشف" loading="lazy"><span class="n">1</span></div><div><h3>تقييم دقيق</h3><p>نفهم الوجع جاي منين بالظبط: الحركة، العضلات، المفاصل والأعصاب.</p></div></div>
+      <div class="step panel rv"><div class="ph"><img src="img/assessment.jpg" alt="قياس مدى حركة الركبة" loading="lazy"><span class="n">1</span></div><div><h3>تقييم دقيق</h3><p>نفهم الوجع جاي منين بالظبط: الحركة، العضلات، المفاصل والأعصاب.</p></div></div>
       <div class="step panel rv"><div class="ph"><img src="img/manual.jpg" alt="جلسة علاج يدوي" loading="lazy"><span class="n">2</span></div><div><h3>خطة مناسبة</h3><p>خطة على مقاس حالتك، باللي يناسبك من العلاج اليدوي والأجهزة والتمارين.</p></div></div>
-      <div class="step panel rv"><div class="ph np"><span class="n">3</span></div><div><h3>تأهيل حركي</h3><p>نرجّع الحركة والقوة خطوة بخطوة، عشان ترجعي لحياتك الطبيعية.</p></div></div>
+      <div class="step panel rv"><div class="ph"><img src="img/rehab-band.jpg" alt="تمرين بالأستيك على السلم الخشبي" loading="lazy"><span class="n">3</span></div><div><h3>تأهيل حركي</h3><p>نرجّع الحركة والقوة خطوة بخطوة، عشان ترجعي لحياتك الطبيعية.</p></div></div>
     </div>
   </section>
 
@@ -607,8 +608,8 @@ const CONDS = {
 };
 
 const METHODS = [
-  ['العلاج اليدوي','img/manual.jpg'],['علاج الرقبة والفقرات'],['الإبر الصينية'],['الكينيزيو تيب'],
-  ['الحجامة'],['المساج بالجن'],['جلسات الريكفري'],['تأهيل المشي والتوازن'],
+  ['العلاج اليدوي','img/mulligan.jpg'],['علاج الرقبة والفقرات','img/neck-care.jpg'],['الإبر الصينية','img/needles.jpg'],['الكينيزيو تيب','img/kinesio.jpg'],
+  ['الحجامة','img/cupping.jpg'],['جلسات الريكفري'],['تأهيل المشي والتوازن','img/ankle-walk.jpg'],
 ];
 $('meths').innerHTML = METHODS.map(([t,img,icn],i)=>`<div class="meth ${img?'ph':''} rv">${img?`<img src="${img}" alt="${t}" loading="lazy">`:''}<span class="n">${i+1}</span><b>${t}</b></div>`).join('');
 
