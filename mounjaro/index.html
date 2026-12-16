@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --navy:#101B35; --deep:#091326; --ink:#0E1630; --gold:#C8A45D; --gold-l:#E6CF97; --gold-d:#A8853F;
@@ -352,6 +352,79 @@ a{color:inherit;text-decoration:none}
 .care-h .badge-i .ic{width:20px;height:20px}
 .care-h b{font-family:Alexandria;font-size:16px;color:var(--purple)}
 .care p{font-size:14px;color:#3E3456;line-height:1.75;margin-top:4px}
+
+/* ===== typography & layout v2 (Almarai) ===== */
+body,button,input,h1,h2,h3,h4,.disp,.brand b,.nameplate b,.cta,.fld input,.g-val b,.lab b,.ls-i b,.tl-c b,.br-h h4,.q-n,.bmi-pill b,.ls-i .ph span,.tl-n,.ba .tg,.ba .cv,.care-h b,.stats b,.ls-t h4,.goal b{font-family:Almarai,system-ui,sans-serif!important;letter-spacing:0!important}
+body{font-size:15px;line-height:1.8}
+h1,h2,h3,h4{line-height:1.5;text-wrap:balance}
+p,small{text-wrap:pretty}
+.brand b{font-size:18px;font-weight:800}
+.w-copy h1{font-size:26px;font-weight:800;line-height:1.55}
+.w-copy p{font-size:15px;line-height:1.8;margin-top:10px}
+.w-meta span{font-size:12px;font-weight:700;line-height:1.5;padding:12px 6px}
+.nameplate b{font-size:19px;font-weight:800}
+.nameplate span{font-size:12.5px}
+.cta{font-weight:800;font-size:17px}
+.kicker{font-size:12.5px;padding:5px 12px}
+.q-head{margin-bottom:20px}
+.q-head h2{font-size:23px;font-weight:800;margin-top:12px}
+.q-head p{font-size:15px;line-height:1.8;margin-top:6px}
+.fld label{font-size:13px;font-weight:700}
+.fld input{font-size:30px;font-weight:800}
+.fld small{font-size:12px}
+.gauge h3{font-size:16px;font-weight:800}
+.g-val b{font-size:40px}
+.g-val span{font-size:13px;margin-top:8px}
+.g-note{font-size:13px;line-height:1.7}
+/* safety cards */
+.sq{gap:12px}
+.si{padding:16px!important;gap:12px 12px!important;grid-template-columns:30px 1fr!important;border-radius:20px}
+.q-n{width:30px;height:30px;border-radius:10px;font-size:14px;margin-top:1px}
+.si p{font-size:15.5px;font-weight:700;line-height:1.65}
+.si p small{font-size:12.5px;font-weight:400;margin-top:2px;line-height:1.6}
+.yn{grid-column:1/-1!important;margin-top:2px}
+.yn button{height:42px;font-size:15px;font-weight:700}
+.calm p{font-size:14px;line-height:1.75}
+/* result */
+.r-head{padding:24px 20px 22px}
+.r-head small.k{font-size:12.5px;font-weight:700}
+.r-head h2{font-size:24px;font-weight:800;margin-top:4px}
+.r-head p{font-size:14.5px;line-height:1.85;margin-top:8px}
+.bmi-pill em{font-size:13px}
+.care p{font-size:14.5px;line-height:1.85}
+.care-h b{font-size:16.5px;font-weight:800}
+.r-sec{margin-top:28px}
+.r-sec>h3{font-size:19px;font-weight:800;margin-bottom:12px}
+.need{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;border-radius:0}
+.need-h{padding:0 2px 16px;text-align:right}
+.need-h h3{font-size:21px;font-weight:800;line-height:1.5;margin-top:12px}
+.need-h p{font-size:14.5px;line-height:1.8;margin-top:6px}
+.ls-sub{font-size:14px;padding:14px 16px 6px}
+.ls-list{gap:10px;padding:6px 14px 6px}
+.ls-i{gap:14px;padding:10px 12px;border-radius:16px}
+.ls-i b{font-size:16px;font-weight:800;line-height:1.5}
+.ls-i small{font-size:12.5px;font-weight:700;line-height:1.5}
+.ls-f{font-size:13.5px;line-height:1.75;padding:14px 16px 16px}
+.tl{gap:10px}
+.tl-c{padding:12px 16px}
+.tl-c b{font-size:16px;font-weight:800;line-height:1.5}
+.tl-c small{font-size:13px;line-height:1.6}
+.disc{font-size:12.5px;line-height:1.7}
+.proof-h h3{font-size:22px;font-weight:800}
+.proof-h p{font-size:14px}
+.proof-n{font-size:12.5px;line-height:1.7}
+/* branches */
+.br{padding:16px}
+.br-h h4{font-size:17px;font-weight:800}
+.hours{font-size:13px;font-weight:700}
+.days{flex-wrap:wrap;gap:6px;margin:12px 0 10px}
+.day{flex:none;font-size:13px;font-weight:700;padding:5px 14px;border-radius:999px}
+.day.on{background:#F3EEE3;color:#4A3A16;border:1px solid #E6DAC0}
+.addr{font-size:13.5px;line-height:1.75}
+.mini-wa{font-size:14.5px;font-weight:700;height:46px}
+.stop h2{font-size:24px;font-weight:800}
+.stop>p{font-size:15px;line-height:1.85}
+.flaglist div{font-size:14.5px;line-height:1.6}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media (max-width:360px){.w-copy h1{font-size:25px}.fld input{font-size:26px}}
 </style>
@@ -593,7 +666,7 @@ function waText(r){
 }
 function branchesHTML(base){return `<div class="branches">${BRANCHES.map(b=>`<div class="br glass">
   <div class="br-h"><h4>${ic('i-pin')}${b.name}</h4><span class="hours">${ic('i-clock')}${b.hours}</span></div>
-  <div class="days">${DAYS.map((d,i)=>`<span class="day ${b.days.includes(i)?'on':''}">${d}</span>`).join('')}</div>
+  <div class="days">${b.days.map(i=>`<span class="day on">${DAYS[i]}</span>`).join('')}</div>
   <p class="addr">${b.addr}</p>
   <a class="mini-wa" href="${wa(base+`\n\nالفرع: ${b.name}`)}" target="_blank" rel="noopener">${ic('i-wa')}احجزي في ${b.name}</a></div>`).join('')}</div>`}
 const RESULTS=[
